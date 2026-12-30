@@ -1,0 +1,17 @@
+name: check
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: ibuilder/massing, ref: 4c051022aff72bef4b3e4c128718fc85b02841d5, path: massing }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: ./run.sh -m pytest -q tests
+        env: { MASSING: massing }
+      - run: python tests/browser.py

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Voussoir guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How the Voussoir cathedral stands up, runs, gets built and gets paid for."><meta property="og:title" content="Voussoir guide"><meta property="og:description" content="How the Voussoir cathedral stands up, runs, gets built and gets paid for."><meta property="og:image" content="https://ibuilder.github.io/voussoir/cover.jpg"><meta property="og:url" content="https://ibuilder.github.io/voussoir/guide.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&family=Public+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1730);--ink:light-dark(#18203a,#eef1fa);--soft:light-dark(#525b78,#aab4d2);--line:light-dark(#d5d9e6,#33406a);--blue:light-dark(#23479c,#1b3272);--ruby:light-dark(#b4213a,#f0637a);--stone:light-dark(#efe7d4,#1c2747);--bar:light-dark(#23479c,#5b7fe0);--h:Grenze,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}h3{font-size:24px}p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(32px,5vw,68px) max(16px,calc((100vw - 1200px)/2))}.blue{background:var(--blue);color:#fff}.stone{background:var(--stone)}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:light-dark(#23479c,#4468cf);color:#fff;border-color:transparent}:focus-visible{outline:3px solid var(--ruby);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ruby);margin:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 1200px)/2));background:light-dark(#1a3678,#121f45)}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:700;color:#fff}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}a{color:light-dark(#23479c,#9db7ff)}.blue a{color:#fff}
+</style></head><body>
+<nav><a href="index.html">Overview</a><a href="guide.html" aria-current="page">Guide</a><a href="models.html">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/voussoir">GitHub</a></nav>
+<style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:56px 0 14px}.doc h3{margin:30px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}pre{overflow-x:auto;background:var(--stone);padding:14px;font-size:14px}code{overflow-wrap:anywhere}</style><main class="doc"><h1>Guide</h1><ul><li><a href="#start-here">Start here</a></li><li><a href="#arches-and-vaults">Arches and vaults</a></li><li><a href="#why-it-stands">Why it stands</a></li><li><a href="#building-systems">Building systems</a></li><li><a href="#building-it">Building it</a></li><li><a href="#paying-for-it">Paying for it</a></li><li><a href="#models-and-drawings">Models and drawings</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section id="start-here"><h2>Start here</h2>
+<p>Voussoir is a concept for a stone cathedral in the manner of the twelfth and thirteenth centuries, the world of <em>The Pillars of the Earth</em>. A voussoir is one wedge stone in an arch. The model has 9,938 arch and rib stones, each its own part.</p>
+<p>It is a design study. The site is made up, no diocese is involved, and no engineer or fire official has reviewed it.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>110 m</td>
+</tr>
+<tr>
+<td>Nave vault</td>
+<td>24.7 m above the floor</td>
+</tr>
+<tr>
+<td>Height to the cross</td>
+<td>88 m</td>
+</tr>
+<tr>
+<td>Seats</td>
+<td>1,024</td>
+</tr>
+<tr>
+<td>Cut stone</td>
+<td>20,179 m³, about 47,000 tonnes</td>
+</tr>
+<tr>
+<td>Estimated cost, 2026</td>
+<td>$263 million</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What to open first</h3>
+<ul>
+<li>The <a href="index.html">web page</a> has the 3D model. Turn it, cut it open, or press "Play the build".</li>
+<li>The <a href="models.html">IFC models</a> open in the browser and in most design software.</li>
+<li>The <a href="drawings.html">drawings</a> are 36 sheets at 11 x 17 inches.</li>
+<li>The <a href="voussoir-pro-forma.xlsx">pro forma</a> and the <a href="voussoir-schedule.xlsx">schedule</a> are live workbooks. Blue cells are assumptions you can change.</li>
+</ul></section><section id="arches-and-vaults"><h2>Arches and vaults</h2>
+<h3>Why the arches are pointed</h3>
+<p>Three spans meet over every bay: 6 m along the wall, 12 m across the nave and 13.4 m corner to corner. Half circles over those spans peak at three different heights, so the vault cannot be level.</p>
+<p>A pointed arch is two arcs whose centers slide apart. Any span can then reach the same height. One rule sets out every vault here:</p>
+<blockquote>
+<p>radius = (half span² + rise²) / span</p>
+</blockquote>
+<p>The diagonal is a true half circle. Its radius, 6.7 m, becomes the rise for the other two.</p>
+<h3>The stones</h3>
+<ul>
+<li>The 9,938 arch and rib stones come from only 38 shapes. The file stores each shape once and places it many times, which is what a mason's wooden template did.</li>
+<li>The first 40% of each vault is solid springer courses laid flat, so ribs need less timber under them.</li>
+<li>Vault webs are level courses that rest on the ribs.</li>
+<li>Joints are 8 mm of lime mortar and point at the center of the arc.</li>
+</ul>
+<p>Sheets A-501 to A-504 show the setting out. The file <code>voussoir-bay.ifc</code> has one bay with its timber centering, in fourteen steps.</p></section><section id="why-it-stands"><h2>Why it stands</h2>
+<p>Stone buildings mostly fail by shape, not by crushing. If a line of push fits inside the stone, the arch can stand. This is Jacques Heyman's method, and <code>voussoir/statics.py</code> uses it.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arcade arch</td>
+<td>Could be 5.4 times thinner and still stand</td>
+</tr>
+<tr>
+<td>Main buttress, still air</td>
+<td>2.7 times safe against tipping</td>
+</tr>
+<tr>
+<td>Main buttress, storm</td>
+<td>2.2 times safe against tipping</td>
+</tr>
+<tr>
+<td>Crossing pier</td>
+<td>Carries about 1305 tonnes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The vault pushes outward. The flying buttress catches that push high up and hands it to the buttress outside. The pinnacle is ballast: its weight turns the push down toward the ground.</p>
+<h3>Not checked</h3>
+<ul>
+<li>Earthquake. Tall unreinforced stone does badly, and building codes limit it</li>
+<li>Soil and settling</li>
+<li>The west towers, the lantern vault, and the spire in wind</li>
+<li>The building half finished, which is when many medieval vaults fell</li>
+</ul></section><section id="building-systems"><h2>Building systems</h2>
+<p>Medieval builders had no wires to hide. This one has 6.9 km of pipe, duct and conduit, and none is chased into stone. Choose "Building systems" on the <a href="index.html">web page</a> to see it.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heat</td>
+<td>32 boreholes feed three heat pumps. 7.5 km of tube warms the floor</td>
+</tr>
+<tr>
+<td>Air</td>
+<td>Comes up slowly through 34 floor grilles and leaves through the open boss of the lantern vault</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>222 water mist heads in the oak roof and spire, with smoke sampling and heat cameras</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>50 lights on triforium sills and above the vaults</td>
+</tr>
+<tr>
+<td>Rain</td>
+<td>26 outside downpipes to three buried stores</td>
+</tr>
+<tr>
+<td>Lightning</td>
+<td>26 rods and 14 cables to a buried copper ring</td>
+</tr>
+</tbody>
+</table></div>
+<p>The plant room is under the support building, north of the nave. One trench joins it to two service trenches under the aisles. Four risers climb in the outside corners of the crossing.</p>
+<h3>The clash check</h3>
+<p>Every pipe is tested against every stone and every other pipe. There are no collisions. Where a service has to cross a floor, vault web, roof or wall head, the model marks an opening for the mason to leave. There are 293.</p>
+<h3>The big open question</h3>
+<p>There are no sprinklers under the stone vaults. They are 25 m up, where sprinklers do little, and hardly anything below burns. Some codes allow this for places of worship and some do not. A fire official has to agree in writing before design goes further.</p>
+<p>The exit check on sheet G-003 already changed the design. The apse was too far from a door, so the choir aisles gained two.</p></section><section id="building-it"><h2>Building it</h2>
+<p>The <a href="voussoir-schedule.xlsx">schedule</a> takes quantities from the model and rates from its first sheet, then works back from the dedication.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design starts</td>
+<td>Jan 2028</td>
+</tr>
+<tr>
+<td>First footings</td>
+<td>Feb 2030</td>
+</tr>
+<tr>
+<td>Choir opens</td>
+<td>Jan 2034</td>
+</tr>
+<tr>
+<td>Spire starts</td>
+<td>Nov 2034</td>
+</tr>
+<tr>
+<td>Full fire alarm test ends</td>
+<td>Jul 2036</td>
+</tr>
+<tr>
+<td>Dedication</td>
+<td>Sep 2036</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is 6.8 years on site with up to 252 masons and helpers. It assumes money never runs short. The plan without a loan finishes in 2054.</p>
+<h3>Rules the order follows</h3>
+<ol>
+<li>East to west. The choir opens first and earns its keep.</li>
+<li>The oak roof goes on before the high vault, so the vault is built dry.</li>
+<li>Flying buttresses stand before the vault pushes on the wall.</li>
+<li>The lantern tower waits until all four arms brace its piers.</li>
+<li>Lime mortar is laid 39 weeks a year. Walls are covered in winter.</li>
+<li>The full fire alarm test is the last test, because it proves every other system.</li>
+</ol>
+<h3>Cranes and yard</h3>
+<p>Two tower cranes reach every bay. The heaviest arch stone or keystone weighs 1.0 tonne, and each crane lifts at least 3 tonnes at full reach. Crane 1 comes down before the top of the spire, because its jib could not turn past it. Sheets C-103 to C-105 show the site, the order and the bars.</p></section><section id="paying-for-it"><h2>Paying for it</h2>
+<p>A cathedral has no sale at the end, so the usual return on investment means nothing. The <a href="voussoir-pro-forma.xlsx">pro forma</a> asks who gives, how much, and for how long.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Way to pay</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build as money comes</td>
+<td>Choir in 2034, finished in 2054, no debt</td>
+</tr>
+<tr>
+<td>Campaign and loan</td>
+<td>Needs a loan of about $242 million. Giving covers 44 cents of each dollar of payment</td>
+</tr>
+<tr>
+<td>Full tithe, a quarter to the building, 30 years</td>
+<td>About 4,300 families</td>
+</tr>
+<tr>
+<td>Average Catholic giving, same split, 30 years</td>
+<td>About 77,000 families</td>
+</tr>
+</tbody>
+</table></div>
+<p>The one-quarter share follows an old rule of Popes Gelasius and Gregory. It split church income between bishop, clergy, the poor and the building.</p>
+<p>Once open, the cathedral runs about $1.4 million a year short. An endowment near $64 million would close that gap.</p>
+<h3>What modeling the systems changed</h3>
+<p>The first budget held $4.5 million for services, a guess per square foot. Counting pipes, heads and pumps from the model gives $12.3 million before fees and contingency. The support building also moved into the choir phase, because the choir cannot open without heat, toilets and fire pumps.</p>
+<p>Unit prices are estimates. No contractor has priced this.</p></section><section id="models-and-drawings"><h2>Models and drawings</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ifc/voussoir-cathedral.ifc">voussoir-cathedral.ifc</a></td>
+<td>17,538 parts: stone, oak, lead, glass and all building systems</td>
+</tr>
+<tr>
+<td><a href="ifc/voussoir-bay.ifc">voussoir-bay.ifc</a></td>
+<td>One bay in fourteen steps, with centering</td>
+</tr>
+<tr>
+<td><a href="ifc/voussoir-temporary-works.ifc">voussoir-temporary-works.ifc</a></td>
+<td>Cranes, scaffold, yard</td>
+</tr>
+<tr>
+<td><a href="drawings/voussoir-plan-set.pdf">voussoir-plan-set.pdf</a></td>
+<td>36 sheets</td>
+</tr>
+</tbody>
+</table></div>
+<p>The files are IFC4. Arches, vault bays, flyers and trusses are assemblies that own their stones. Each part has a <code>Massing_Voussoir</code> property set with its group, phase and step.</p>
+<p>Services are IFC distribution systems with 3,329 port connections, so software can trace a pipe from pump to head. Openings left for them are proxies named "Opening in".</p>
+<p>Sheets are numbered G general, C site and schedule, A architecture, S structure, M heat and air, P water, F fire, E power and lightning.</p></section><section id="code-and-rebuilding"><h2>Code and rebuilding</h2>
+<p><a href="https://github.com/ibuilder/massing">Massing</a> supplies the IFC scaffold, the section cuts and the model checks. You also need Python 3.13, LibreOffice and Chrome.</p>
+<pre><code class="language-sh">git clone https://github.com/ibuilder/voussoir &amp;&amp; cd voussoir
+git clone https://github.com/ibuilder/massing
+export MASSING=$PWD/massing
+pip install -r requirements.txt
+./rebuild.sh                     # models, workbooks, pictures, sheets, pages: about eight minutes
+./run.sh -m pytest tests         # geometry, statics, files
+python3 tests/browser.py         # every page, desktop and phone
+</code></pre>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voussoir/program.py</code></td>
+<td>Every main size. Change this first</td>
+</tr>
+<tr>
+<td><code>voussoir/geo.py</code></td>
+<td>Pointed arches, stones, vault webs, the IFC writer</td>
+</tr>
+<tr>
+<td><code>voussoir/model.py</code>, <code>build.py</code></td>
+<td>Walls, piers, vaults, flyers, towers</td>
+</tr>
+<tr>
+<td><code>voussoir/systems.py</code>, <code>loads.py</code></td>
+<td>Services and the sums that size them</td>
+</tr>
+<tr>
+<td><code>voussoir/works.py</code></td>
+<td>Cranes, scaffold, yard</td>
+</tr>
+<tr>
+<td><code>voussoir/statics.py</code></td>
+<td>Line-of-push checks</td>
+</tr>
+<tr>
+<td><code>proforma.py</code>, <code>schedule.py</code>, <code>draw.py</code></td>
+<td>Workbooks and sheets</td>
+</tr>
+<tr>
+<td><code>tests/clash_systems.py</code></td>
+<td>Finds collisions and records the openings</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>Pictures, 3D export and the web pages</td>
+</tr>
+</tbody>
+</table></div>
+<p>Guide pages are written in <code>tools/guide</code>. Numbers in them are filled in from the results, so edit there and not in <code>docs/</code>.</p></section></main>
+</body></html>

@@ -1,0 +1,35 @@
+{
+ "stones": {
+  "Voussoir": 0.68,
+  "Keystone": 1.02,
+  "Tracery": 17.43,
+  "Moulding": 0.59,
+  "Boss": 0.62,
+  "Tas-de-charge": 0.79,
+  "Capital": 0.54,
+  "Pinnacle": 35.03,
+  "Lintel": 1.4,
+  "Winder": 0.16
+ },
+ "truss": 2.86,
+ "cranes": [
+  {
+   "name": "Crane 1, choir and tower",
+   "x": 24.0,
+   "y": -27.0,
+   "hook": 68.0,
+   "reach": 66.0,
+   "tip": 3.0,
+   "near": 12.0
+  },
+  {
+   "name": "Crane 2, nave and west front",
+   "x": -36.0,
+   "y": -27.0,
+   "hook": 58.0,
+   "reach": 58.0,
+   "tip": 3.5,
+   "near": 12.0
+  }
+ ]
+}

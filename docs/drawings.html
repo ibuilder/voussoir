@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Voussoir drawings</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Read the 36-sheet concept plan set in the browser."><meta property="og:title" content="Voussoir drawings"><meta property="og:description" content="Read the 36-sheet concept plan set in the browser."><meta property="og:image" content="https://ibuilder.github.io/voussoir/cover.jpg"><meta property="og:url" content="https://ibuilder.github.io/voussoir/drawings.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@600;700&family=Public+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1730);--ink:light-dark(#18203a,#eef1fa);--soft:light-dark(#525b78,#aab4d2);--line:light-dark(#d5d9e6,#33406a);--blue:light-dark(#23479c,#1b3272);--ruby:light-dark(#b4213a,#f0637a);--stone:light-dark(#efe7d4,#1c2747);--bar:light-dark(#23479c,#5b7fe0);--h:Grenze,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}h3{font-size:24px}p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(32px,5vw,68px) max(16px,calc((100vw - 1200px)/2))}.blue{background:var(--blue);color:#fff}.stone{background:var(--stone)}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:light-dark(#23479c,#4468cf);color:#fff;border-color:transparent}:focus-visible{outline:3px solid var(--ruby);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ruby);margin:0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 1200px)/2));background:light-dark(#1a3678,#121f45)}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:700;color:#fff}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}a{color:light-dark(#23479c,#9db7ff)}.blue a{color:#fff}
+</style></head><body>
+<nav><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="models.html">IFC models</a><a href="drawings.html" aria-current="page">Drawings</a><a href="https://github.com/ibuilder/voussoir">GitHub</a></nav>
+<style>:root{--deep:var(--stone);--hot:var(--ruby);--pale:var(--ink)}h1{font-size:34px}</style><style>
+header{padding:14px 16px;background:var(--deep)}#t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--deep)}#t a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}select{font:600 16px "Public Sans",system-ui,sans-serif;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 10px;max-width:100%}
+#p{overflow:auto;height:calc(100dvh - 210px);min-height:420px;background:var(--line);padding:12px}#p canvas{display:block;margin:auto;background:#fff}
+</style>
+<header><h1>Drawings</h1></header><div id="t"><select id="s" aria-label="Sheet"></select><button id="a">Previous</button><button id="b">Next</button><button id="o" aria-label="Zoom out">−</button><button id="i" aria-label="Zoom in">+</button><button id="f">Fit</button><a id="d" download>Download sheet</a><a href="drawings/voussoir-plan-set.pdf" download>Download full set</a><span id="m" role="status"></span></div><div id="p" tabindex="0" aria-label="Drawing"><canvas id="c"></canvas></div>
+<script type="module">
+import * as J from './vendor/pdf.min.mjs';J.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs',location.href).href;
+const $=i=>document.getElementById(i),L=await (await fetch('drawings/index.json')).json().then(a=>a.map(([no,title])=>({no,title})));let n=Math.max(0,L.findIndex(x=>x.no===location.hash.slice(1))),z=0,doc,job;
+for(const x of L){const o=document.createElement('option');o.textContent=x.no+'  '+x.title;$('s').append(o)}
+async function paint(){const g=await doc.getPage(1),q=g.getViewport({scale:1}),fit=($('p').clientWidth-24)/q.width,k=z?fit*z:Math.max(fit,.0),dp=Math.min(devicePixelRatio||1,2),max=5000/q.width,sc=Math.min(k*dp,max),w=g.getViewport({scale:sc}),c=$('c');job?.cancel();c.width=w.width;c.height=w.height;c.style.width=q.width*k+'px';c.style.height=q.height*k+'px';job=g.render({canvasContext:c.getContext('2d'),viewport:w});try{await job.promise;document.body.dataset.ready=L[n].no}catch(e){if(e.name!=='RenderingCancelledException')throw e}}
+async function go(i){n=(i+L.length)%L.length;const f='drawings/'+L[n].no+'.pdf';$('s').selectedIndex=n;$('d').href=f;history.replaceState(null,'','#'+L[n].no);$('m').textContent='';try{doc=await J.getDocument(f).promise;await paint()}catch(e){$('m').textContent='This sheet could not be shown. Try the download.';console.error(e)}}
+$('s').onchange=()=>go($('s').selectedIndex);$('a').onclick=()=>go(n-1);$('b').onclick=()=>go(n+1);$('i').onclick=()=>{z=Math.min((z||1)*1.4,8);paint()};$('o').onclick=()=>{z=Math.max((z||1)/1.4,1);paint()};$('f').onclick=()=>{z=0;paint()};
+addEventListener('resize',()=>doc&&paint());$('p').addEventListener('keydown',e=>{if(e.key==='PageDown')go(n+1);if(e.key==='PageUp')go(n-1)});go(n);
+</script>
+</body></html>

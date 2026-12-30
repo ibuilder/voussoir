@@ -1,0 +1,731 @@
+{
+ "rows": [
+  [
+   "D1",
+   "Design, soil tests, engineering reviews",
+   "Before site",
+   78,
+   0,
+   78,
+   0,
+   "2028-01-02",
+   "2029-07-01"
+  ],
+  [
+   "D2",
+   "Permits, and fire official agrees the vault approach",
+   "Before site",
+   40,
+   58,
+   98,
+   2,
+   "2029-02-11",
+   "2029-11-18"
+  ],
+  [
+   "D3",
+   "Sample bay built and load tested off site",
+   "Before site",
+   30,
+   48,
+   78,
+   0,
+   "2028-12-03",
+   "2029-07-01"
+  ],
+  [
+   "D4",
+   "Quarry contract, first stone cut and stacked",
+   "Before site",
+   40,
+   70,
+   110,
+   0,
+   "2029-05-06",
+   "2030-02-10"
+  ],
+  [
+   "S1",
+   "Site set up: yard, saws, crane 1",
+   "Foundations",
+   10,
+   100,
+   110,
+   0,
+   "2029-12-02",
+   "2030-02-10"
+  ],
+  [
+   "F1",
+   "Dig and pour choir and crossing footings",
+   "Foundations",
+   15,
+   110,
+   125,
+   0,
+   "2030-02-10",
+   "2030-05-26"
+  ],
+  [
+   "F2",
+   "Service trenches, ground loop, buried mains",
+   "Foundations",
+   26,
+   116,
+   142,
+   242,
+   "2030-03-24",
+   "2030-09-22"
+  ],
+  [
+   "F3",
+   "Footings, nave and west front",
+   "Foundations",
+   15,
+   125,
+   140,
+   51,
+   "2030-05-26",
+   "2030-09-08"
+  ],
+  [
+   "P2W",
+   "Piers, outer walls, buttresses",
+   "Choir and apse",
+   58,
+   125,
+   183,
+   0,
+   "2030-05-26",
+   "2031-07-06"
+  ],
+  [
+   "P2A",
+   "Arcade arches, aisle vaults, triforium",
+   "Choir and apse",
+   32,
+   137,
+   169,
+   42,
+   "2030-08-18",
+   "2031-03-30"
+  ],
+  [
+   "P2C",
+   "Clerestory walls",
+   "Choir and apse",
+   21,
+   179,
+   200,
+   26,
+   "2031-06-08",
+   "2031-11-02"
+  ],
+  [
+   "P2R",
+   "Oak roof, boards and lead",
+   "Choir and apse",
+   8,
+   200,
+   208,
+   54,
+   "2031-11-02",
+   "2031-12-28"
+  ],
+  [
+   "P2F",
+   "Flying buttresses",
+   "Choir and apse",
+   38,
+   198,
+   236,
+   26,
+   "2031-10-19",
+   "2032-07-11"
+  ],
+  [
+   "P2V",
+   "High vault, with mortar resting before the centering drops",
+   "Choir and apse",
+   43,
+   236,
+   279,
+   26,
+   "2032-07-11",
+   "2033-05-08"
+  ],
+  [
+   "P2H",
+   "Pipes, ducts, wiring; pressure tests before floors close",
+   "Choir and apse",
+   12,
+   202,
+   214,
+   204,
+   "2031-11-16",
+   "2032-02-08"
+  ],
+  [
+   "P3W",
+   "Piers, outer walls, buttresses",
+   "Crossing and transepts",
+   72,
+   151,
+   223,
+   0,
+   "2030-11-24",
+   "2032-04-11"
+  ],
+  [
+   "P3A",
+   "Arcade arches, aisle vaults, triforium",
+   "Crossing and transepts",
+   28,
+   163,
+   191,
+   53,
+   "2031-02-16",
+   "2031-08-31"
+  ],
+  [
+   "P3C",
+   "Clerestory walls",
+   "Crossing and transepts",
+   23,
+   219,
+   242,
+   19,
+   "2032-03-14",
+   "2032-08-22"
+  ],
+  [
+   "P3R",
+   "Oak roof, boards and lead",
+   "Crossing and transepts",
+   10,
+   242,
+   252,
+   19,
+   "2032-08-22",
+   "2032-10-31"
+  ],
+  [
+   "P3V",
+   "High vault, with mortar resting before the centering drops",
+   "Crossing and transepts",
+   26,
+   252,
+   278,
+   19,
+   "2032-10-31",
+   "2033-05-01"
+  ],
+  [
+   "P3H",
+   "Pipes, ducts, wiring; pressure tests before floors close",
+   "Crossing and transepts",
+   12,
+   246,
+   258,
+   196,
+   "2032-09-19",
+   "2032-12-12"
+  ],
+  [
+   "P4W",
+   "Piers, outer walls, buttresses",
+   "Nave, east half",
+   46,
+   191,
+   237,
+   0,
+   "2031-08-31",
+   "2032-07-18"
+  ],
+  [
+   "P4A",
+   "Arcade arches, aisle vaults, triforium",
+   "Nave, east half",
+   21,
+   203,
+   224,
+   15,
+   "2031-11-23",
+   "2032-04-18"
+  ],
+  [
+   "P4C",
+   "Clerestory walls",
+   "Nave, east half",
+   16,
+   233,
+   249,
+   0,
+   "2032-06-20",
+   "2032-10-10"
+  ],
+  [
+   "P4R",
+   "Oak roof, boards and lead",
+   "Nave, east half",
+   7,
+   249,
+   256,
+   13,
+   "2032-10-10",
+   "2032-11-28"
+  ],
+  [
+   "P4F",
+   "Flying buttresses",
+   "Nave, east half",
+   22,
+   247,
+   269,
+   0,
+   "2032-09-26",
+   "2033-02-27"
+  ],
+  [
+   "P4V",
+   "High vault, with mortar resting before the centering drops",
+   "Nave, east half",
+   32,
+   269,
+   301,
+   0,
+   "2033-02-27",
+   "2033-10-09"
+  ],
+  [
+   "P4H",
+   "Pipes, ducts, wiring; pressure tests before floors close",
+   "Nave, east half",
+   12,
+   250,
+   262,
+   192,
+   "2032-10-17",
+   "2033-01-09"
+  ],
+  [
+   "P5W",
+   "Piers, outer walls, buttresses",
+   "Nave, west half",
+   41,
+   213,
+   254,
+   41,
+   "2032-02-01",
+   "2032-11-14"
+  ],
+  [
+   "P5A",
+   "Arcade arches, aisle vaults, triforium",
+   "Nave, west half",
+   20,
+   225,
+   245,
+   100,
+   "2032-04-25",
+   "2032-09-12"
+  ],
+  [
+   "P5C",
+   "Clerestory walls",
+   "Nave, west half",
+   15,
+   250,
+   265,
+   89,
+   "2032-10-17",
+   "2033-01-30"
+  ],
+  [
+   "P5R",
+   "Oak roof, boards and lead",
+   "Nave, west half",
+   7,
+   265,
+   272,
+   96,
+   "2033-01-30",
+   "2033-03-20"
+  ],
+  [
+   "P5F",
+   "Flying buttresses",
+   "Nave, west half",
+   16,
+   263,
+   279,
+   89,
+   "2033-01-16",
+   "2033-05-08"
+  ],
+  [
+   "P5V",
+   "High vault, with mortar resting before the centering drops",
+   "Nave, west half",
+   31,
+   279,
+   310,
+   89,
+   "2033-05-08",
+   "2033-12-11"
+  ],
+  [
+   "P5H",
+   "Pipes, ducts, wiring; pressure tests before floors close",
+   "Nave, west half",
+   12,
+   266,
+   278,
+   121,
+   "2033-02-06",
+   "2033-05-01"
+  ],
+  [
+   "C1",
+   "Support building and plant room",
+   "Choir opening",
+   60,
+   155,
+   215,
+   229,
+   "2030-12-22",
+   "2032-02-15"
+  ],
+  [
+   "C2",
+   "Choir floor, temporary windows and temporary west wall",
+   "Choir opening",
+   26,
+   279,
+   305,
+   139,
+   "2033-05-08",
+   "2033-11-06"
+  ],
+  [
+   "C3",
+   "Test choir systems, full alarm test last, fire marshal, first Mass",
+   "Choir opening",
+   10,
+   305,
+   315,
+   139,
+   "2033-11-06",
+   "2034-01-15"
+  ],
+  [
+   "W1",
+   "West front and towers to the roof line",
+   "West front",
+   62,
+   239,
+   301,
+   41,
+   "2032-08-01",
+   "2033-10-09"
+  ],
+  [
+   "W2",
+   "Portals, rose and gallery",
+   "West front",
+   36,
+   279,
+   315,
+   114,
+   "2033-05-08",
+   "2034-01-15"
+  ],
+  [
+   "W3",
+   "Tower tops, roofs, bells",
+   "West front",
+   61,
+   301,
+   362,
+   41,
+   "2033-10-09",
+   "2034-12-10"
+  ],
+  [
+   "T1",
+   "Lantern tower walls. All four arms must stand and brace the piers first",
+   "Tower and spire",
+   52,
+   305,
+   357,
+   0,
+   "2033-11-06",
+   "2034-11-05"
+  ],
+  [
+   "T2",
+   "Lantern vault",
+   "Tower and spire",
+   12,
+   387,
+   399,
+   0,
+   "2035-06-03",
+   "2035-08-26"
+  ],
+  [
+   "T3",
+   "Oak spire and lead. Crane 1 comes down first; a mobile crane finishes",
+   "Tower and spire",
+   30,
+   357,
+   387,
+   0,
+   "2034-11-05",
+   "2035-06-03"
+  ],
+  [
+   "X1",
+   "Windows",
+   "Glass, floors, furnishing",
+   30,
+   279,
+   309,
+   94,
+   "2033-05-08",
+   "2033-12-04"
+  ],
+  [
+   "X2",
+   "Floor heating and paving, nave",
+   "Glass, floors, furnishing",
+   16,
+   399,
+   415,
+   0,
+   "2035-08-26",
+   "2035-12-16"
+  ],
+  [
+   "X3",
+   "Organ, pews, altar, lighting focus",
+   "Glass, floors, furnishing",
+   34,
+   403,
+   437,
+   0,
+   "2035-09-23",
+   "2036-05-18"
+  ],
+  [
+   "Z1",
+   "Every system finished and signed off by its trade",
+   "Testing and opening",
+   4,
+   429,
+   433,
+   0,
+   "2036-03-23",
+   "2036-04-20"
+  ],
+  [
+   "Z2",
+   "Flush pipes, balance air and heat, set controls",
+   "Testing and opening",
+   6,
+   433,
+   439,
+   0,
+   "2036-04-20",
+   "2036-06-01"
+  ],
+  [
+   "Z3",
+   "Fire pump, roof mist, smoke exhaust and generator tests",
+   "Testing and opening",
+   3,
+   439,
+   442,
+   0,
+   "2036-06-01",
+   "2036-06-22"
+  ],
+  [
+   "Z4",
+   "Full fire alarm test with every other system live. Always last",
+   "Testing and opening",
+   2,
+   442,
+   444,
+   0,
+   "2036-06-22",
+   "2036-07-06"
+  ],
+  [
+   "Z5",
+   "Fire marshal witnesses and signs",
+   "Testing and opening",
+   2,
+   444,
+   446,
+   0,
+   "2036-07-06",
+   "2036-07-20"
+  ],
+  [
+   "Z6",
+   "Certificate of occupancy",
+   "Testing and opening",
+   2,
+   446,
+   448,
+   0,
+   "2036-07-20",
+   "2036-08-03"
+  ],
+  [
+   "Z7",
+   "Staff training, rehearsals, organ voicing",
+   "Testing and opening",
+   6,
+   448,
+   454,
+   0,
+   "2036-08-03",
+   "2036-09-14"
+  ],
+  [
+   "Z8",
+   "Dedication",
+   "Testing and opening",
+   0,
+   454,
+   454,
+   0,
+   "2036-09-14",
+   "2036-09-14"
+  ]
+ ],
+ "weeks": 454,
+ "years": 8.73076923076923,
+ "start": "2028-01-02",
+ "site": "2029-12-02",
+ "onsite": 6.80769230769231,
+ "choir": "2034-01-15",
+ "people": 252,
+ "dedication": "2036-09-14",
+ "curve": [
+  [
+   0,
+   0
+  ],
+  [
+   26,
+   0
+  ],
+  [
+   52,
+   0
+  ],
+  [
+   78,
+   0
+  ],
+  [
+   104,
+   0
+  ],
+  [
+   130,
+   63
+  ],
+  [
+   156,
+   154
+  ],
+  [
+   182,
+   217
+  ],
+  [
+   208,
+   154
+  ],
+  [
+   234,
+   252
+  ],
+  [
+   260,
+   161
+  ],
+  [
+   286,
+   98
+  ],
+  [
+   312,
+   77
+  ],
+  [
+   338,
+   77
+  ],
+  [
+   364,
+   0
+  ],
+  [
+   390,
+   0
+  ],
+  [
+   416,
+   0
+  ],
+  [
+   442,
+   0
+  ],
+  [
+   468,
+   0
+  ],
+  [
+   494,
+   0
+  ],
+  [
+   520,
+   0
+  ],
+  [
+   546,
+   0
+  ],
+  [
+   572,
+   0
+  ],
+  [
+   598,
+   0
+  ],
+  [
+   624,
+   0
+  ],
+  [
+   650,
+   0
+  ],
+  [
+   676,
+   0
+  ],
+  [
+   702,
+   0
+  ]
+ ]
+}
