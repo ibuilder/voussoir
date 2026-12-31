@@ -50,7 +50,32 @@ def loads(vol):
     wall = B*(Z_CLE-Z_ARC+Z_WALL-Z_CLE)*T*.74*G; roof = B*W/2*1.7*1.9; v = vault(); aisle = B*A/2*1.3*.2*G*1.3; nave = wall+roof+v["half"]*1.25+aisle+math.pi*.62**2*8*G+150
     tower = (4*W*(Z_TOW-Z_WALL)*T*.86+4*T*T*(Z_TOW-Z_HIGH)+4*(W*(Z_WALL-Z_HIGH)-W*RISE_HI*.72)*T+4*math.pi*1.15**2*(Z_HIGH-8)*.6+4*math.pi*1.28**2*8)*G+vaultw(W)+900+1300; return dict(nave=nave, crossing=tower/4+350, spire=900)
 def vaultw(L): return L*L*1.35*.2*G*1.5
+def wind(z):
+    """Service wind pressure at height z, Pa: 0.6 of the design gust, open ground, ASCE 7 velocity profile."""
+    return .6*.613*(WIND_MPH*.44704)**2*.85*2.01*(max(z, 4.6)/274.3)**(2/9.5)
+def push(z0, z1, width, cf=1.35, n=40):
+    z = np.linspace(z0, z1, n+1); m = (z[1:]+z[:-1])/2; dz = (z1-z0)/n; w = np.array([width(t) if callable(width) else width for t in m]); p = np.array([wind(t) for t in m])*cf*w*dz/1000; return p.sum(), (p*(m-z0)).sum()                      # kN, kNm about z0
+def towers():
+    out = {}; L = loads(None)
+    H1, M1 = push(Z_WALL, Z_TOW, W+2*T); r = 5.9; H2, M2 = push(Z_TOW, Z_SPIRE, lambda z: 2*r*(Z_SPIRE-z)/(Z_SPIRE-Z_TOW)); lev = 2*IN; Mb = M1+H1*(Z_WALL-Z_HIGH)+M2+H2*(Z_TOW-Z_HIGH); pr = L["crossing"]; out["lantern"] = dict(name="Lantern tower and spire on four piers", H=H1+H2, M=Mb, dead=pr*4, change=Mb/lev/2, factor=pr*4*IN/Mb)
+    Ws = 75*9.+190*.022*113*1.0+60; Ms = M2; ax = 5.4; out["spire"] = dict(name="Oak and lead spire on the tower", H=H2, M=Ms, dead=Ws, factor=Ws*ax/Ms, hold=max(0, (2*Ms-Ws*ax)/(2*ax)/4))
+    w = A+2*T; Hw, Mw = push(0, Z_WTOW, w); Hc, Mc = push(Z_WTOW, Z_WTOW+10.5, lambda z: 7.7*(Z_WTOW+10.5-z)/10.5); Mw += Mc+Hc*Z_WTOW; ar = (w*w-A*A)*.80; Wt = ar*Z_WTOW*G+350; Zs = (w**4-A**4)/(6*w)*.80; out["west"] = dict(name="West tower, standing alone", H=Hw+Hc, M=Mw, dead=Wt, factor=Wt*w/2/Mw, stress=(Wt/ar/1000, (Wt/ar-Mw/Zs)/1000, (Wt/ar+Mw/Zs)/1000)); return out
+def quake():
+    """Seismic category A needs 1% of the weight sideways. The masonry check: how hard can the ground shove the cross-section before it rocks over?"""
+    b = buttress()["cases"]["Still air"]; N_ = b["N"]; y = T+A+T; hcg = 8.2; cap = b["toe"]/hcg*.9; return dict(ss=SS, s1=S1, sds=SS*2/3*.9, need=.01, capacity=cap, factor=cap/.01, short=cap/(SS*2/3*2.5/1.5*1.0))
+def stages():
+    """The half-built church. Each case is one 6 m bay or one tower, in service wind."""
+    q = wind(22)/1000; o = []
+    def st(n, W_, arm, M_, fix): o.append(dict(name=n, W=W_, M=M_, factor=W_*arm/M_, fix=fix))
+    h = Z_WALL-13.6; st("High wall up, no roof and no flyers", B*h*T*.74*G, T/2, q*1.3*B*h*h/2, "Brace to the scaffold; never leave more than one bay free")
+    h = Z_WALL-Z_CLE; st("High wall with flyers in place, no vault", B*h*T*.70*G+280, T/2+.9, q*1.3*B*h*h/2*.55, "Flyers prop the wall; timber struts keep them from pushing in")
+    v = vault(); hz = Z_HIGH+2-13.6; st("High vault closed with no flyers", B*(Z_WALL-13.6)*T*.74*G+v["half"]+B*W/2*3.2, T/2-.15, v["push"][0]*hz, "Not allowed. The margin falls below 2")
+    H1, M1 = push(Z_WALL, Z_TOW, W+2*T); L = loads(None)["crossing"]*4*.72; st("Lantern tower at full height, no spire", L, IN, M1+H1*(Z_WALL-Z_HIGH), "Safe once all four arms stand")
+    a = math.pi*.62**2; st("Nave pier alone, 8 m high", a*8*G, .7, wind(6)/1000*1.2*1.6*8*8/2, "Guy or brace until the arcade closes"); return o
+def bearing():
+    """Weight on the ground under each kind of support. Limestone near Georgetown should carry it, but borings decide."""
+    L = loads(None); t = towers(); w = A+2*T; return [dict(name="Crossing pier pad, 6.4 m square", N=L["crossing"]+6.4*6.4*2.2*24, area=6.4**2), dict(name="Nave pier pad", N=L["nave"]+3.5*3.5*24*1.0, area=math.pi*(.62+.17+.18+.95)**2), dict(name="West tower strips", N=t["west"]["dead"]*1.05, area=(w+1.9)**2-(A-1.9)**2), dict(name="Main buttress strip", N=buttress()["cases"]["Still air"]["N"]*1.1, area=(1.3+1.9)*(3.9+T+1.9)*.9)]
 def report():
-    lo = Arch(B/2, RISE_LO); a = arch(B/2, RISE_LO, lo.R-.8, lo.R-.1, T, G*T*.85, Z_CLE-Z_ARC); L = loads(None); cr = Arch(W/2, RISE_HI); x = arch(W/2, RISE_HI, cr.R-1.05, cr.R, T, G*T, Z_TOW-Z_HIGH); return dict(arcade=a, crossing=x, buttress=buttress(), piers=piers(L), loads=L)
+    lo = Arch(B/2, RISE_LO); a = arch(B/2, RISE_LO, lo.R-.8, lo.R-.1, T, G*T*.85, Z_CLE-Z_ARC); L = loads(None); cr = Arch(W/2, RISE_HI); x = arch(W/2, RISE_HI, cr.R-1.05, cr.R, T, G*T, Z_TOW-Z_HIGH); return dict(arcade=a, crossing=x, buttress=buttress(), piers=piers(L), loads=L, towers=towers(), quake=quake(), stages=stages(), bearing=[{**b, "kpa": b["N"]/b["area"]} for b in bearing()])
 if __name__ == "__main__":
     import json; r = report(); json.dump(r, open("docs/statics.json", "w"), indent=1, default=lambda o: bool(o) if isinstance(o, np.bool_) else float(o)); print(json.dumps(json.load(open("docs/statics.json")), indent=1))

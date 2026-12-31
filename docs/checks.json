@@ -1,0 +1,35 @@
+{
+ "files": [
+  [
+   "voussoir-cathedral.ifc",
+   19286,
+   0,
+   0
+  ],
+  [
+   "voussoir-bay.ifc",
+   1452,
+   0,
+   0
+  ],
+  [
+   "voussoir-grounds.ifc",
+   378,
+   0,
+   0
+  ],
+  [
+   "voussoir-temporary-works.ifc",
+   32,
+   0,
+   0
+  ]
+ ],
+ "pairs": 7841,
+ "openings": 420,
+ "collisions": 0,
+ "solids": 18244,
+ "open": 87,
+ "stone_overlap": 19.639999999999997,
+ "joints": 4319
+}

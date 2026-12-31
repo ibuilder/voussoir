@@ -16,7 +16,7 @@ with sync_playwright() as p:
         for v in ("cut", "arches", "systems"): g.click(f"#modes [data-m={v}]"); g.wait_for_timeout(1800); g.locator("#stage").screenshot(path=shots/f"{name}-{v}.png")
         g.click("#skey [data-s='Water mist']"); g.wait_for_timeout(600); g.locator("#stage").screenshot(path=shots/f"{name}-mist.png"); g.click("#modes [data-m=whole]"); g.click("[data-v=out]"); g.locator("#prog").fill("20"); g.wait_for_timeout(1800); g.locator("#stage").screenshot(path=shots/f"{name}-build.png")
         "Finished in " in g.locator("#big").inner_text() or bad.append("calculator is silent"); g.locator("#big").inner_text().endswith(str(json.load(open("docs/figures.json"))["open"])) or bad.append("calculator and workbook disagree"); g.click("[data-k=bay]"); g.wait_for_timeout(2500); g.locator("#stage").screenshot(path=shots/f"{name}-bay.png")
-        for f in ("index.html", "guide.html"):
+        for f in ("index.html", "plan.html", "guide.html"):
             g.goto(U+f); g.wait_for_timeout(500); wide(); g.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); g.wait_for_function("[...document.images].every(i => i.complete)"); g.evaluate("[...document.images].every(i => i.naturalWidth)") or bad.append(f"{f} picture missing"); g.screenshot(path=shots/f"{name}-{f[:-5]}.png", full_page=True)
             for a in set(g.evaluate("[...document.querySelectorAll('a')].map(a => a.getAttribute('href'))")):
                 if a.startswith("#"): g.evaluate("i => !!document.getElementById(i)", a[1:]) or bad.append(f"{f} dead anchor {a}")

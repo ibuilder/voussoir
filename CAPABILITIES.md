@@ -6,25 +6,29 @@
 
 | Item | What exists | What is checked |
 | --- | --- | --- |
-| Cathedral model | 17,538 parts | IFC4 schema, unique IDs |
+| Cathedral model | 18,784 parts | IFC4 schema, unique IDs |
 | Arches and vaults | 9,938 stones from 38 shapes | Every arch in a vault meets one height; line of push fits the stone for one bay |
-| Systems | 6.9 km in 11 networks, 3,329 connections | Each network is joined up. No collisions with stone or each other |
-| Drawings | 36 sheets | Every sheet opens and has content |
+| Systems | 8.2 km in 12 networks, 4,319 connections | Each network is joined up. No collisions with stone or each other |
+| Support building and grounds | Rooms, doors, services, levels, paving, mains | Same collision check, all files together |
+| Structure | Arches, buttresses, towers, wind, earthquake, half-built stages | Hand sums with a margin at every stage |
+| Drawings | 62 sheets | Every sheet opens and has content |
 | Pro forma and schedule | Live formulas | No formula errors; the website matches |
 | Website | 3D model, IFC viewer, drawings, guide | Every page on a desktop and a phone |
 
 ## Draft: real numbers, weak footing
 
 - **Prices and crew rates.** Nearly all are estimates.
-- **Structure.** Hand sums for one bay and one crossing pier.
+- **Structure.** Hand sums for typical parts. No computer model of the whole building.
 - **System sizes.** Rules of thumb. No pressure, airflow or smoke calculations.
 - **Overlaps between stones.** Neighboring parts share about 0.1% of the stone volume, mostly where springers and rubble meet.
 
 ## Missing
 
-- Earthquake, soil, tower and spire checks, and checks of the half-built stages
+- Borings, a cave survey, and a real parcel
+- Any contact with the Diocese of Austin
 - A fire official's agreement on leaving sprinklers out of the vaulted spaces
 - Beam smoke detectors, exit lights, sound, pendant lights and controls
-- Rooms and services inside the support building beyond the plant room and toilets
+- Fresh air ducts, outlets and the two hall beams in the support building
+- Reinforcement lists and full details
 - Wall stones one by one. Walls, piers and buttresses are single solids
-- Bids from masons, and a real site
+- Bids from masons

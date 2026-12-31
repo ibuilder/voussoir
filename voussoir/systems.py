@@ -2,9 +2,9 @@
 import json, pathlib
 from shapely.geometry import LineString
 from .build import *
-SYS = dict(heat=("Heating water", "HEATING"), geo=("Ground loop", "HEATING"), air=("Supply air", "VENTILATION"), exhaust=("Lantern exhaust", "EXHAUST"), mist=("Water mist and hose", "FIREPROTECTION"), power=("Power and light", "ELECTRICAL"), alarm=("Fire alarm and voice", "SIGNAL"), water=("Cold water", "DOMESTICCOLDWATER"), drain=("Drainage", "DRAINAGE"), storm=("Rainwater", "STORMWATER"), bolt=("Lightning protection", "EARTHING"))
-COLOR.update(heat="d9482b", geo="b5651d", air="4aa8c9", exhaust="7fc4d8", mist="c8102e", power="e0a800", alarm="7b3fb5", water="2a6fd6", drain="6b5a3a", storm="2f8f83", bolt="3fae49", trench="b3ada0", support="ded5c4", equip="8fa3ad", sleeve="ff66cc", lamp="ffd95a", loop="e8765c")
-MATERIAL.update(heat="Steel, insulated", geo="Polyethylene", air="Galvanized steel, insulated", exhaust="Galvanized steel", mist="Stainless steel", power="Copper in steel conduit", alarm="Copper in steel conduit, fire rated", water="Copper", drain="Cast iron", storm="Cast iron and lead", bolt="Copper", trench="Reinforced concrete", support="Outline only", loop="Cross-linked polyethylene")
+SYS = dict(heat=("Heating water", "HEATING"), geo=("Ground loop", "HEATING"), air=("Supply air", "VENTILATION"), exhaust=("Lantern exhaust", "EXHAUST"), mist=("Water mist and hose", "FIREPROTECTION"), power=("Power and light", "ELECTRICAL"), alarm=("Fire alarm and voice", "SIGNAL"), water=("Cold water", "DOMESTICCOLDWATER"), sprk=("Sprinklers", "FIREPROTECTION"), drain=("Drainage", "DRAINAGE"), storm=("Rainwater", "STORMWATER"), bolt=("Lightning protection", "EARTHING"))
+COLOR.update(heat="d9482b", geo="b5651d", air="4aa8c9", exhaust="7fc4d8", mist="c8102e", sprk="e8505b", power="e0a800", alarm="7b3fb5", water="2a6fd6", drain="6b5a3a", storm="2f8f83", bolt="3fae49", trench="b3ada0", support="ded5c4", equip="8fa3ad", sleeve="ff66cc", lamp="ffd95a", loop="e8765c")
+MATERIAL.update(heat="Steel, insulated", geo="Polyethylene", air="Galvanized steel, insulated", exhaust="Galvanized steel", mist="Stainless steel", sprk="Steel", power="Copper in steel conduit", alarm="Copper in steel conduit, fire rated", water="Copper", drain="Cast iron", storm="Cast iron and lead", bolt="Copper", trench="Reinforced concrete", support="Outline only", loop="Cross-linked polyethylene")
 COLOR["space"] = "ffffff"
 Z = dict(air=-1.0, power=-1.45, alarm=-1.58, mist=-1.73, water=-1.87, heatF=-2.03, heatR=-2.26, drain=-2.48); OFF = dict(air=.30, power=-.55, alarm=-.55, mist=-.65, water=-.45, heatF=-.62, heatR=-.62, drain=-.62)
 SZ = dict(air=(.9, .7), power=(.32, .07), alarm=(.2, .07), mist=.05, water=.03, heatF=.08, heatR=.08, drain=.06)
@@ -17,14 +17,14 @@ def region(x, y, z):
     if abs(x) <= X0: return 3
     return 4 if x > -31.4 else 5 if x > -55.4 else 6
 class Net:
-    def __init__(s, c): s.c, s.M = c, c.M; s.E = []; s.Q = {}; s.len = {}; s.count = {}; s.els = {}; s.links = []; s.inc = {}; s.links_ = []; s.items = []; s.lenp = {}; s.cntp = {}
+    def __init__(s, c): s.c, s.M = c, c.M; s.E = []; s.Q = {}; s.len = {}; s.count = {}; s.els = {}; s.links = []; s.inc = {}; s.reg = region; s.links_ = []; s.items = []; s.lenp = {}; s.cntp = {}
     def k(s, sy, p): return (sy, *(round(float(v), 2)+0. for v in p))
     def run(s, sy, pts, size, ph=None, z0=None):
         for a, b in zip(pts, pts[1:]):
             if np.linalg.norm(np.array(a, float)-np.array(b, float)) > .02: s.E.append((sy, tuple(a), tuple(b), size, ph))
     def eq(s, sy, p, cls, name, q, tag="equip", kind=None, trim=0., typ=None, o=(0, 0, 0), X=(1, 0, 0), more=(), ph=None):
         """Equipment that ends or joins a run at p, and at any other (system, point) in more."""
-        ph = ph or region(*p); st = s.c.S["G"] if p[2] < -.01 else s.c.st(p[2]); e = s.M.add(st, cls, name, q, tag, ph, 8, o, X, kind=kind, typ=typ); s.els.setdefault(sy, []).append(e); s.count[name] = s.count.get(name, 0)+1; s.items.append((name, sy, p, tuple(o))); q_ = f"{name}|{ph}"; s.cntp[q_] = s.cntp.get(q_, 0)+1
+        ph = ph or s.reg(*p); st = s.c.S["G"] if p[2] < -.01 else s.c.st(p[2]); e = s.M.add(st, cls, name, q, tag, ph, 8, o, X, kind=kind, typ=typ); s.els.setdefault(sy, []).append(e); s.count[name] = s.count.get(name, 0)+1; s.items.append((name, sy, p, tuple(o))); q_ = f"{name}|{ph}"; s.cntp[q_] = s.cntp.get(q_, 0)+1
         for y, r in ((sy, p), *more): s.Q[s.k(y, r)] = (e, trim)
         for y in {m[0] for m in more}-{sy}: s.els.setdefault(y, []).append(e)
         return e
@@ -39,7 +39,7 @@ class Net:
             sy, *p = k
             if k in s.Q: fit[k] = s.Q[k]; continue
             if len(L) < 2: fit[k] = (None, 0.); continue
-            sz = max((s.E[i][3] for i in L), key=half); t = half(sz)*(3.4 if sy == "bolt" else 1.25)+.004; ph = region(*p); box = isinstance(sz, tuple); tz = sz[1]/2*1.1 if box else t
+            sz = max((s.E[i][3] for i in L), key=half); t = half(sz)*(3.4 if sy == "bolt" else 1.25)+.004; ph = s.reg(*p); box = isinstance(sz, tuple); tz = sz[1]/2*1.1 if box else t
             vert = any(abs(s.E[i][1][2]-s.E[i][2][2]) > .03 for i in L); tz = max(tz, t) if vert and box and sy in ("power", "alarm") else tz
             e = s.M.add(s.c.S["G"] if p[2] < -.01 else s.c.st(p[2]), SEG.get(sy, (0, 0, "IfcPipeFitting"))[2], SYS[sy][0]+" joint", bx(-t, -t, -tz, t, t, tz), sy, ph, 8, p, kind="JUNCTION" if len(L) > 2 and sy not in ("power", "alarm") else None); s.els.setdefault(sy, []).append(e); fit[k] = (e, t)
         for sy, a, b, sz, ph in s.E:
@@ -50,7 +50,7 @@ class Net:
             P, L_ = A+d*ta, n-ta-tb; X = np.cross(UP, d); X = np.array((1., 0, 0)) if np.linalg.norm(X) < 1e-6 else X; sh = ext(sbox(-sz[0]/2, -sz[1]/2, sz[0]/2, sz[1]/2), (0, 0, 0), (0, 0, 1), L_, (1, 0, 0)) if isinstance(sz, tuple) else cyl(0, 0, 0, L_, sz, 8); cls, kd, _ = SEG.get(sy, ("IfcPipeSegment", "RIGIDSEGMENT", 0)); mid = (A+B_)/2
             if isinstance(sz, tuple) and abs(d[2]) < .9: Zx = nrm(X)
             else: Zx = nrm(X)
-            e = s.M.add(s.c.S["G"] if min(a[2], b[2]) < -.01 else s.c.st(min(a[2], b[2])), cls, SYS[sy][0]+(" duct" if sy in ("air", "exhaust") else " conductor" if sy == "bolt" else " conduit" if sy in ("power", "alarm") else " pipe"), sh, sy, ph or region(*mid), 8, P, Zx, d, kind=kd); s.els.setdefault(sy, []).append(e); s.len[sy] = s.len.get(sy, 0)+n; q_ = f"{sy}|{ph or region(*mid)}"; s.lenp[q_] = s.lenp.get(q_, 0)+n
+            e = s.M.add(s.c.S["G"] if min(a[2], b[2]) < -.01 else s.c.st(min(a[2], b[2])), cls, SYS[sy][0]+(" duct" if sy in ("air", "exhaust") else " conductor" if sy == "bolt" else " conduit" if sy in ("power", "alarm") else " pipe"), sh, sy, ph or s.reg(*mid), 8, P, Zx, d, kind=kd); s.els.setdefault(sy, []).append(e); s.len[sy] = s.len.get(sy, 0)+n; q_ = f"{sy}|{ph or s.reg(*mid)}"; s.lenp[q_] = s.lenp.get(q_, 0)+n
             for en, p, q in ((ea, a, P), (eb, b, P+d*L_)):
                 if en: s.links.append((s.port(en, p), s.port(e, q)))
         for e, l, p in s.links_: s.links.append((s.port(e, p), s.port(l, p)))
@@ -189,24 +189,23 @@ def install(c):
     c.net = n; return n
 BX0, BX1, BY0, BY1 = -52., -17., 24., 41.
 def plant(n, r):
-    """Support building outline with the plant room below it, and the service entries."""
-    M, G, F_ = n.M, n.c.S["G"], n.c.S["F"]; P = sbox(BX0, BY0, BX1, BY1); b = sbox(BX0+2, BY0, BX1, BY1); w = P.difference(P.buffer(-.4, join_style=2)); add = lambda st, cls, nm, q, kd: M.add(st, cls, nm, q, "support", 2, 3, kind=kd)
-    bw = b.difference(b.buffer(-.3, join_style=2)).difference(sbox(XP-.8, BY0-1, XP+.8, BY0+1)); add(G, "IfcSlab", "Plant room floor", plan(b, -4.2, -3.9), "BASESLAB"); add(G, "IfcWall", "Plant room walls", parts(bw, lambda g: plan(g, -3.9, -.3)), "SOLIDWALL"); add(G, "IfcSlab", "Support building ground slab", plan(P, -.3, 0), "FLOOR")
-    door = unary_union([sbox(BX0-1, 31, BX0+1, 33.2), sbox(-36, BY0-1, -33, BY0+1)]); add(F_, "IfcWall", "Support building ground floor walls", parts(w.difference(door), lambda g: plan(g, 0, 3.9)), "SOLIDWALL"); add(F_, "IfcSlab", "Support building first floor", plan(P, 3.9, 4.2), "FLOOR"); add(F_, "IfcWall", "Support building first floor walls", parts(w, lambda g: plan(g, 4.2, 7.8)), "SOLIDWALL"); cy = (BY0+BY1)/2; n.c.put(F((BX0, cy), 0), 0, "IfcRoof", "Support building roof", side([(-9, 7.8), (0, 12.6), (9, 7.8)], 0, BX1-BX0), "support", 2, 3)
+    """Plant room under the support building, and the service entries."""
+    from . import support; support.shell(n.c)
     L = lambda q, *pts: r(key_(q), [(XP+OFF[q], 24.0, Z[q]), *[(x if x is not None else XP+OFF[q], y, Z[q]) for x, y in pts]], SZ[q]); key_ = lambda q: "heat" if q[:4] == "heat" else q; U = lambda x0, y0, z0, x1, y1, z1: bx(x0, y0, z0, x1, y1, z1)
     L("heatF", (None, 26.5), (-30., 26.5)); L("heatR", (None, 28.2), (-30., 28.2)); n.eq("heat", (-30., 26.5, Z["heatF"]), "IfcTank", "Heat store", U(-30, 25.4, -3.9, -28, 31.4, -1.2), "equip", "STORAGE", more=(("heat", (-30., 28.2, Z["heatR"])), *[("heat", (-28., y, -2.4)) for y in (26.4, 28.4, 30.4)]))
-    for y in (26.4, 28.4, 30.4): r("heat", [(-28., y, -2.4), (-26., y, -2.4)], .06); n.eq("heat", (-26., y, -2.4), "IfcUnitaryEquipment", "Ground source heat pump, 120 kW", U(-26, y-.8, -3.9, -24, y+.8, -1.8), "equip", "SPLITSYSTEM", more=(("geo", (-24., y, -2.2)),)); r("geo", [(-24., y, -2.2), (-22.5, y, -2.2)], .06)
-    ys = (22.5, 28.5, 34.5, 40.5); xs = [12+6*i for i in range(8)]; r("geo", [(-22.5, 26.4, -2.2), (-22.5, 28.4, -2.2), (-22.5, 30.4, -2.2), (-22.5, 32.2, -2.2), *[(x, 32.2, -2.2) for x in xs]], .08, 2)
+    for y in (26.4, 28.4, 30.4): r("heat", [(-28., y, -2.4), (-26., y, -2.4)], .06); n.eq("heat", (-26., y, -2.4), "IfcUnitaryEquipment", "Ground source heat pump, 140 kW", U(-26, y-.8, -3.9, -24, y+.8, -1.8), "equip", "SPLITSYSTEM", more=(("geo", (-24., y, -2.2)),)); r("geo", [(-24., y, -2.2), (-22.5, y, -2.2)], .06)
+    ys = (22.5, 28.5, 34.5, 40.5); xs = [12+6*i for i in range(10)]; r("geo", [(-22.5, 26.4, -2.2), (-22.5, 28.4, -2.2), (-22.5, 30.4, -2.2), (-22.5, 32.2, -2.2), *[(x, 32.2, -2.2) for x in xs]], .08, 2)
     for x in xs:
-        for a, b_ in ((28.5, 22.5), (34.5, 40.5)): r("geo", [(x, 32.2, -2.2), (x, a, -2.2), (x, b_, -2.2)], .03, 2); [n.eq("geo", (x, y, -2.2), "IfcPipeSegment", "Borehole, 170 m deep", cyl(0, 0, -172.2, -2.15, .075, 6), "geo", "RIGIDSEGMENT", .075, o=(x, y, 0), ph=2) for y in (a, b_)]
+        for Y_ in ((28.5, 22.5), (34.5, 40.5, 46.5, 52.5)): r("geo", [(x, 32.2, -2.2), *[(x, y, -2.2) for y in Y_]], .03, 2); [n.eq("geo", (x, y, -2.2), "IfcPipeSegment", "Borehole, 170 m deep", cyl(0, 0, -172.2, -2.15, .075, 6), "geo", "RIGIDSEGMENT", .075, o=(x, y, 0), ph=2) for y in Y_]
     L("air", (None, 27.5), (-41., 27.5)); n.eq("air", (-41., 27.5, Z["air"]), "IfcUnitaryEquipment", "Air handler, 6 m³ a second", U(-47, 26., -3.4, -41, 29., -.55), "equip", "AIRHANDLER", more=(("air", (-44., 26., -.95)),)); r("air", [(-44., 26., -.95), (-44., 25.2, -.95), (-44., 25.2, 3.0), (-44., 24.05, 3.0)], (1.1, .8)); n.eq("air", (-44., 24.05, 3.0), "IfcAirTerminal", "Fresh air louver", U(-45.2, 23.9, 2.3, -42.8, 24.05, 3.7), "air", "LOUVRE")
-    L("mist", (None, 36.4), (-40., 36.4)); n.eq("mist", (-40., 36.4, Z["mist"]), "IfcPump", "Mist pump set", U(-41.6, 35.6, -3.9, -40, 37.2, -1.4), "equip", "USERDEFINED", typ="High-pressure mist pump", more=(("mist", (-41.6, 36.4, -2.6)),)); r("mist", [(-41.6, 36.4, -2.6), (-43., 36.4, -2.6)], .08); n.eq("mist", (-43., 36.4, -2.6), "IfcTank", "Fire water tank, 60 m³", U(-49, 34.4, -3.9, -43, 38.4, -1.3), "equip", "STORAGE", more=(("water", (-46., 38.4, -1.87)),))
-    L("water", (None, 39.6)); wx = XP+OFF["water"]; fx = [wx+1.2+.95*i for i in range(11)]; bxs = [wx+12.1+.8*i for i in range(3)]; r("water", [(-91.5, 39.6, Z["water"]), (-46., 39.6, Z["water"]), (wx, 39.6, Z["water"]), *[(x, 39.6, Z["water"]) for x in fx+bxs]], .03); r("water", [(-46., 39.6, Z["water"]), (-46., 38.4, Z["water"])], .03)
-    L("drain", (None, 33.7)); dx = XP+OFF["drain"]; r("drain", [(-91.5, 33.7, Z["drain"]), (dx, 33.7, Z["drain"]), (dx, 38.9, Z["drain"]), *[(x, 38.9, Z["drain"]) for x in fx+bxs]], .06)
+    L("mist", (None, 36.4), (-40., 36.4)); n.eq("mist", (-40., 36.4, Z["mist"]), "IfcPump", "Mist pump set", U(-41.6, 35.6, -3.9, -40, 37.2, -1.4), "equip", "USERDEFINED", typ="High-pressure mist pump", more=(("mist", (-41.6, 36.4, -2.6)),)); r("mist", [(-41.6, 36.4, -2.6), (-43., 36.4, -2.6)], .08); n.eq("mist", (-43., 36.4, -2.6), "IfcTank", "Fire water tank, 60 m³", U(-49, 34.4, -3.9, -43, 38.4, -1.3), "equip", "STORAGE", more=(("water", (-46., 38.4, -1.87)), ("sprk", (-43.0, 34.6, -2.6))))
+    L("water", (None, 39.6)); wx = XP+OFF["water"]; fx = [wx+1.2+.95*i for i in range(11)]; bxs = [wx+12.1+.8*i for i in range(3)]; r("water", [(-91.5, 39.6, Z["water"]), (-46., 39.6, Z["water"]), (wx, 39.6, Z["water"]), *[(x, 39.6, Z["water"]) for x in fx+bxs+[-18.5]]], .03); r("water", [(-46., 39.6, Z["water"]), (-46., 38.4, Z["water"])], .03)
+    L("drain", (None, 33.7)); dx = XP+OFF["drain"]; r("drain", [(-91.5, 33.7, Z["drain"]), (dx, 33.7, Z["drain"]), (dx, 38.9, Z["drain"]), *[(x, 38.9, Z["drain"]) for x in fx+bxs+[-18.5]]], .06)
     for i, x in enumerate(fx+bxs):
         wc = i < 11; r("water", [(x, 39.6, Z["water"]), (x, 39.6, .45)], .012); r("drain", [(x, 38.9, Z["drain"]), (x, 38.9, -.02)] if wc else [(x, 38.9, Z["drain"]), (x, 38.9, .4)], .05 if wc else .025); nm = "Toilet" if wc else "Double basin"; n.eq("water", (x, 39.6, .45), "IfcSanitaryTerminal", nm, U(x-.2, 38.7, 0.0, x+.2, 39.5, .42) if wc else U(x-.35, 38.75, .42, x+.35, 39.5, .85), "equip", "TOILETPAN" if wc else "WASHHANDBASIN", more=(("drain", (x, 38.9, -.02 if wc else .4)),))
     L("power", (None, 33.0), (-28.5, 33.0)); n.eq("power", (-28.5, 33.0, Z["power"]), "IfcElectricDistributionBoard", "Main switchboard", U(-28.5, 32.0, -3.9, -27.7, 34.6, -1.2), "equip", "SWITCHBOARD", more=(("power", (-27.7, 34.0, -1.45)),)); r("power", [(-27.7, 34.0, -1.45), (-14.5, 34.0, -1.45), (-14.5, 34.0, -.05)], .08); n.eq("power", (-14.5, 34.0, -.05), "IfcTransformer", "Transformer, 300 kVA", U(-15.4, 33.2, -.05, -13.4, 34.9, 1.8), "equip", "VOLTAGE", more=(("power", (-14.5, 34.9, .6)),)); r("power", [(-14.5, 34.9, .6), (-14.5, 36.4, .6)], .08); n.eq("power", (-14.5, 36.4, .6), "IfcElectricGenerator", "Standby generator, 150 kW", U(-15.4, 36.4, -.05, -13.4, 40.2, 2.0), "equip", "STANDALONE")
     L("alarm", (None, 32.0), (-32.0, 32.0)); n.eq("alarm", (-32.0, 32.0, Z["alarm"]), "IfcUnitaryControlElement", "Main fire alarm panel", U(-32.0, 31.6, -2.2, -31.7, 32.4, -1.3), "alarm", "ALARMPANEL")
+    support.services(n, r)
 def storm(n, r):
     zM = -3.4; hop = lambda p, X=(1, 0, 0): n.eq("storm", p, "IfcWasteTerminal", "Rainwater head", bx(-.14, -.08, 0, .14, .14, .25), "storm", "ROOFDRAIN", 0., o=p, X=X)
     for k in (1, -1):

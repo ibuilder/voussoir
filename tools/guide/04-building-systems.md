@@ -5,8 +5,9 @@ Medieval builders had no wires to hide. This one has @@pipe@@ km of pipe, duct a
 | System | How it works |
 | --- | --- |
 | Heat | @@bores@@ boreholes feed three heat pumps. @@loop@@ km of tube warms the floor |
+| Cooling | The same heat pumps remove about @@cool@@ kW on a 37 °C day, from the lowest 4 m only |
 | Air | Comes up slowly through @@grilles@@ floor grilles and leaves through the open boss of the lantern vault |
-| Fire | @@heads@@ water mist heads in the oak roof and spire, with smoke sampling and heat cameras |
+| Fire | @@heads@@ water mist heads in the oak roof and spire, with smoke sampling and heat cameras. The support building has ordinary sprinklers |
 | Light | @@lights@@ lights on triforium sills and above the vaults |
 | Rain | @@downs@@ outside downpipes to three buried stores |
 | Lightning | @@rods@@ rods and @@ground@@ cables to a buried copper ring |

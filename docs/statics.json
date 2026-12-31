@@ -65,5 +65,107 @@
   "nave": 3576.140754777128,
   "crossing": 12805.434481860657,
   "spire": 900
- }
+ },
+ "towers": {
+  "lantern": {
+   "name": "Lantern tower and spire on four piers",
+   "H": 850.0769636020509,
+   "M": 24672.194539834607,
+   "dead": 51221.73792744263,
+   "change": 833.5200858052232,
+   "factor": 15.36307846677738
+  },
+  "spire": {
+   "name": "Oak and lead spire on the tower",
+   "H": 350.8670025019288,
+   "M": 4358.50370286738,
+   "dead": 1207.34,
+   "factor": 1.495842712192914,
+   "hold": 50.865078836452746
+  },
+  "west": {
+   "name": "West tower, standing alone",
+   "H": 516.3112545456316,
+   "M": 12815.356494194719,
+   "dead": 31612.33600000001,
+   "factor": 10.853719009924458,
+   "stress": [
+    0.9535574324324325,
+    0.7736336125894009,
+    1.1334812522754643
+   ]
+  }
+ },
+ "quake": {
+  "ss": 0.055,
+  "s1": 0.035,
+  "sds": 0.033,
+  "need": 0.01,
+  "capacity": 0.2221116050236056,
+  "factor": 22.21116050236056,
+  "short": 3.6345535367499098
+ },
+ "stages": [
+  {
+   "name": "High wall up, no roof and no flyers",
+   "W": 1701.3192,
+   "M": 539.2352721902727,
+   "factor": 2.2085414315771517,
+   "fix": "Brace to the scaffold; never leave more than one bay free"
+  },
+  {
+   "name": "High wall with flyers in place, no vault",
+   "W": 1361.9199999999998,
+   "M": 134.03772036648257,
+   "factor": 16.257155031001986,
+   "fix": "Flyers prop the wall; timber struts keep them from pushing in"
+  },
+  {
+   "name": "High vault closed with no flyers",
+   "W": 2173.1473304206265,
+   "M": 812.7801612853536,
+   "factor": 1.4705465126525383,
+   "fix": "Not allowed. The margin falls below 2"
+  },
+  {
+   "name": "Lantern tower at full height, no spire",
+   "W": 36879.65130775869,
+   "M": 9612.2472606584,
+   "factor": 28.3918434760199,
+   "fix": "Safe once all four arms stand"
+  },
+  {
+   "name": "Nave pier alone, 8 m high",
+   "W": 222.20359175134465,
+   "M": 45.63278597698428,
+   "factor": 3.4085693190942123,
+   "fix": "Guy or brace until the arcade closes"
+  }
+ ],
+ "bearing": [
+  {
+   "name": "Crossing pier pad, 6.4 m square",
+   "N": 14968.122481860657,
+   "area": 40.96000000000001,
+   "kpa": 365.4326777798011
+  },
+  {
+   "name": "Nave pier pad",
+   "N": 3870.140754777128,
+   "area": 11.581167158193413,
+   "kpa": 334.1753643577359
+  },
+  {
+   "name": "West tower strips",
+   "N": 33192.952800000014,
+   "area": 97.68000000000002,
+   "kpa": 339.8131941031942
+  },
+  {
+   "name": "Main buttress strip",
+   "N": 3824.2841312387004,
+   "area": 20.736,
+   "kpa": 184.42728256359473
+  }
+ ]
 }

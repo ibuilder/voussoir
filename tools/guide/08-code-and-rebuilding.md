@@ -7,7 +7,7 @@ git clone https://github.com/ibuilder/voussoir && cd voussoir
 git clone https://github.com/ibuilder/massing
 export MASSING=$PWD/massing
 pip install -r requirements.txt
-./rebuild.sh                     # models, workbooks, pictures, sheets, pages: about eight minutes
+./rebuild.sh                     # models, workbooks, pictures, sheets, pages: about fifteen minutes
 ./run.sh -m pytest tests         # geometry, statics, files
 python3 tests/browser.py         # every page, desktop and phone
 ```
@@ -18,6 +18,8 @@ python3 tests/browser.py         # every page, desktop and phone
 | `voussoir/geo.py` | Pointed arches, stones, vault webs, the IFC writer |
 | `voussoir/model.py`, `build.py` | Walls, piers, vaults, flyers, towers |
 | `voussoir/systems.py`, `loads.py` | Services and the sums that size them |
+| `voussoir/support.py` | Support building, rooms and services |
+| `voussoir/grounds.py` | Site levels, paving, mains, pond |
 | `voussoir/works.py` | Cranes, scaffold, yard |
 | `voussoir/statics.py` | Line-of-push checks |
 | `proforma.py`, `schedule.py`, `draw.py` | Workbooks and sheets |

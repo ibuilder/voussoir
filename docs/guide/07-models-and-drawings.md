@@ -2,13 +2,16 @@
 
 | File | Holds |
 | --- | --- |
-| [voussoir-cathedral.ifc](../ifc/voussoir-cathedral.ifc) | 17,538 parts: stone, oak, lead, glass and all building systems |
+| [voussoir-cathedral.ifc](../ifc/voussoir-cathedral.ifc) | 18,784 parts: stone, oak, lead, glass and all building systems |
 | [voussoir-bay.ifc](../ifc/voussoir-bay.ifc) | One bay in fourteen steps, with centering |
+| [voussoir-grounds.ifc](../ifc/voussoir-grounds.ifc) | Ground levels, lanes, parking, mains, pond, trees |
 | [voussoir-temporary-works.ifc](../ifc/voussoir-temporary-works.ifc) | Cranes, scaffold, yard |
-| [voussoir-plan-set.pdf](../drawings/voussoir-plan-set.pdf) | 36 sheets |
+| [voussoir-plan-set.pdf](../drawings/voussoir-plan-set.pdf) | 62 sheets |
+
+The cathedral also comes in nine smaller files in `docs/ifc/parts`: foundations, choir, crossing, nave, west front, spire, glass and furnishing, support building, and building systems.
 
 The files are IFC4. Arches, vault bays, flyers and trusses are assemblies that own their stones. Each part has a `Massing_Voussoir` property set with its group, phase and step.
 
-Services are IFC distribution systems with 3,329 port connections, so software can trace a pipe from pump to head. Openings left for them are proxies named "Opening in".
+Services are IFC distribution systems with 4,319 port connections, so software can trace a pipe from pump to head. Openings left for them are proxies named "Opening in".
 
-Sheets are numbered G general, C site and schedule, A architecture, S structure, M heat and air, P water, F fire, E power and lightning.
+Sheets are numbered G general, C site and schedule, A architecture, S structure, M heat and air, P water, F fire, E power and lightning. Sheets 601 to 603 are the support building.

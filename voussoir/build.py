@@ -150,6 +150,7 @@ def spire(s):
     for i in range(8): p = np.array(oc(1.)[i]); T_.append(("Hip rafter", (*(p*(at(z0+.1)*.93)), z0+.1), (*(p*.12), z1-2.0), .24, .24))
     for lv in (z0+6, z0+12, z0+18, z0+24):
         for i in range(8): p, q = np.array(oc(1.)[i]), np.array(oc(1.)[(i+1) % 8]); c = at(lv)*.90; T_.append(("Ring beam", (*(p*c), lv), (*(q*c), lv), .18, .2)); (i % 2 == 0) and T_.append(("Strut", (*(p*c), lv), (0, 0, lv+1.2), .16, .18))
+    s.spire_T = T_
     for n, a, b, w, h in T_: s.M.add(st, "IfcMember", n, bar(a, b, w, h, (0, 0, 1) if abs(b[2]-a[2]) < 5 else (1, 0, 0)), "timber", 7, 5, asm=e)
     s.M.add(st, "IfcMember", "Spire cross", [cyl(0, 0, z1-.6, z1+.3, .34, 10), bx(-.1, -.1, z1+.3, .1, .1, z1+3.4), bx(-.85, -.1, z1+2.0, .85, .1, z1+2.24)], "gold", 7, 8, kind="USERDEFINED", typ="Cross")
 Cathedral.spire = spire
@@ -200,6 +201,8 @@ def outline():
 def ground(s):
     M = s.M; G = s.S["G"]; link = sbox(-34.4-.97, 11, -34.4+.97, 24.5); fp = unary_union([p.buffer(.001) for p in s.fp]); s.foot = fp; strip = fp.buffer(.95, join_style=2).buffer(.4, join_style=2).buffer(-.4, join_style=2)
     M.add(G, "IfcFooting", "Strip and pad footings", parts(strip.difference(link), lambda g: plan(g.simplify(.02), -3.0, -2.0)), "footing", 1, 1, kind="STRIP_FOOTING"); M.add(G, "IfcWall", "Foundation walls", parts(fp.buffer(.12, join_style=2).difference(link), lambda g: plan(g.simplify(.01), -2.0, -.52))+parts(fp, lambda g: plan(g.simplify(.004), -.52, 0)), "concrete", 1, 2)
+    for sx in (1, -1):
+        for sy in (1, -1): M.add(G, "IfcFooting", "Crossing pier pad", bx(-3.2, -3.2, -4.2, 3.2, 3.2, -3.0), "footing", 1, 1, (sx*(IN-T/2), sy*(IN-T/2), 0), kind="PAD_FOOTING")
     I = outline(); s.inside = I; fl = I.difference(fp.buffer(.02)); M.add(G, "IfcSlab", "Church floor", parts(fl, lambda g: plan(g.simplify(.01), -.30, 0)), "floor", 8, 8, kind="FLOOR")
     site = sbox(-92, -52, 68, 52); M.add(G, "IfcSlab", "Ground", parts(site.difference(unary_union([I, fp.buffer(.02), sbox(-91, -8, -64.2, 8), sbox(-52, 24, -17, 41)])), lambda g: plan(g.simplify(.01), -.5, -.12)), "ground", 1, 1, kind="BASESLAB"); M.add(G, "IfcSlab", "West square", parts(sbox(-91, -8, -64.2, 8).difference(unary_union([I, fp.buffer(.02)])), lambda g: plan(g.simplify(.01), -.4, -.02)), "paving", 8, 8, kind="BASESLAB")
     F_ = s.S["F"]; a = lambda *k, **q: M.add(F_, *k, **q)
@@ -219,7 +222,7 @@ def ground(s):
     hd = lambda r: Polygon([(XE+r*math.cos(math.pi/2-k*PA), r*math.sin(math.pi/2-k*PA)) for k in range(APSE+1)]); SP += [("Apse", hd(H), 24), ("Ambulatory", hd(OUT).difference(hd(IN)), 12)]; s.rooms = [(n_, P.area, P.centroid.coords[0], h) for n_, P, h in SP]
     for n_, P, h in SP: e = M.add(F_, "IfcSpace", n_, plan(P, 0, h), "space", 8, 8, kind="INTERNAL", Area=round(P.area, 1))
     import random; R = random.Random(4)
-    for x, y in [(x, y) for x in range(-84, 66, 12) for y in (-44, 44)]+[(60, y) for y in (-28, -14, 0, 14, 28)]:
+    for x, y in [(x, y) for x in range(-84, 66, 12) for y in (44,)]+[(60, y) for y in (-28, -14, 0, 14, 28)]:
         if -56 < x < -10 and y > 0: continue
         x += R.uniform(-2, 2); M.add(G, "IfcGeographicElement", "Tree", [frustum([(.25*math.cos(a), .25*math.sin(a)) for a in np.linspace(0, 6.283, 7)[:-1]], -.12, 2.4, .8)], "trunk", 8, 8, (x, y, 0)); M.add(G, "IfcGeographicElement", "Tree crown", [frustum([(2.0*math.cos(a), 2.0*math.sin(a)) for a in np.linspace(0, 6.283, 9)[:-1]], 2.4, 5, 1.5), frustum([(3.0*math.cos(a), 3.0*math.sin(a)) for a in np.linspace(0, 6.283, 9)[:-1]], 5, 9, .35)], "tree", 8, 8, (x, y, 0))
 Cathedral.ground = ground

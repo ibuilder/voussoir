@@ -21,14 +21,23 @@ def test_page_and_model_agree():
     J = json.load(open("docs/build.json")); N = json.load(open("docs/figures.json")); t = J["templates"]; h = open("docs/index.html").read(); assert f"{t['arch'][1]+t['flyer'][1]+t['rib'][1]:,}" in h and f"{J['seats']:,}" in h and f"${N['total']/1e6:,.0f} million" in h and f"<b>{N['open']}</b>" in h; assert "@@" not in h+open("docs/guide.html").read()+open("README.md").read()
 def test_every_system_is_joined_up():
     p = json.load(open("docs/build.json"))["net"]["pieces"]; assert all(n == (3 if k == "storm" else 1) for k, n in p.items()), p      # rain runs to three separate stores
-def test_systems_hit_nothing(): from tests.clash_systems import main; assert main("docs/ifc/voussoir-cathedral.ifc") == 0
+def test_systems_hit_nothing(): from tests.clash_systems import main; assert main([f"docs/ifc/voussoir-{f}.ifc" for f in ("cathedral", "grounds", "temporary-works")]) == 0
 def test_enough_ways_out():
     from voussoir import loads; e = loads.exits(); assert len(e["doors"]) >= 4 and e["width"] > e["need"] and dict(e["doors"])["West doors"] > e["main"]
 def test_tank_and_plant_cover_the_load():
-    from voussoir import loads; r = loads.report(); h = r["heat"]; assert h["pump"] > h["loss"] and h["ground"] > h["loss"]*(1-1/h["cop"]) and (r["fire"]["zone"]+850)*60/1000 <= r["fire"]["tank"] and r["power"]["demand"] < r["power"]["transformer"]
+    from voussoir import loads; r = loads.report(); h = r["heat"]; assert h["pump"] > max(h["loss"], r["cool"]["total"]) and h["ground"] > r["cool"]["reject"] and h["ground"] > h["loss"]*(1-1/h["cop"]) and (r["fire"]["zone"]+850)*60/1000 <= r["fire"]["tank"] and r["power"]["demand"] < r["power"]["transformer"]
 def test_schedule_ends_with_the_alarm_test():
     R = {r[0]: r for r in json.load(open("docs/schedule.json"))["rows"]}; assert max(R[z][5] for z in ("Z1", "Z2", "Z3", "X3")) <= R["Z4"][4] and R["Z5"][4] >= R["Z4"][5] and R["Z8"][6] == 0
 def test_cranes_can_lift(): L = json.load(open("docs/lifts.json")); assert max(L["stones"][k] for k in ("Voussoir", "Keystone", "Tas-de-charge", "Boss")) < 3 and L["truss"] < 3
 def test_cranes_reach_every_wall():
     from voussoir import build as b, works; from shapely.geometry import Point; from shapely.ops import unary_union
     assert b.build(False).foot.difference(unary_union([Point(c[1], c[2]).buffer(c[4], quad_segs=64) for c in works.CRANES])).area < .5
+def test_grounds_fit_the_city_rules():
+    g = json.load(open("docs/grounds.json")); assert g["stalls"] >= 354 and g["accessible"] >= 8 and g["share"] < .55 and g["pond"] > g["need"] and all(g["pieces"][k] == 1 for k in ("water", "drain", "power"))
+def test_every_building_stage_has_a_margin():
+    from voussoir import statics as s; q = s.stages(); assert all(c["factor"] >= 2 for c in q if "Not allowed" not in c["fix"]) and s.quake()["factor"] > 5 and s.towers()["west"]["stress"][1] > 0
+def test_parts_add_up(ifc):
+    import glob; ids = set(); [ids.update(e.GlobalId for e in ifcopenshell.open(f).by_type("IfcElement")) for f in glob.glob("docs/ifc/parts/*.ifc")]; assert len(ids) > .98*len(ifc.by_type("IfcElement"))
+def test_pads_sit_under_the_crossing_piers(ifc):
+    import ifcopenshell.util.placement as P
+    at = lambda n: sorted({tuple(round(float(v), 2) for v in P.get_local_placement(e.ObjectPlacement)[:2, 3]) for e in ifc.by_type("IfcElement") if e.Name == n}); assert len(at("Crossing pier pad")) == 4 and at("Crossing pier pad") == at("Crossing pier shaft")

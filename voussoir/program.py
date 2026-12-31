@@ -26,5 +26,6 @@ RISE_LO = math.hypot(A, B)/2
 RISE_LAN = math.hypot(W, W)/2
 JOINT = .008
 WEB = .20        # vault web thickness
+PLACE = "near Georgetown, Texas"; WIND_MPH = 115; SS, S1 = .055, .035          # wind for risk category III, to be confirmed; earthquake figures from the USGS design map service, ASCE 7-16
 PHASES = [(1, "Foundations"), (2, "Choir and apse"), (3, "Crossing and transepts"), (4, "Nave, east half"), (5, "Nave, west half"), (6, "West front and towers"), (7, "Lantern tower and spire"), (8, "Glass, floors and furnishing")]
 STEPS = [(1, "Piers and outer walls"), (2, "Arcade arches"), (3, "Aisle vaults and triforium"), (4, "Clerestory walls"), (5, "Timber roof"), (6, "Flying buttresses"), (7, "High vault"), (8, "Systems and finish")]

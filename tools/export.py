@@ -5,12 +5,12 @@ P = {}
 for r in m.by_type("IfcRelDefinesByProperties"):
     d = r.RelatingPropertyDefinition
     if d.Name == "Massing_Voussoir": v = {q.Name: q.NominalValue.wrappedValue for q in d.HasProperties}; [P.__setitem__(e.id(), v) for e in r.RelatedObjects]
-from voussoir.geo import COLOR; from voussoir import systems, works
+from voussoir.geo import COLOR; from voussoir import systems, works, grounds, support
 M = collections.defaultdict(list); it = G.iterator(st, m, 2, include=[e for e in m.by_type("IfcElement") if e.Representation and P[e.id()]["Group"] != "sleeve"]); it.initialize()
 while True:
     s = it.get(); v = P[s.id]; M[(v["Phase"], v["Step"], v["Group"])].append((np.array(s.geometry.verts).reshape(-1, 3), np.array(s.geometry.faces).reshape(-1, 3)))
     if not it.next(): break
-E, vb, ib, nv, ni = [], [], [], 0, 0
+S = min(S, 32000/max(np.abs(np.maximum(v, (-1e9, -1e9, -30.))-OFF).max() for L in M.values() for v, _ in L)); E, vb, ib, nv, ni = [], [], [], 0, 0
 for k, L in sorted(M.items()):
     i = 0
     while i < len(L):

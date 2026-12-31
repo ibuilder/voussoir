@@ -13,7 +13,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ruby);margin:0}.row{
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 1200px)/2));background:light-dark(#1a3678,#121f45)}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:700;color:#fff}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}a{color:light-dark(#23479c,#9db7ff)}.blue a{color:#fff}
 </style></head><body>
-<nav><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="models.html" aria-current="page">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/voussoir">GitHub</a></nav>
+<nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html">Guide</a><a href="models.html" aria-current="page">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/voussoir">GitHub</a></nav>
 <style>:root{--deep:var(--stone);--hot:var(--ruby);--pale:var(--ink)}h1{font-size:34px}</style><style>
 #bar{padding:12px 16px;background:var(--deep);display:flex;flex-wrap:wrap;gap:8px;align-items:center}#bar a.dl,#bar label{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-weight:600;cursor:pointer;text-decoration:none}
 #v{position:relative;height:calc(100dvh - 190px);min-height:420px;background:radial-gradient(120% 90% at 60% 20%,#eef3f7,#d6e3e8 60%,#b3c6cf)}#v canvas{display:block;touch-action:none}#say{position:absolute;left:12px;bottom:12px;max-width:min(420px,calc(100% - 24px));background:#fff;color:#18203a;padding:10px 14px;border-radius:8px;margin:0;overflow-wrap:anywhere}
@@ -23,7 +23,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <div id="bar"></div><div id="v"><p id="say" role="status">Starting</p></div>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/web-ifc-api-iife.js"></script>
 <script>{
-const F=[["voussoir-bay","One bay, small file"],["voussoir-cathedral","Whole cathedral"],["voussoir-temporary-works","Cranes and scaffold"]],$=i=>document.getElementById(i),say=t=>$('say').textContent=t,v=$('v');
+const F=[["voussoir-bay","One bay, small file"],["voussoir-cathedral","Whole cathedral"],["voussoir-grounds","Grounds"],["voussoir-temporary-works","Cranes and scaffold"],["parts/choir-and-apse","Choir"],["parts/crossing-and-transepts","Crossing"],["parts/nave","Nave"],["parts/west-front","West front"],["parts/lantern-and-spire","Spire"],["parts/support-building","Support building"],["parts/building-systems","Systems"]],$=i=>document.getElementById(i),say=t=>$('say').textContent=t,v=$('v');
 $('bar').innerHTML=F.map(([f,n])=>`<button data-f="${f}" aria-pressed="false">${n}</button>`).join('')+'<a class="dl" id="dl" download>Download this IFC</a><label><input type="file" id="file" accept=".ifc"><span>Open your own IFC</span></label>';
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,2));v.prepend(R.domElement);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,3000),O=new THREE.OrbitControls(C,R.domElement);S.add(new THREE.HemisphereLight(0xe6f7f5,0x24444b,1));const L=new THREE.DirectionalLight(0xffffff,.8);L.position.set(1,2,1.4);S.add(L);

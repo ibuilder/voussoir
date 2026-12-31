@@ -141,6 +141,7 @@ class Cathedral:
         for i in range(n): s.truss(f, (i+.5)*L/n, ph, clip)
     def truss(s, f, x, ph, clip=None):
         st = s.S["R"]; a = s.M.assembly(st, "Oak truss", "TRUSS", ph, 5); e, r, z = 7.15, s.RIDGE-.42, Z_WALL+.17; h = lambda y: z+.25+(r-z-.25)*(1-y/e); c = clip-.08 if clip else e; T_ = [("Tie beam", (-c, z), (c, z), .28, .30)]+[("Rafter", (k*c, z+.18+(r-z-.18)*(1-c/e)), (0, r), .2, .24) for k in (-1, 1)]+[("Collar", (-3.1, h(3.35)), (3.1, h(3.35)), .2, .22), ("King post", (0, z+.15), (0, r-.15), .24, .24)]+[("Brace", (k*.12, z+.4), (k*3.3, h(3.6)), .16, .18) for k in (-1, 1)]
+        s.truss_T = T_ if not clip else getattr(s, 'truss_T', T_)
         for n, p, q, w, d in T_: s.M.add(st, "IfcBeam" if n in ("Tie beam", "Collar") else "IfcMember", n, bar((0, *p), (0, *q), w, d, (1, 0, 0)), "timber", ph, 5, f.p(x, 0), f.x, asm=a)
     def aisle_roof(s, f, L, ph, L2=None):
         L2 = L2 or L; e = (L2-L)/2; y0, y1 = T+.02, T+A+T-.32; a, b = (17.35, 14.0); g = lambda q: [[(0, y0, a-q), (L, y0, a-q)], [(-e, y1, b-q), (L+e, y1, b-q)]]; s.put(f, 14, "IfcRoof", "Aisle roof", loft(g(0), g(.16)), "lead", ph, 5)

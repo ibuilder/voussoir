@@ -15,6 +15,6 @@ Once open, the cathedral runs about $@@gap@@ million a year short. An endowment 
 
 ## What modeling the systems changed
 
-The first budget held $4.5 million for services, a guess per square foot. Counting pipes, heads and pumps from the model gives $@@sys@@ million before fees and contingency. The support building also moved into the choir phase, because the choir cannot open without heat, toilets and fire pumps.
+The first budget held $4.5 million for services, a guess per square foot. Counting pipes, heads and pumps from the model gives $@@sys@@ million before fees and contingency. The land and grounds come to $@@sitec@@ million and the support building to $@@supc@@ million, both measured from the model. The support building is in the choir phase, because the choir cannot open without heat, toilets and fire pumps.
 
 Unit prices are estimates. No contractor has priced this.

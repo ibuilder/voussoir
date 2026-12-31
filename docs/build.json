@@ -1,16 +1,17 @@
 {
- "parts": 17538,
+ "parts": 18784,
  "net": {
   "length": {
    "air": 392.19999999999885,
-   "power": 772.4865272785697,
-   "alarm": 736.2400000000007,
+   "power": 1113.4604439452364,
+   "alarm": 886.5449999999993,
    "mist": 1673.9980277625266,
-   "water": 161.02999999999992,
-   "heat": 652.2199999999997,
-   "drain": 228.61,
+   "water": 170.4999999999999,
+   "heat": 892.7149999999991,
+   "drain": 238.54000000000002,
    "exhaust": 12.0,
-   "geo": 230.8,
+   "geo": 398.8,
+   "sprk": 332.7439166666662,
    "storm": 801.5827134198261,
    "bolt": 1281.3787804256028
   },
@@ -18,21 +19,21 @@
    "air|2": 269.8999999999999,
    "air|3": 59.399999999999984,
    "air|5": 38.09999999999999,
-   "power|2": 428.17256624789127,
+   "power|2": 769.1464829145563,
    "power|3": 75.95999999999997,
    "power|5": 94.34999999999997,
-   "alarm|2": 393.63000000000017,
+   "alarm|2": 543.9349999999996,
    "alarm|3": 105.62,
    "alarm|5": 90.94999999999999,
    "mist|2": 615.451086352736,
    "mist|3": 385.03569969005076,
    "mist|5": 263.8305597520408,
-   "water|2": 146.9799999999999,
+   "water|2": 156.4499999999999,
    "water|5": 14.049999999999999,
-   "heat|2": 555.2599999999998,
+   "heat|2": 795.7549999999993,
    "heat|3": 68.52000000000002,
    "heat|5": 28.439999999999998,
-   "drain|2": 214.39,
+   "drain|2": 224.32,
    "drain|5": 14.219999999999999,
    "air|4": 24.79999999999999,
    "exhaust|7": 12.0,
@@ -44,7 +45,8 @@
    "power|7": 31.193961030678928,
    "power|6": 13.25,
    "alarm|6": 5.66,
-   "geo|2": 230.8,
+   "geo|2": 398.8,
+   "sprk|2": 332.7439166666662,
    "storm|4": 214.79999999999998,
    "storm|5": 170.1,
    "storm|2": 369.7227134198261,
@@ -103,8 +105,8 @@
    "Font drain|5": 1,
    "Trench sump|2": 1,
    "Heat store|2": 1,
-   "Ground source heat pump, 120 kW|2": 3,
-   "Borehole, 170 m deep|2": 32,
+   "Ground source heat pump, 140 kW|2": 3,
+   "Borehole, 170 m deep|2": 60,
    "Air handler, 6 m\u00b3 a second|2": 1,
    "Fresh air louver|2": 1,
    "Mist pump set|2": 1,
@@ -115,6 +117,12 @@
    "Transformer, 300 kVA|2": 1,
    "Standby generator, 150 kW|2": 1,
    "Main fire alarm panel|2": 1,
+   "Sprinkler valve set|2": 1,
+   "Room light|2": 68,
+   "Room smoke detector|2": 16,
+   "Sprinkler|2": 68,
+   "Fan coil|2": 13,
+   "Kitchen sink|2": 1,
    "Rainwater head|4": 8,
    "Rainwater head|5": 6,
    "Rainwater head|2": 12,
@@ -148,8 +156,8 @@
    "Font drain": 1,
    "Trench sump": 1,
    "Heat store": 1,
-   "Ground source heat pump, 120 kW": 3,
-   "Borehole, 170 m deep": 32,
+   "Ground source heat pump, 140 kW": 3,
+   "Borehole, 170 m deep": 60,
    "Air handler, 6 m\u00b3 a second": 1,
    "Fresh air louver": 1,
    "Mist pump set": 1,
@@ -160,6 +168,12 @@
    "Transformer, 300 kVA": 1,
    "Standby generator, 150 kW": 1,
    "Main fire alarm panel": 1,
+   "Sprinkler valve set": 1,
+   "Room light": 68,
+   "Room smoke detector": 16,
+   "Sprinkler": 68,
+   "Fan coil": 13,
+   "Kitchen sink": 1,
    "Rainwater head": 26,
    "Rainwater store, 96 m\u00b3": 3,
    "Air terminal": 26,
@@ -167,62 +181,65 @@
   },
   "loop": 7529.283348955522,
   "pieces": {
-   "storm": 3,
-   "heat": 1,
-   "water": 1,
-   "exhaust": 1,
-   "power": 1,
-   "drain": 1,
-   "bolt": 1,
-   "geo": 1,
    "air": 1,
+   "drain": 1,
+   "power": 1,
+   "geo": 1,
+   "water": 1,
+   "storm": 3,
+   "bolt": 1,
+   "mist": 1,
    "alarm": 1,
-   "mist": 1
+   "exhaust": 1,
+   "heat": 1,
+   "sprk": 1
   },
-  "sleeves": 293,
-  "joints": 3329
+  "sleeves": 420,
+  "joints": 4319
  },
  "classes": {
   "IfcBeam": 152,
-  "IfcBuildingElementProxy": 293,
+  "IfcBuildingElementProxy": 420,
   "IfcColumn": 160,
   "IfcCovering": 4,
-  "IfcDoor": 7,
-  "IfcFooting": 1,
-  "IfcMember": 12620,
-  "IfcRoof": 70,
+  "IfcDoor": 33,
+  "IfcFooting": 5,
+  "IfcMember": 12674,
+  "IfcRoof": 71,
   "IfcSlab": 263,
-  "IfcWall": 327,
-  "IfcWindow": 129,
+  "IfcStairFlight": 3,
+  "IfcWall": 345,
+  "IfcWindow": 153,
   "IfcAlarm": 27,
-  "IfcSensor": 35,
+  "IfcSensor": 51,
   "IfcUnitaryControlElement": 2,
   "IfcDistributionChamberElement": 32,
   "IfcElectricGenerator": 1,
   "IfcTransformer": 1,
-  "IfcUnitaryEquipment": 4,
+  "IfcUnitaryEquipment": 17,
   "IfcElectricDistributionBoard": 4,
   "IfcProtectiveDevice": 40,
-  "IfcValve": 1,
-  "IfcCableCarrierFitting": 202,
+  "IfcValve": 2,
+  "IfcCableCarrierFitting": 343,
   "IfcCableFitting": 259,
   "IfcDuctFitting": 80,
-  "IfcPipeFitting": 487,
+  "IfcPipeFitting": 632,
   "IfcFan": 4,
   "IfcPump": 1,
-  "IfcCableCarrierSegment": 330,
+  "IfcCableCarrierSegment": 555,
   "IfcCableSegment": 309,
   "IfcDuctSegment": 121,
-  "IfcPipeSegment": 977,
+  "IfcPipeSegment": 1275,
   "IfcTank": 5,
   "IfcAirTerminal": 35,
-  "IfcFireSuppressionTerminal": 226,
-  "IfcLightFixture": 50,
-  "IfcSanitaryTerminal": 14,
+  "IfcFireSuppressionTerminal": 294,
+  "IfcLightFixture": 118,
+  "IfcSanitaryTerminal": 15,
   "IfcWasteTerminal": 28,
-  "IfcElementAssembly": 526,
-  "IfcFurniture": 169,
-  "IfcGeographicElement": 54
+  "IfcElementAssembly": 535,
+  "IfcFurniture": 188,
+  "IfcGeographicElement": 28,
+  "IfcTransportElement": 1
  },
  "members": {
   "Voussoir": 10094,
@@ -230,7 +247,7 @@
   "Shaft": 161,
   "Tracery": 89,
   "Moulding": 124,
-  "None": 562,
+  "None": 616,
   "Boss": 53,
   "Tas-de-charge": 706,
   "Capital": 36,
@@ -397,7 +414,7 @@
    "6": 29.01
   },
   "footing": {
-   "1": 2029.67
+   "1": 2226.28
   },
   "concrete": {
    "1": 1816.69
@@ -418,13 +435,14 @@
    "8": 159.85
   },
   "space": {
-   "8": 54274.3
+   "8": 54274.3,
+   "2": 3465.9
   },
   "trunk": {
-   "8": 8.99
+   "8": 4.66
   },
   "tree": {
-   "8": 2606.95
+   "8": 1351.75
   },
   "trench": {
    "1": 300.82
@@ -432,7 +450,7 @@
   "heat": {
    "4": 0.19,
    "5": 0.7,
-   "2": 8.48,
+   "2": 8.91,
    "3": 1.12
   },
   "loop": {
@@ -453,7 +471,7 @@
   "equip": {
    "7": 3.51,
    "6": 0.58,
-   "2": 202.3
+   "2": 205.57
   },
   "mist": {
    "2": 2.9,
@@ -466,30 +484,54 @@
   "lamp": {
    "4": 0.6,
    "5": 0.6,
-   "2": 0.9,
+   "2": 1.99,
    "3": 0.38,
    "6": 0.06
   },
   "alarm": {
    "4": 0.55,
    "5": 0.55,
-   "2": 4.07,
+   "2": 4.32,
    "3": 0.53,
    "6": 0.21
   },
   "water": {
    "5": 0.04,
-   "2": 0.29
+   "2": 0.3
   },
   "drain": {
    "5": 0.14,
-   "2": 2.02
+   "2": 2.07
   },
   "support": {
-   "2": 2441.36
+   "2": 912.51
+  },
+  "partition": {
+   "2": 150.3
+  },
+  "steel": {
+   "2": 16.42
+  },
+  "sdoor": {
+   "2": 4.36
+  },
+  "swin": {
+   "2": 2.97
+  },
+  "stairs": {
+   "2": 8.79
+  },
+  "sroof": {
+   "2": 158.42
+  },
+  "furn": {
+   "2": 20.63
   },
   "geo": {
-   "2": 81.53
+   "2": 151.78
+  },
+  "sprk": {
+   "2": 0.44
   },
   "storm": {
    "4": 4.56,
@@ -508,7 +550,7 @@
    "8": 0.01
   },
   "power": {
-   "2": 5.94,
+   "2": 6.52,
    "4": 0.23,
    "3": 0.53,
    "7": 0.08,
@@ -516,7 +558,7 @@
    "6": 0.02
   },
   "sleeve": {
-   "8": 34.27
+   "8": 34.19
   }
  },
  "templates": {
@@ -617,8 +659,8 @@
    428
   ],
   "footing": [
-   1,
-   1
+   2,
+   5
   ],
   "concrete": [
    1,
@@ -645,24 +687,24 @@
    164
   ],
   "space": [
-   14,
-   14
+   33,
+   33
   ],
   "trunk": [
    1,
-   27
+   14
   ],
   "tree": [
    1,
-   27
+   14
   ],
   "trench": [
    3,
    3
   ],
   "heat": [
-   32,
-   395
+   61,
+   493
   ],
   "loop": [
    64,
@@ -677,36 +719,68 @@
    5
   ],
   "equip": [
-   27,
-   31
+   42,
+   46
   ],
   "mist": [
    54,
    861
   ],
   "lamp": [
-   4,
-   50
+   72,
+   118
   ],
   "alarm": [
-   48,
-   287
+   74,
+   393
   ],
   "water": [
-   16,
-   57
+   18,
+   60
   ],
   "drain": [
-   18,
-   58
+   20,
+   61
   ],
   "support": [
+   10,
+   10
+  ],
+  "partition": [
+   14,
+   14
+  ],
+  "steel": [
    7,
-   7
+   55
+  ],
+  "sdoor": [
+   26,
+   26
+  ],
+  "swin": [
+   24,
+   24
+  ],
+  "stairs": [
+   3,
+   3
+  ],
+  "sroof": [
+   2,
+   2
+  ],
+  "furn": [
+   19,
+   19
   ],
   "geo": [
    10,
-   90
+   150
+  ],
+  "sprk": [
+   46,
+   347
   ],
   "storm": [
    20,
@@ -717,12 +791,12 @@
    608
   ],
   "power": [
-   47,
-   309
+   89,
+   585
   ],
   "sleeve": [
-   293,
-   293
+   420,
+   420
   ]
  },
  "seats": 1024,
@@ -860,7 +934,7 @@
  "assemblies": {
   "arch": 130,
   "Rib vault": 60,
-  "truss": 76,
+  "truss": 85,
   "Tas-de-charge": 162,
   "1": 12,
   "buttress": 28,
