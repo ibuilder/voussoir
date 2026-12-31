@@ -2,6 +2,7 @@
 
 ## December 30, 2026
 
+- Parish chapel: two bays from the aisle vault's own stones, with structure check, services, cost, five sheets and its own IFC file. The first bay is the full-size test bay.
 - Support building finished: steel under the corridor walls in the plant room, fresh air and extract ducts, a heat recovery unit, outlets, switches, and corridor and stair lights, sprinklers and detectors. Two new sheets, M-602 and S-122.
 - Every stone is fitted to its neighbors: no overlaps over a liter, and every solid closed. Ribs from one point share a springer stone, and the apse ribs meet on one boss.
 - First public version, then a second round the same day:

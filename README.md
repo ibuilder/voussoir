@@ -10,7 +10,8 @@ A concept stone cathedral in the manner of the twelfth and thirteenth centuries,
 
 - 19,398 parts in the IFC model, including 9,930 arch and rib stones cut from 38 standard shapes
 - Heat, air, water, fire, power, rain and lightning systems, checked for collisions with the stone
-- 64 drawing sheets
+- 69 drawing sheets
+- A two-bay parish chapel from the same stone shapes, whose first bay is the full-size test
 - A support building, and 13.8 acres of grounds with roads, parking, mains and a storm pond
 - A schedule that works back from the dedication, with the full fire alarm test last
 - A pro forma built on tithes, gifts and an endowment: $268 million, finished in 2054 with no loan

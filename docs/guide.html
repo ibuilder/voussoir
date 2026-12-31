@@ -55,7 +55,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <ul>
 <li>The <a href="index.html">web page</a> has the 3D model. Turn it, cut it open, or press "Play the build".</li>
 <li>The <a href="models.html">IFC models</a> open in the browser and in most design software.</li>
-<li>The <a href="drawings.html">drawings</a> are 64 sheets at 11 x 17 inches.</li>
+<li>The <a href="drawings.html">drawings</a> are 69 sheets at 11 x 17 inches.</li>
 <li>The <a href="plan.html">business plan</a> says who it would serve, what it costs and who might pay.</li>
 <li>The <a href="voussoir-pro-forma.xlsx">pro forma</a> and the <a href="voussoir-schedule.xlsx">schedule</a> are live workbooks. Blue cells are assumptions you can change.</li>
 </ul></section><section id="arches-and-vaults"><h2>Arches and vaults</h2>
@@ -114,6 +114,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <tr>
 <td>Earthquake</td>
 <td>A sideways push of 22% of the weight would rock a buttress. The code asks for 1% here</td>
+</tr>
+<tr>
+<td>Parish chapel wall in a storm</td>
+<td>3.8 with its buttresses, only 1.2 without them</td>
 </tr>
 <tr>
 <td>Vault closed with no flying buttress</td>
@@ -276,6 +280,10 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <td>One bay in fourteen steps, with centering</td>
 </tr>
 <tr>
+<td><a href="ifc/voussoir-chapel.ifc">voussoir-chapel.ifc</a></td>
+<td>Two-bay parish chapel in eleven steps. Its first bay is the test bay</td>
+</tr>
+<tr>
 <td><a href="ifc/voussoir-grounds.ifc">voussoir-grounds.ifc</a></td>
 <td>Ground levels, lanes, parking, mains, pond, trees</td>
 </tr>
@@ -285,14 +293,14 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 </tr>
 <tr>
 <td><a href="drawings/voussoir-plan-set.pdf">voussoir-plan-set.pdf</a></td>
-<td>64 sheets</td>
+<td>69 sheets</td>
 </tr>
 </tbody>
 </table></div>
 <p>The cathedral also comes in nine smaller files in <code>docs/ifc/parts</code>: foundations, choir, crossing, nave, west front, spire, glass and furnishing, support building, and building systems.</p>
 <p>The files are IFC4. Arches, vault bays, flyers and trusses are assemblies that own their stones. Each part has a <code>Massing_Voussoir</code> property set with its group, phase and step.</p>
 <p>Services are IFC distribution systems with 5,009 port connections, so software can trace a pipe from pump to head. Openings left for them are proxies named "Opening in".</p>
-<p>Sheets are numbered G general, C site and schedule, A architecture, S structure, M heat and air, P water, F fire, E power and lightning. Sheets 601 to 603 are the support building.</p></section><section id="code-and-rebuilding"><h2>Code and rebuilding</h2>
+<p>Sheets are numbered G general, C site and schedule, A architecture, S structure, M heat and air, P water, F fire, E power and lightning. Sheets 601 to 603 are the support building, and 701 to 703 the parish chapel.</p></section><section id="code-and-rebuilding"><h2>Code and rebuilding</h2>
 <p><a href="https://github.com/ibuilder/massing">Massing</a> supplies the IFC scaffold, the section cuts and the model checks. You also need Python 3.13, LibreOffice and Chrome.</p>
 <pre><code class="language-sh">git clone https://github.com/ibuilder/voussoir &amp;&amp; cd voussoir
 git clone https://github.com/ibuilder/massing
@@ -329,6 +337,14 @@ python3 tests/browser.py         # every page, desktop and phone
 <tr>
 <td><code>voussoir/support.py</code></td>
 <td>Support building, rooms and services</td>
+</tr>
+<tr>
+<td><code>voussoir/chapel.py</code></td>
+<td>Parish chapel from the aisle stones</td>
+</tr>
+<tr>
+<td><code>voussoir/scribe.py</code></td>
+<td>Trims stones to fit their neighbors</td>
 </tr>
 <tr>
 <td><code>voussoir/grounds.py</code></td>

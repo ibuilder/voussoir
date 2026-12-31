@@ -11,7 +11,7 @@ It will never return money to anyone. The question is whether enough people woul
 - **Slow works.** With 45,000 families giving $10 a month, $3 million a year in large gifts, and no loan, the choir opens in 2034 and the whole church is finished in 2054.
 - **Fast does not, at today's giving.** Building at full speed needs a loan of about $248 million, and the same giving covers 43 cents of each dollar of payments.
 
-The first real step is small: borings, a cave survey, and one full-size test bay.
+The first real step is small: borings, a cave survey, and one full-size test bay. That bay can become a parish chapel for about $5.7 million.
 
 ## Why it is needed
 
@@ -86,6 +86,19 @@ These include fees and a 15% contingency. Cut stone is the largest cost. If ever
 
 The plan does not count any of it.
 
+## Start with a chapel
+
+The test bay should not be thrown away. It can be the altar end of a two-bay chapel for an existing parish, with 39 seats and a bell.
+
+| Step | 2026 dollars |
+| --- | --- |
+| First bay, built, loaded and measured | $2.0 million |
+| Finished chapel, first bay included | $5.7 million |
+
+Its 274 arch and rib stones are the same shapes the cathedral uses. So the first bay tests the real quarry, saws, mortar, centering and masons, at a small share of the risk. It does not test the 12 m high vault or the flying buttresses.
+
+If one average parish of 1,168 households paid for it alone, that is about $81 a household each month for five years. It needs outside gifts too. The chapel is not part of the cathedral's cost, and no parish has been asked.
+
 ## Phasing
 
 The choir comes first. It opens as a working church behind a temporary wall, with the support building, heat and fire systems complete. Every later phase also ends with something people can use. If giving stops, the work can stop safely between phases, but not in the middle of a vault.
@@ -120,7 +133,7 @@ The long approvals are:
 1. Ask the diocese if it has any interest.
 2. Have an engineer who knows historic stone read the structural sheets.
 3. Meet the fire marshal about the vaults.
-4. Price one bay with two quarries and build it.
+4. Price the chapel's first bay with two quarries, and build it.
 
 Those four steps would settle more than any further drawing.
 

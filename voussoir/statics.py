@@ -23,15 +23,15 @@ def arch(a, h, r_in, r_out, width, load, z_top, xs=.93):
 def flyer():
     from .model import Cathedral; k = Cathedral.FLY; y = np.linspace(k["y0"], k["y1"], 120); lo = k["zc"]+np.sqrt(k["r"]**2-(y-k["yc"])**2); hi = k["top0"]+(k["top1"]-k["top0"])*(y-k["y0"])/(k["y1"]-k["y0"])+.2; ex = k["zc"]+np.sqrt((k["r"]+k["d"])**2-(y-k["yc"])**2); w = G*(k["w"]*(np.minimum(ex, hi)-lo)+.6*np.maximum(hi-ex, 0)); dy = y[1]-y[0]; V = np.r_[0, np.cumsum((w[1:]+w[:-1])/2*dy)]; M = np.r_[0, np.cumsum((V[1:]+V[:-1])/2*dy)]
     r = fit(y-y[0], M, lo, hi, sym=False); crush = .1*30000*k["w"]*k["d"]; return dict(least=r[0], most=min(r[1], crush), W=V[-1], crush=crush)
-def vault():
+def vault(w=W, h=RISE_HI, z=Z_HIGH, rb=None, z0=None, fill=5.0, react=.45):
     """Whole high vault bay by balance of one half: weight out over the haunch, push at the crown."""
-    from .build import RH, Z0H; h = RISE_HI; q = [halfweb(B/2, (1, 0), RISE_HI, (B/2/RISE_HI, W/2/RISE_HI), h, Z0H), halfweb(W/2, (0, 1), RISE_HI, (B/2/RISE_HI, W/2/RISE_HI), h, Z0H)]; Wt = My = 0
+    from .build import RH, Z0H; rb = rb or RH; z0 = z0 or Z0H; q = [halfweb(B/2, (1, 0), h, (B/2/h, w/2/h), h, z0), halfweb(w/2, (0, 1), h, (B/2/h, w/2/h), h, z0)]; Wt = My = 0
     for m in q:
         V = np.array(m[1]); F = np.array(m[2]); t = V[F]; v = np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2]))/6; c = t.sum(1)/4; s = np.sign(v.sum()); Wt += 2*G*(v*s).sum(); My += 2*G*(v*s*c[:, 1]).sum()        # two of each half web in half a bay
-    for a, n, wd, dp, cy in ((RISE_HI, 2, RH[0], RH[1], W/2/RISE_HI), (W/2, 1, RH[2], RH[3], 1.)):
-        R = rc(a, h); p = np.linspace(math.asin(Z0H/R), math.acos((R-a)/R), 60); r = R-dp/2; dw = G*wd*dp*.72*r*(p[1]-p[0])*n; Wt += dw*60; My += (dw*(R-r*np.cos(p))*cy).sum()
-    fill = GR*5.0; Wt += fill; My += fill*1.0; e = My/Wt; react = .45                       # rubble in the two pockets; the push leaves the solid springer about 0.45 m in from the wall face
-    P = [Wt*(e-react)/(h+.1-z) for z in (Z0H*.55, Z0H*1.35)]; return dict(half=Wt, e=e, push=(min(P), max(P)), z=Z_HIGH+Z0H*.95)
+    for a, n, wd, dp, cy in ((h, 2, rb[0], rb[1], w/2/h), (w/2, 1, rb[2], rb[3], 1.)):
+        R = rc(a, h); p = np.linspace(math.asin(z0/R), math.acos((R-a)/R), 60); r = R-dp/2; dw = G*wd*dp*.72*r*(p[1]-p[0])*n; Wt += dw*60; My += (dw*(R-r*np.cos(p))*cy).sum()
+    fill = GR*fill; Wt += fill; My += fill*1.0; e = My/Wt                       # rubble in the two pockets; the push leaves the solid springer about 0.45 m in from the wall face
+    P = [Wt*(e-react)/(h+.1-t) for t in (z0*.55, z0*1.35)]; return dict(half=Wt, e=e, push=(min(P), max(P)), z=z+z0*.95)
 def buttress(wind=1.1):
     """Main buttress at the ground: flyer push, its own weight, the pinnacle, half the aisle vault and the aisle wall."""
     from .model import Cathedral; from shapely.geometry import Polygon
@@ -75,6 +75,12 @@ def stages():
 def bearing():
     """Weight on the ground under each kind of support. Limestone near Georgetown should carry it, but borings decide."""
     L = loads(None); t = towers(); w = A+2*T; return [dict(name="Crossing pier pad, 6.4 m square", N=L["crossing"]+6.4*6.4*2.2*24, area=6.4**2), dict(name="Nave pier pad", N=L["nave"]+3.5*3.5*24*1.0, area=math.pi*(.62+.17+.18+.95)**2), dict(name="West tower strips", N=t["west"]["dead"]*1.05, area=(w+1.9)**2-(A-1.9)**2), dict(name="Main buttress strip", N=buttress()["cases"]["Still air"]["N"]*1.1, area=(1.3+1.9)*(3.9+T+1.9)*.9)]
+def chapel():
+    """The two-bay chapel, for one 6 m length of wall with its buttress, taken as one T-shaped block at floor level."""
+    from shapely.geometry import Polygon; from .build import RL, Z0L; from .chapel import ZS, ZW, ZR, BUT; v = vault(A, RISE_LO, ZS, RL, Z0L, 1.5, .30); d = BUT[1][0]; P = Polygon(BUT); Wb = P.area*G; Nw = (B*ZW-13.0)*T*G; roof = 5.2*B*1.9; H = v["push"][1]; H1, M1 = push(0, ZW, B); H2, M2 = push(ZW, ZR, B); N = Nw+roof+v["half"]+Wb; res = {}
+    ar = B*T+d; c = (B*T*(d+T/2)+d*d/2)/ar; I = B*T**3/12+B*T*(d+T/2-c)**2+d**3/12+d*(c-d/2)**2
+    for nm, hh, m in (("Still air", H, H*v["z"]), ("Storm", H+H1+.6*H2, H*v["z"]+M1+.6*(M2+H2*ZW))): Mr = (Nw+roof)*(d+T/2)+v["half"]*(d+T-.1)+Wb*(d-P.centroid.x); a_ = (Mr-m)/N; e = c-a_; res[nm] = dict(H=hh, N=N, factor=Mr/m, bare=((Nw+roof)*T/2+v["half"]*(T-.1))/m, toe=a_, stress=(N/ar+N*e*c/I)/1000, least=(N/ar-N*e*(d+T-c)/I)/1000)
+    return dict(vault=v, wall=Nw, roof=roof, buttress=Wb, depth=d, cases=res, ground=(N+(2.2*B+1.8*d)*.6*24+.9*ar*G)/(2.2*B+1.8*d))
 def plant():
     """Steel under the ground floor corridor walls. Those walls carry both floors, and the plant room below them has no walls of its own."""
     from .support import STEEL, BEAM
@@ -84,6 +90,6 @@ def plant():
         o.append(dict(name="South line" if y < 32 else "North line", span=sp, dead=g, live=q, moment=M_, cap=cap, use=M_/cap, shear=u*sp/2/(.9*.6*345000*d*tw), sag=5*q*sp**4/(384*2e8*I)*1000, limit=sp/360*1000, col=u*col, colcap=1500., pad=((g+q)*col+1.5*1.5*.5*24)/1.5**2))
     n = sum(len(L)-2 for L in STEEL.values()); m = sum(L[-1]-L[0] for L in STEEL.values()); return dict(lines=o, columns=n, length=m, tonnes=m*.123+n*3.06*.060)
 def report():
-    lo = Arch(B/2, RISE_LO); a = arch(B/2, RISE_LO, lo.R-.8, lo.R-.1, T, G*T*.85, Z_CLE-Z_ARC); L = loads(None); cr = Arch(W/2, RISE_HI); x = arch(W/2, RISE_HI, cr.R-1.05, cr.R, T, G*T, Z_TOW-Z_HIGH); return dict(arcade=a, crossing=x, buttress=buttress(), piers=piers(L), loads=L, towers=towers(), quake=quake(), stages=stages(), plant=plant(), bearing=[{**b, "kpa": b["N"]/b["area"]} for b in bearing()])
+    lo = Arch(B/2, RISE_LO); a = arch(B/2, RISE_LO, lo.R-.8, lo.R-.1, T, G*T*.85, Z_CLE-Z_ARC); L = loads(None); cr = Arch(W/2, RISE_HI); x = arch(W/2, RISE_HI, cr.R-1.05, cr.R, T, G*T, Z_TOW-Z_HIGH); return dict(arcade=a, crossing=x, buttress=buttress(), piers=piers(L), loads=L, towers=towers(), quake=quake(), stages=stages(), plant=plant(), chapel=chapel(), bearing=[{**b, "kpa": b["N"]/b["area"]} for b in bearing()])
 if __name__ == "__main__":
     import json; r = report(); json.dump(r, open("docs/statics.json", "w"), indent=1, default=lambda o: bool(o) if isinstance(o, np.bool_) else float(o)); print(json.dumps(json.load(open("docs/statics.json")), indent=1))

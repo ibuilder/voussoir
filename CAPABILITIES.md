@@ -11,7 +11,7 @@
 | Systems | 8.8 km in 14 networks, 5,009 connections | Each network is joined up. No collisions with stone or each other |
 | Support building and grounds | Rooms, doors, services, levels, paving, mains | Same collision check, all files together |
 | Structure | Arches, buttresses, towers, wind, earthquake, half-built stages | Hand sums with a margin at every stage |
-| Drawings | 64 sheets | Every sheet opens and has content |
+| Drawings | 69 sheets | Every sheet opens and has content |
 | Pro forma and schedule | Live formulas | No formula errors; the website matches |
 | Website | 3D model, IFC viewer, drawings, guide | Every page on a desktop and a phone |
 

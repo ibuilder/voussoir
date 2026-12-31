@@ -17,6 +17,6 @@ It is a design study. It is set on an invented parcel near Georgetown, Texas. Th
 
 - The [web page](../index.html) has the 3D model. Turn it, cut it open, or press "Play the build".
 - The [IFC models](../models.html) open in the browser and in most design software.
-- The [drawings](../drawings.html) are 64 sheets at 11 x 17 inches.
+- The [drawings](../drawings.html) are 69 sheets at 11 x 17 inches.
 - The [business plan](../plan.html) says who it would serve, what it costs and who might pay.
 - The [pro forma](../voussoir-pro-forma.xlsx) and the [schedule](../voussoir-schedule.xlsx) are live workbooks. Blue cells are assumptions you can change.

@@ -49,3 +49,7 @@ def test_plant_room_steel_holds():
     from voussoir import statics as s; p = s.plant(); assert all(q["use"] < 1 and q["shear"] < 1 and q["sag"] < q["limit"] and q["col"] < q["colcap"] for q in p["lines"])
 def test_support_rooms_are_served(ifc):
     from voussoir import support as u; import collections; C = json.load(open("docs/build.json"))["net"]["count"]; f = u.fresh(); assert f["supply"] < 1.5 and f["toilets"] < f["supply"] and C["Light switch"] == len(u.DOOR)+1 and C["Double outlet"] >= 2*len(u.DOOR)
+def test_chapel_uses_cathedral_stones_and_stands():
+    c = json.load(open("docs/chapel.json")); s = sx.chapel()["cases"]; assert all(c["shapes"][t][0] == c["shapes"][t][2] for t in ("arch", "rib", "web", "boss")) and c["seats"]+c["wheel"] < 50 and all(q["factor"] > 2 and q["least"] > 0 for q in s.values()) and s["Storm"]["bare"] < 2
+def test_chapel_is_clean():
+    from tests.clash_systems import main; assert main("docs/ifc/voussoir-chapel.ifc") == 0; m = ifcopenshell.open("docs/ifc/voussoir-chapel.ifc"); assert len({e.GlobalId for e in m.by_type("IfcRoot")}) == len(m.by_type("IfcRoot"))

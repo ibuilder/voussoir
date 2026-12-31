@@ -11,6 +11,7 @@ Stone buildings mostly fail by shape, not by crushing. If a line of push fits in
 | West tower in a storm | @@west2@@ times safe against turning over |
 | Spire in a storm | @@spire2@@ times safe on weight alone, so steel rods hold it down |
 | Earthquake | A sideways push of @@quake@@% of the weight would rock a buttress. The code asks for 1% here |
+| Parish chapel wall in a storm | @@chsafe@@ with its buttresses, only @@chbare@@ without them |
 | Vault closed with no flying buttress | Only @@noflyer@@. This stage is not allowed |
 
 The vault pushes outward. The flying buttress catches that push high up and hands it to the buttress outside. The pinnacle is ballast: its weight turns the push down toward the ground.

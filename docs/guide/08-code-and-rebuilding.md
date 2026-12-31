@@ -19,6 +19,8 @@ python3 tests/browser.py         # every page, desktop and phone
 | `voussoir/model.py`, `build.py` | Walls, piers, vaults, flyers, towers |
 | `voussoir/systems.py`, `loads.py` | Services and the sums that size them |
 | `voussoir/support.py` | Support building, rooms and services |
+| `voussoir/chapel.py` | Parish chapel from the aisle stones |
+| `voussoir/scribe.py` | Trims stones to fit their neighbors |
 | `voussoir/grounds.py` | Site levels, paving, mains, pond |
 | `voussoir/works.py` | Cranes, scaffold, yard |
 | `voussoir/statics.py` | Line-of-push checks |

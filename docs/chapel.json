@@ -1,0 +1,248 @@
+{
+ "parts": 593,
+ "steps": [
+  "First bay: footings on rock",
+  "First bay: walls, buttresses and window arches",
+  "First bay: springers, ribs and boss on centering",
+  "First bay: vault webs close. The test bay stands",
+  "Second bay: footings",
+  "Second bay: walls, west door and window",
+  "Second bay: ribs and boss",
+  "Second bay: vault webs",
+  "Gables, oak roof and lead",
+  "Heat, light, rain pipes and glass",
+  "Floor, altar, pews and bell"
+ ],
+ "volume": {
+  "arch": {
+   "2": 8.37,
+   "6": 8.37
+  },
+  "key": {
+   "2": 0.538,
+   "6": 0.772,
+   "3": 0.076
+  },
+  "tracery": {
+   "10": 7.304
+  },
+  "glass": {
+   "10": 1.155
+  },
+  "wall": {
+   "2": 174.529,
+   "6": 175.194,
+   "9": 39.504
+  },
+  "string": {
+   "2": 0.414,
+   "6": 0.23,
+   "9": 0.368
+  },
+  "buttress": {
+   "2": 36.6,
+   "6": 18.3
+  },
+  "portal": {
+   "6": 1.415
+  },
+  "door": {
+   "10": 0.327
+  },
+  "shaft": {
+   "2": 1.934,
+   "6": 0.511
+  },
+  "springer": {
+   "3": 1.765,
+   "7": 0.649
+  },
+  "rib": {
+   "3": 2.948,
+   "7": 2.162
+  },
+  "boss": {
+   "3": 0.174,
+   "7": 0.174
+  },
+  "web": {
+   "3": 0.0,
+   "7": 0.0,
+   "4": 8.374,
+   "8": 8.374
+  },
+  "pinnacle": {
+   "9": 0.086
+  },
+  "gold": {
+   "11": 0.655
+  },
+  "lead": {
+   "9": 20.907
+  },
+  "timber": {
+   "9": 7.089
+  },
+  "footing": {
+   "1": 34.536,
+   "5": 30.096
+  },
+  "concrete": {
+   "1": 32.868,
+   "5": 39.11
+  },
+  "floor": {
+   "11": 8.642
+  },
+  "ground": {
+   "1": 214.881
+  },
+  "paving": {
+   "11": 0.619
+  },
+  "altar": {
+   "11": 3.862
+  },
+  "pew": {
+   "11": 5.518
+  },
+  "space": {
+   "11": 593.467
+  },
+  "heat": {
+   "10": 0.053
+  },
+  "equip": {
+   "10": 14.434
+  },
+  "loop": {
+   "10": 0.115
+  },
+  "lamp": {
+   "10": 0.057
+  },
+  "outlet": {
+   "10": 0.002
+  },
+  "alarm": {
+   "10": 0.029
+  },
+  "storm": {
+   "10": 0.396
+  },
+  "bolt": {
+   "10": 0.007
+  },
+  "power": {
+   "10": 0.049
+  }
+ },
+ "shapes": {
+  "arch": [
+   96,
+   1,
+   96,
+   1
+  ],
+  "rib": [
+   178,
+   4,
+   178,
+   4
+  ],
+  "springer": [
+   24,
+   8,
+   8,
+   4
+  ],
+  "web": [
+   8,
+   1,
+   8,
+   1
+  ],
+  "boss": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "key": [
+   8,
+   3,
+   7,
+   2
+  ],
+  "portal": [
+   10,
+   1,
+   0,
+   0
+  ]
+ },
+ "trimmed": {
+  "wall": [
+   9,
+   11
+  ],
+  "string": [
+   2,
+   4
+  ],
+  "door": [
+   1,
+   1
+  ],
+  "web": [
+   4,
+   8
+  ],
+  "rib": [
+   2,
+   12
+  ],
+  "timber": [
+   2,
+   16
+  ]
+ },
+ "floor": 72.0,
+ "seats": 39,
+ "wheel": 2,
+ "lead": 176.00642211010373,
+ "pieces": {
+  "storm": 4,
+  "bolt": 1,
+  "power": 1,
+  "heat": 1,
+  "alarm": 1
+ },
+ "count": {
+  "Heating manifold": 1,
+  "Heat pump, 12 kW": 1,
+  "Bench fan unit": 1,
+  "Supply from the parish": 1,
+  "Panel, 100 A": 1,
+  "Vault uplight": 6,
+  "Double outlet": 4,
+  "Alarm panel": 1,
+  "Alarm station": 1,
+  "Sounder and strobe": 2,
+  "Rainwater head": 4,
+  "Soakaway, 2 m\u00b3": 4,
+  "Lightning rod": 1,
+  "Ground rod, 3 m": 1
+ },
+ "length": {
+  "heat": 26.24,
+  "power": 75.75999999999998,
+  "alarm": 27.810000000000002,
+  "storm": 52.599999999999994,
+  "bolt": 22.52
+ },
+ "loop": 288.0615773105864,
+ "stone": 502.99789556908405,
+ "height": 17.7,
+ "crown": 7.902640687119284
+}

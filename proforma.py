@@ -12,6 +12,8 @@ def lead_area():
         if d.Name == "Massing_Voussoir": v = {q.Name: q.NominalValue.wrappedValue for q in d.HasProperties}; [ph.__setitem__(e.id(), v["Phase"]) for e in r.RelatedObjects if e.is_a("IfcRoof") and v["Group"] == "lead"]
     for e in (m.by_id(i) for i in ph): s = G.create_shape(st, e).geometry; V = np.array(s.verts).reshape(-1, 3)[np.array(s.faces).reshape(-1, 3)]; n = np.cross(V[:, 1]-V[:, 0], V[:, 2]-V[:, 0])/2; a = np.linalg.norm(n, axis=1); out[str(ph[e.id()])] = out.get(str(ph[e.id()]), 0)+a[n[:, 2] > .03*a].sum()
     return out
+CH = json.load(open("docs/chapel.json")); CV = CH["volume"]
+CHX = [("Shelter, saws and masons' yard", 1, 130000, "Set up once, kept for the second bay"), ("Loading test and survey of the first vault", 1, 60000, "The point of the test bay"), ("Heat pump, floor tube, bench units", 0, 110000, ""), ("Light, power and alarm", 0, 85000, ""), ("Rain pipes, soakaways, lightning rod", 0, 28000, ""), ("Doors, pews and bell", 0, 150000, "")]          # name, in the test bay or not, price, note
 LEAD = lead_area(); ST_ = json.load(open("docs/statics.json"))
 FN = "Arial"; HEAD = PatternFill("solid", fgColor="E6DCC4"); INP = Font(name=FN, size=10, color="1F4FBF"); BOLD = Font(name=FN, size=10, bold=True); BASE = Font(name=FN, size=10); GREY = Font(name=FN, size=10, color="6B6252"); TOP = Border(top=Side(style="thin"))
 USD, NUM, PCT, D2 = '$#,##0;($#,##0);"-"', '#,##0;(#,##0);"-"', '0.0%', '$#,##0.00'
@@ -62,6 +64,9 @@ def build(path, over={}):
     for i, (n, ph_, q_, u, p, note) in enumerate(SITE): inp(f"g{i}", f"{n}, per {u}" if u != "acre" else "Land, per acre", p, USD, ("Estimate. "+note).strip())
     sec("Support building")
     for i, (n, ph_, q_, u, p, note) in enumerate(SUPP): inp(f"u{i}", f"{n}, per {u}", p, USD, ("Estimate. "+note).strip())
+    sec("Parish chapel")
+    for i, (n, t_, p, note) in enumerate(CHX): inp(f"c{i}", n, p, USD, ("Estimate. "+note).strip())
+    inp("cgl", "Plain leaded glass, share of the stained glass price", .25, PCT, "Estimate")
     sec("On top of trade cost")
     inp("gc", "Site management and builder's fee", .13, PCT, "Estimate"); inp("soft", "Design, engineering, permits, insurance", .14, PCT, "Of construction"); inp("cont", "Contingency", .15, PCT, "Few contractors have built one, so this is higher than usual"); inp("esc", "Construction cost growth a year", .035, PCT, "Estimate")
     sec("What a household gives")
@@ -101,6 +106,22 @@ def build(path, over={}):
     crow("allow", "Land, grounds, support building, organ, bells, fittings", lambda c, j: f"={byp(1)}" if j == 0 else f"={byp(2)}" if j == 1 else f"={R('bells')}" if j == 5 else f"={R('organ')}+{R('furn')}+{byp(8)}" if j == 7 else 0); tr = [rows[k] for k in ("stone", "other", "sys", "scaf", "allow")]
     crow("trade", "Trade cost", lambda c, j: f"=SUM({c}{tr[0]}:{c}{tr[-1]})", True); crow("gc", "Site management and fee", lambda c, j: f"={c}{rows['trade']}*{R('gc')}"); crow("soft", "Design, permits, insurance", lambda c, j: f"=({c}{rows['trade']}+{c}{rows['gc']})*{R('soft')}"); crow("cont", "Contingency", lambda c, j: f"=({c}{rows['trade']}+{c}{rows['gc']}+{c}{rows['soft']})*{R('cont')}"); crow("tot", "Total, 2026 dollars", lambda c, j: f"={c}{rows['trade']}+{c}{rows['gc']}+{c}{rows['soft']}+{c}{rows['cont']}", True); crow("cum", "Running total", lambda c, j: f"={c}{rows['tot']}"+(f"+{L(2+j)}{r}" if j else "")); C[f"M{rows['cum']}"].value = None
     TOT = f"Capital!$M${rows['tot']}"; put(C, f"A{r}", "Per sq ft of floor"); put(C, f"M{r}", f"=M{rows['tot']}/{fsf}", USD); r += 1; put(C, f"A{r}", "Per seat"); put(C, f"M{r}", f"=M{rows['tot']}/{B_['seats']}", USD); C.freeze_panes = "C5"
+    # ---------------- the parish chapel
+    Y2 = sheet("Parish chapel", [48, 7, 14, 14, 14, 17, 17, 50]); title(Y2, "A two-bay chapel, and the test bay inside it", "Not part of the cathedral's cost. Same prices as the cathedral. The parish gives the land, parking and toilets."); head(Y2, 4, ["Item", "Unit", "First bay", "The rest", "Unit price", "First bay, $", "The rest, $", "Note"], (0, 1, 7)); z = 5; cq = lambda tags, a, b: round(sum(v for t in tags for p, v in CV.get(t, {}).items() if a <= int(p) <= b), 2)
+    for i, (n, t, u_, p, note) in enumerate(ITEMS):
+        if t == "LEAD": qs = (0, round(CH["lead"]))
+        elif t == "GLASS": qs = (0, round(sum(CV["glass"].values())/.02))
+        elif t == "FLOOR": qs = (0, round(CH["floor"]))
+        else: qs = (cq(t, 1, 4), cq(t, 5, 11))
+        if not sum(qs): continue
+        put(Y2, f"A{z}", "Plain leaded glass" if t == "GLASS" else n); put(Y2, f"B{z}", u_); [put(Y2, f"{c}{z}", q, '#,##0.0;;"-"') for c, q in zip("CD", qs)]; put(Y2, f"E{z}", f"={R(f'p{i}')}*{R('px')}"+(f"*{R('cgl')}" if t == "GLASS" else ""), USD); put(Y2, f"F{z}", f"=C{z}*E{z}", USD); put(Y2, f"G{z}", f"=D{z}*E{z}", USD); z += 1
+    zs = z-1; put(Y2, f"A{z}", "Scaffold and centering, share of the lines above"); [put(Y2, f"{c}{z}", f"=SUM({c}5:{c}{zs})*{R('scaf')}", USD) for c in "FG"]; z += 1
+    for i, (n, t_, p, note) in enumerate(CHX): put(Y2, f"A{z}", n); put(Y2, f"{'F' if t_ else 'G'}{z}", f"={R(f'c{i}')}*{R('px')}", USD); put(Y2, f"H{z}", note, font=GREY, wrap=True); z += 1
+    zt = z; put(Y2, f"A{z}", "Trade cost", font=BOLD); [put(Y2, f"{c}{z}", f"=SUM({c}5:{c}{z-1})", USD, BOLD) for c in "FG"]; z += 1
+    for n, k_, base in (("Site management and fee", "gc", (0,)), ("Design, permits, insurance", "soft", (0, 1)), ("Contingency", "cont", (0, 1, 2))): put(Y2, f"A{z}", n); [put(Y2, f"{c}{z}", "=("+"+".join(f"{c}{zt+b}" for b in base)+f")*{R(k_)}", USD) for c in "FG"]; z += 1
+    put(Y2, f"A{z}", "Total, 2026 dollars", font=BOLD); [put(Y2, f"{c}{z}", f"=SUM({c}{zt}:{c}{z-1})", USD, BOLD) for c in "FG"]; zc = z; z += 2
+    put(Y2, f"A{z}", "First bay and the rest together", font=BOLD); put(Y2, f"F{z}", f"=F{zc}+G{zc}", USD, BOLD); za = z; z += 1; put(Y2, f"A{z}", "Per seat"); put(Y2, f"F{z}", f"=F{za}/{CH['seats']}", USD); z += 1
+    put(Y2, f"A{z}", "Households in an average parish"); put(Y2, f"F{z}", 1168, NUM, INP); put(Y2, f"H{z}", "CARA, 2010", font=GREY); z += 1; put(Y2, f"A{z}", "Each household, a month, for five years"); put(Y2, f"F{z}", f"=F{za}/F{z-1}/60", USD, BOLD); zh = z
     # ---------------- tithes
     T = sheet("Tithes", [60, 18, 18, 18, 18, 18, 46]); title(T, "How many families does it take?", "If the building were paid for by household giving alone, with no large gifts and no loan."); head(T, 4, ["", "Gift a year", "To the building", "Households, 15 years", "Households, 30 years", "Households, 60 years", "Meaning"], (0, 6)); k = f"((1+{R('gg')})/(1+{R('esc')}))"
     put(T, "A3", "Total to raise, 2026 dollars"); put(T, "B3", f"={TOT}", USD, BOLD)
@@ -143,7 +164,7 @@ def build(path, over={}):
     for i, (a, b, c, f, n) in enumerate(SM): q = 5+i; put(S, f"A{q}", a); put(S, f"B{q}", b, f, BOLD); put(S, f"C{q}", c, f, BOLD); put(S, f"D{q}", n, font=GREY, wrap=True)
     head(S, 15, ["Who would have to give", "Households", "", "Meaning"], (0, 3))
     for i, (a, b, n) in enumerate((("At the Catholic average, a quarter to the building, 30 years", "=Tithes!E6", ""), ("At a full tithe, a quarter to the building, 30 years", "=Tithes!E8", "Tithing changes the answer more than any design change"))): put(S, f"A{16+i}", a); put(S, f"B{16+i}", b, NUM, BOLD); put(S, f"D{16+i}", n, font=GREY)
-    M = dict(total=TOT, open="Summary!B6", choir="Summary!B7", loan="Summary!C8", pmt="Summary!C9", cov="Summary!C10", paid="Summary!B11", paid2="Summary!C11", gap=f"'Running it'!B{qg}", endow=f"'Running it'!B{qe}", income=f"'Running it'!B{qi}", costs=f"'Running it'!B{qc}", persf=f"Capital!M{rows['cum']+1}", perseat=f"Capital!M{rows['cum']+2}", avg="Tithes!E6", tithe="Tithes!E8", ten="Tithes!E5", half="Tithes!E7", share="Tithes!B10", times="Tithes!B11", stone=f"Capital!M{rows['stone']}", trade=f"Capital!M{rows['trade']}", sys=f"Capital!M{rows['sys']}", site=f"'Site work'!E{GTOT['g'][2]}", support=f"'Site work'!E{GTOT['u'][2]}", named=f"Funding!D{un}", credit=f"Funding!D{ug}", raised="'Campaign and loan'!B11", need="'Campaign and loan'!B7", yr1="'As money comes'!F9", **{f"ph{j+1}": f"Capital!{L(3+j)}{rows['tot']}" for j in range(8)})
+    M = dict(chapel=f"'Parish chapel'!F{za}", chapel1=f"'Parish chapel'!F{zc}", chapelhh=f"'Parish chapel'!F{zh}", total=TOT, open="Summary!B6", choir="Summary!B7", loan="Summary!C8", pmt="Summary!C9", cov="Summary!C10", paid="Summary!B11", paid2="Summary!C11", gap=f"'Running it'!B{qg}", endow=f"'Running it'!B{qe}", income=f"'Running it'!B{qi}", costs=f"'Running it'!B{qc}", persf=f"Capital!M{rows['cum']+1}", perseat=f"Capital!M{rows['cum']+2}", avg="Tithes!E6", tithe="Tithes!E8", ten="Tithes!E5", half="Tithes!E7", share="Tithes!B10", times="Tithes!B11", stone=f"Capital!M{rows['stone']}", trade=f"Capital!M{rows['trade']}", sys=f"Capital!M{rows['sys']}", site=f"'Site work'!E{GTOT['g'][2]}", support=f"'Site work'!E{GTOT['u'][2]}", named=f"Funding!D{un}", credit=f"Funding!D{ug}", raised="'Campaign and loan'!B11", need="'Campaign and loan'!B7", yr1="'As money comes'!F9", **{f"ph{j+1}": f"Capital!{L(3+j)}{rows['tot']}" for j in range(8)})
     if not over:
         W = sheet("What if", [62, 20, 18, 20, 22]); title(W, "What changes the answer", "Each line is this workbook run again with one change on December 30, 2026. These are results, not live formulas."); head(W, 4, ["Case", "Cost, 2026 $", "Finished in", "Loan payment a year", "Giving over loan payment"])
         for i, (n, d) in enumerate(CASES): q = 5+i; put(W, f"A{q}", n); put(W, f"B{q}", d["total"], USD); put(W, f"C{q}", d["open"] if d["open"] < YR0+NY else f"After {YR0+NY-1}", "0", al="right"); put(W, f"D{q}", d["pmt"], USD); put(W, f"E{q}", d["cov"], '0.00"x"')

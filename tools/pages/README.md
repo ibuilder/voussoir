@@ -11,6 +11,7 @@ A concept stone cathedral in the manner of the twelfth and thirteenth centuries,
 - @@parts@@ parts in the IFC model, including @@stones@@ arch and rib stones cut from @@shapes@@ standard shapes
 - Heat, air, water, fire, power, rain and lightning systems, checked for collisions with the stone
 - @@sheets@@ drawing sheets
+- A two-bay parish chapel from the same stone shapes, whose first bay is the full-size test
 - A support building, and @@acres@@ acres of grounds with roads, parking, mains and a storm pond
 - A schedule that works back from the dedication, with the full fire alarm test last
 - A pro forma built on tithes, gifts and an endowment: $@@total@@ million, finished in @@open@@ with no loan
