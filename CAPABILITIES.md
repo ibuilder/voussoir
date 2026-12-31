@@ -6,8 +6,8 @@
 
 | Item | What exists | What is checked |
 | --- | --- | --- |
-| Cathedral model | 18,784 parts | IFC4 schema, unique IDs |
-| Arches and vaults | 9,938 stones from 38 shapes | Every arch in a vault meets one height; line of push fits the stone for one bay |
+| Cathedral model | 18,664 parts | IFC4 schema, unique IDs |
+| Arches and vaults | 9,930 stones from 38 standard shapes, 283 of them trimmed to fit | Every arch in a vault meets one height; line of push fits the stone for one bay |
 | Systems | 8.2 km in 12 networks, 4,319 connections | Each network is joined up. No collisions with stone or each other |
 | Support building and grounds | Rooms, doors, services, levels, paving, mains | Same collision check, all files together |
 | Structure | Arches, buttresses, towers, wind, earthquake, half-built stages | Hand sums with a margin at every stage |

@@ -12,7 +12,7 @@ T = STRtree([box(a[0], a[1], b[0], b[1]) for _, _, a, b in L]); C = collections.
 for i, (e, M, a, b) in enumerate(L):
     for j in T.query(box(a[0], a[1], b[0], b[1])):
         if j <= i or a[2] > L[j][3][2]-.002 or b[2] < L[j][2][2]+.002: continue
-        n += 1; v = (M ^ L[j][1]).volume(); vm = min(M.volume(), L[j][1].volume())
-        if v > .002 and v > .01*vm: k = tuple(sorted((e.ObjectType or e.Name, L[j][0].ObjectType or L[j][0].Name))); c = C[k]; c[0] += 1; c[1] += v; c[3] = (e.Name, L[j][0].Name, np.round((a+b)/2, 1).tolist()) if v > c[2] else c[3]; c[2] = max(c[2], v)
+        n += 1; v = (M ^ L[j][1]).volume()
+        if v > .001: k = tuple(sorted((e.ObjectType or e.Name, L[j][0].ObjectType or L[j][0].Name))); c = C[k]; c[0] += 1; c[1] += v; c[3] = (e.Name, L[j][0].Name, np.round((a+b)/2, 1).tolist()) if v > c[2] else c[3]; c[2] = max(c[2], v)
 print(len(L), "solids,", len(bad), "not closed,", n, "close pairs,", sum(c[0] for c in C.values()), "overlaps,", round(sum(c[1] for c in C.values()), 1), "m3"); print(collections.Counter(bad).most_common(8))
 for k, c in sorted(C.items(), key=lambda q: -q[1][1])[:45]: print(c[0], round(c[1], 2), round(c[2], 3), k, c[3])

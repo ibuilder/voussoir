@@ -12,9 +12,17 @@ The diagonal is a true half circle. Its radius, 6.7 m, becomes the rise for the 
 
 ## The stones
 
-- The @@stones@@ arch and rib stones come from only @@shapes@@ shapes. The file stores each shape once and places it many times, which is what a mason's wooden template did.
+- The @@stones@@ arch and rib stones come from only @@shapes@@ shapes. The file stores each shape once and places it many times, which is what a mason's wooden template did. Of those stones, @@fitted@@ are then trimmed where they meet a neighbor.
 - The first 40% of each vault is solid springer courses laid flat, so ribs need less timber under them.
 - Vault webs are level courses that rest on the ribs.
 - Joints are 8 mm of lime mortar and point at the center of the arc.
 
 Sheets A-501 to A-504 show the setting out. The file `voussoir-bay.ifc` has one bay with its timber centering, in fourteen steps.
+
+## How the stones meet
+
+Two stones cannot fill the same space. Where shapes met, one kept its form and the other was cut back to it, the way a mason scribes a stone to its neighbor. Arch stones come first, then ribs, springers, piers, buttresses and walls. That trimmed @@trimmed@@ parts.
+
+Ribs that rise from the same point now share one stone in each springer course. At the head of the apse, six ribs meet on a single carved boss.
+
+The last check tested @@solids@@ solids. None overlap by more than a liter, and every one has a closed surface.

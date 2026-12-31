@@ -1,6 +1,6 @@
 """Stone geometry and a lean IFC writer. Shapes are cut once in their own axes and placed many times, the way a mason reuses a template."""
 import math, uuid
-import numpy as np, ifcopenshell, ifcopenshell.api, ifcopenshell.guid, manifold3d as mf
+import ifcopenshell.util.element as util_element, numpy as np, ifcopenshell, ifcopenshell.api, ifcopenshell.guid, manifold3d as mf
 from shapely.geometry import Polygon, Point, box as sbox
 from shapely.ops import unary_union
 from aec_data import ifc_scaffold
@@ -49,7 +49,56 @@ def solidvol(q):
 def tomf(q):
     if q[0] == "mesh": return mf.Manifold(mf.Mesh(np.array(q[1], np.float32), np.array(q[2], np.uint32)))
     raise ValueError
-def frommf(M): m = M.simplify(.004).to_mesh(); return mesh(m.vert_properties[:, :3], m.tri_verts)
+def tidy(V, F, h=2.5e-4):
+    """Turn or fold away needle triangles, which viewers drop and so leave slits in a closed surface."""
+    F = [list(map(int, f)) for f in F]
+    for turn in range(40):
+        if not F: return np.array(F), False
+        X = V[np.array(F)]; L = np.linalg.norm(X-np.roll(X, -1, 1), axis=2); H = np.linalg.norm(np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]), axis=1)/L.max(1); thin = np.where(H < h)[0]
+        if not len(thin): break
+        E = {(f[k], f[(k+1) % 3]): n for n, f in enumerate(F) for k in range(3)}; busy = set(); fold = {}
+        for n in thin:
+            if n in busy: continue
+            if L[n].min() < (2*h if turn < 15 else .012):                                  # two corners almost touch: make them one
+                k = int(L[n].argmin()); a, b = F[n][k], F[n][(k+1) % 3]; near = {i for i, f in enumerate(F) if a in f or b in f}
+                if near & busy: continue
+                fold[b] = a; busy |= near; continue
+            k = int(L[n].argmax()); a, b, c = F[n][k], F[n][(k+1) % 3], F[n][(k+2) % 3]; o = E.get((b, a))
+            if o is None or o in busy or (c, (d := next(v for v in F[o] if v not in (a, b)))) in E or (d, c) in E: continue
+            F[n], F[o] = [a, d, c], [d, b, c]; busy |= {n, o}
+        if not busy: break
+        if fold: F = [[fold.get(v, v) for v in f] for f in F]; F = [f for f in F if len(set(f)) == 3]
+    return np.array(F), len(thin) == 0
+def closed(V, F, h=2.5e-4):
+    """Weld equal points and ask whether the surface still closes."""
+    V = np.array(V, float).round(4); V, inv = np.unique(V, axis=0, return_inverse=True); F = inv.reshape(-1)[np.array(F)]; F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]; F, ok = tidy(V, F, h) if len(F) else (F, False)
+    if not ok or len({(f[k], f[(k+1) % 3]) for f in F.tolist() for k in range(3)}) != 3*len(F): return None
+    u, inv = np.unique(F, return_inverse=True); V, F = V[u], inv.reshape(-1, 3)
+    try: M = mf.Manifold(mf.Mesh(V.astype(np.float32), F.astype(np.uint32)))
+    except Exception: return None
+    return (V, F) if M.status() == mf.Error.NoError and M.volume() > 0 else None
+def touching(M):
+    """Edges where a solid only just touches itself."""
+    m = M.to_mesh(); V, inv = np.unique(np.array(m.vert_properties[:, :3], float).round(4), axis=0, return_inverse=True); F = inv.reshape(-1)[np.array(m.tri_verts)]; E = {}
+    for f in F.tolist():
+        if len(set(f)) == 3:
+            for k in range(3): e = (f[k], f[(k+1) % 3]); E[e] = E.get(e, 0)+1
+    return [(V[a], V[b]) for (a, b), n in E.items() if n > 1 and a < b]
+def groove(a, b, r):
+    """Thin rod along an edge, a little longer than the edge."""
+    d = nrm(b-a); x = nrm(np.cross(d, (.31, .57, .76))); a = a-d*r*1.3; return mf.Manifold.cylinder(float(np.linalg.norm(b-a)+r*1.3), r, r, 6).transform(np.c_[x, np.cross(d, x), d, a])
+def solids(M, least=2e-5, tol=(.0008, .0015, .002, .003, .004, .005, .006, .0003, .008, .01)):
+    """Closed meshes for a manifold solid, one for each separate lump. Where a lump only touches itself along an edge, a fine groove parts the two sides or a fine bead joins them."""
+    out = []; todo = [(c, 0) for c in M.decompose()]
+    while todo:
+        c, n = todo.pop(0)
+        if c.volume() < least: continue
+        for t, h in [(t, h) for h in (2.5e-4, 1e-4, 4e-5) for t in tol]:
+            m = c.simplify(t).to_mesh(); r = closed(m.vert_properties[:, :3], m.tri_verts, h)
+            if r: out.append(mesh(*r)); break
+        else:
+            assert n < 24, f"no closed surface, {c.volume():.5f} m3"; c = c.simplify(.002); E = touching(c); r = .002+.0005*(n % 12); c = mf.Manifold.batch_boolean([c]+[groove(a, b, r) for a, b in E], mf.OpType.Subtract if n % 2 == 0 else mf.OpType.Add) if E else c.simplify(.002).rotate((0, 0, 3.7*(n+1))).simplify(.001).rotate((0, 0, -3.7*(n+1))); todo += [(q, n+1) for q in c.decompose()]
+    return out
 # ---------------------------------------------------------------- arches
 class Arch:
     """Pointed arch. Centres sit on the springing line. a is the half span on the setting-out line, h the rise; off steps inward to the ring being cut."""
@@ -92,7 +141,7 @@ def halfweb(aA, dA, aB, dB, h, z0, t=WEB, n=9, m=3, zs=None):
 # ---------------------------------------------------------------- IFC writer
 class Model:
     def __init__(s, name):
-        s.m, s.body, s.site, s.bld = ifc_scaffold.new_project(name); s.maps = {}; s.sty = {}; s.psets = {}; s.mats = {}; s.cont = {}; s.asm = {}; s.gc = {}; s.n = 0; s.vol = {}; s.tmpl = {}; m = s.m
+        s.m, s.body, s.site, s.bld = ifc_scaffold.new_project(name); s.maps = {}; s.sty = {}; s.psets = {}; s.mats = {}; s.cont = {}; s.asm = {}; s.gc = {}; s.n = 0; s.vol = {}; s.tmpl = {}; s.reg = []; s.trim = {}; s.ev = {}; m = s.m
         s.o3 = m.create_entity("IfcAxis2Placement3D", s.pt(0, 0, 0), s.dr(0, 0, 1), s.dr(1, 0, 0)); s.op = m.create_entity("IfcCartesianTransformationOperator3D", None, None, s.pt(0, 0, 0), 1.0, None); s.dc = {}
         for e in (s.site, s.bld): api("geometry.edit_object_placement", m, product=e, matrix=np.eye(4))
     def pt(s, *c): return s.m.create_entity("IfcCartesianPoint", tuple(round(float(x), 5) for x in c))
@@ -116,22 +165,44 @@ class Model:
     def assembly(s, st, name, kind, ph, step, typ=None):
         """An arch, vault bay, flyer or truss that owns its stones."""
         e = s.m.create_entity("IfcElementAssembly", GlobalId=s.gid(f"{st.Name}|asm|{name}"), Name=name, ObjectType=typ, AssemblyPlace="SITE", PredefinedType=kind, ObjectPlacement=s.m.create_entity("IfcLocalPlacement", st.ObjectPlacement, s.o3)); s.cont[st.id()][1].append(e); s.asm[e.id()] = (e, [], st); s.psets.setdefault(("assembly", ph, step, ()), []).append(e); return e
-    def add(s, st, cls, name, q, tag, ph, step, o=(0, 0, 0), X=(1, 0, 0), Z=(0, 0, 1), asm=None, kind=None, typ=None, **props):
-        """o, X, Z place the shape in the world; z is taken off the storey level here."""
-        q = tuple(q) if isinstance(q, list) else (q,); key = (q, tag); m = s.m
+    def shape(s, key, name=""):
+        """The shared shape for a list of solids, made once."""
+        q, tag = key; m = s.m
         if key not in s.maps:
             ty = {p[0] for p in q}; assert len(ty) == 1, name
             it = [s.solid(p) for p in q]; [m.create_entity("IfcStyledItem", i, [s.style(tag)], None) for i in it]; s.maps[key] = (m.create_entity("IfcRepresentationMap", s.o3, m.create_entity("IfcShapeRepresentation", s.body, "Body", "Tessellation" if ty == {"mesh"} else "SweptSolid", it)), sum(map(solidvol, q)))
-        mp, v = s.maps[key]; rep = m.create_entity("IfcShapeRepresentation", s.body, "Body", "MappedRepresentation", [m.create_entity("IfcMappedItem", mp, s.op)]); z = s.cont[st.id()][3]
+        return s.maps[key]
+    def reshape(s, e, q, tag, ph):
+        """Give a part a new shape without touching its name, place or identity."""
+        mp, v = s.shape((q, tag), e.Name); e.Representation.Representations[0].Items[0].MappingSource = mp; s.vol[(tag, ph)] += v-s.ev[e.id()]; s.ev[e.id()] = v
+    def drop(s, r):
+        """Take a part out again, and its assembly if that leaves it empty."""
+        e, key, o, a, tag, ph = r; s.reg.remove(r); s.vol[(tag, ph)] -= s.ev.pop(e.id()); s.n -= 1; s.tmpl[tag][key] = s.tmpl[tag].get(key, 1)-1
+        for D in (s.psets, s.mats): [L.remove(e) for L in D.values() if e in L]
+        for i, (h, L, st) in list(s.asm.items()):
+            if e in L:
+                L.remove(e)
+                if not L: del s.asm[i]; s.cont[st.id()][1].remove(h); [q.remove(h) for q in s.psets.values() if h in q]; s.m.remove(h)
+        [c[1].remove(e) for c in s.cont.values() if e in c[1]]; d, pl = e.Representation, e.ObjectPlacement; rep = d.Representations[0]; it = rep.Items[0]; s.m.remove(e); [s.m.remove(x) for x in (d, rep, it, pl)]
+    def add(s, st, cls, name, q, tag, ph, step, o=(0, 0, 0), X=(1, 0, 0), Z=(0, 0, 1), asm=None, kind=None, typ=None, **props):
+        """o, X, Z place the shape in the world; z is taken off the storey level here."""
+        q = tuple(q) if isinstance(q, list) else (q,); key = (q, tag); m = s.m
+        mp, v = s.shape(key, name); rep = m.create_entity("IfcShapeRepresentation", s.body, "Body", "MappedRepresentation", [m.create_entity("IfcMappedItem", mp, s.op)]); z = s.cont[st.id()][3]
         e = m.create_entity(cls, GlobalId=s.gid(f"{st.Name}|{cls}|{name}"), Name=name, ObjectType=typ, ObjectPlacement=m.create_entity("IfcLocalPlacement", st.ObjectPlacement, m.create_entity("IfcAxis2Placement3D", s.pt(o[0], o[1], o[2]-z), s.d3(nrm(Z)), s.d3(nrm(X)))), Representation=m.create_entity("IfcProductDefinitionShape", None, None, [rep]))
         if kind: e.PredefinedType = kind
         if asm is not None: s.asm[asm.id()][1].append(e)
         else: s.cont[st.id()][2 if cls == "IfcSpace" else 1].append(e)
         s.psets.setdefault((tag, ph, step, tuple(sorted(props.items()))), []).append(e)
         if tag in MATERIAL: s.mats.setdefault(MATERIAL[tag], []).append(e)
-        s.vol[(tag, ph)] = s.vol.get((tag, ph), 0)+v; s.tmpl.setdefault(tag, {}).setdefault(key, 0); s.tmpl[tag][key] += 1; s.n += 1; e_v = s.__dict__.setdefault("ev", {}); e_v[e.id()] = v; return e
+        s.vol[(tag, ph)] = s.vol.get((tag, ph), 0)+v; s.tmpl.setdefault(tag, {}).setdefault(key, 0); s.tmpl[tag][key] += 1; s.n += 1; s.ev[e.id()] = v; s.reg.append((e, key, tuple(map(float, o)), (tuple(map(float, X)), tuple(map(float, Z))), tag, ph)); return e
+    def purge(s):
+        """Remove the untrimmed shapes that no part uses any more."""
+        used = {i.MappingSource.id() for i in s.m.by_type("IfcMappedItem")}
+        for key, (mp, _) in list(s.maps.items()):
+            if mp.id() in used: continue
+            rep = mp.MappedRepresentation; its = list(rep.Items); [s.m.remove(y) for i in its for y in i.StyledByItem]; s.m.remove(mp); s.m.remove(rep); [util_element.remove_deep2(s.m, i) for i in its]; del s.maps[key]
     def close(s, path, title):
-        m = s.m; L = lambda n, v: m.create_entity("IfcPropertySingleValue", n, None, m.create_entity("IfcReal", float(v)) if isinstance(v, float) else m.create_entity("IfcInteger", v) if isinstance(v, int) else m.create_entity("IfcLabel", str(v)), None)
+        m = s.m; s.purge(); L = lambda n, v: m.create_entity("IfcPropertySingleValue", n, None, m.create_entity("IfcReal", float(v)) if isinstance(v, float) else m.create_entity("IfcInteger", v) if isinstance(v, int) else m.create_entity("IfcLabel", str(v)), None)
         m.create_entity("IfcRelAggregates", GlobalId=s.gid("agg"), RelatingObject=s.bld, RelatedObjects=[c[0] for c in s.cont.values()])
         for st, els, sp, _ in s.cont.values():
             if els: m.create_entity("IfcRelContainedInSpatialStructure", GlobalId=s.gid("con"), RelatedElements=els, RelatingStructure=st)
@@ -139,6 +210,7 @@ class Model:
         for e, ps, st in s.asm.values():
             assert ps, e.Name; m.create_entity("IfcRelAggregates", GlobalId=s.gid("agg"), RelatingObject=e, RelatedObjects=ps)
         for (tag, ph, step, props), els in s.psets.items():
+            if not els: continue
             P = [L("Group", tag), L("Phase", int(ph)), L("Step", int(step))]+[L(k, v) for k, v in props]; m.create_entity("IfcRelDefinesByProperties", GlobalId=s.gid("rel"), RelatedObjects=els, RelatingPropertyDefinition=m.create_entity("IfcPropertySet", GlobalId=s.gid("ps"), Name="Massing_Voussoir", HasProperties=P))
         by = {}
         for (tag, *_), els in s.psets.items():

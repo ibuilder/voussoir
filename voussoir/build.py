@@ -1,5 +1,6 @@
 """Puts the parts together: nave, choir, apse, transepts, crossing, towers, floors."""
 from .model import *
+from .scribe import scribe
 RH = (.36, .42, .50, .50, .26, .30); RL = (.30, .34, .40, .40, .22, .24); RX = (.55, .60, .60, .60, .35, .40)       # rib widths and depths: high, aisle, lantern
 Z0H, Z0L, Z0X = 2.7, 1.75, 3.2                  # height of the solid springers
 DH = math.degrees(math.atan2(W, B)); PA = math.pi/APSE
@@ -63,6 +64,8 @@ def build(services=True):
         s.trans(V_(IN, k), u, A/2, RISE_LO, Z_ARC, ph, 3, RL[2], RL[3], Z0L, f"Ambulatory arch {k}"); st = s.S["C"]; e = M.assembly(st, f"Apse rib {k}", "USERDEFINED", ph, 7, "Radial rib"); s.half(st, e, s.ring(H, RISE_HI, RH[1], RH[0], RH[1], .42, "rib", math.asin(Z0H/rc(H, RISE_HI))), V_(H, k), (*-u, 0), Z_HIGH, ph, 7, "rib", "Radial rib stone")
         c = 90-math.degrees(PA)/2; spr(st, V_(H, k), th+180, ((round(aH, 5), -c, 0, 0, 0), (H, 0, RH[0], RH[1], 0), (round(aH, 5), c, 0, 0, 0)), RISE_HI, Z_HIGH, Z0H, ph, 7, "High vault springer")
         spr(s.S["A"], V_(IN, k), th, ((A/2, 0, RL[2], RL[3], 0), (A/2, 1, 0, 0, 0)), RISE_LO, Z_ARC, Z0L, ph, 3, "Aisle vault springer"); spr(s.S["A"], V_(OUT, k), th+180, ((A/2, 0, RL[2], RL[3], 0), (A/2, 1, 0, 0, 0)), RISE_LO, Z_ARC, Z0L, ph, 3, "Aisle vault springer")
+    # the six radial ribs and the last transverse rib all meet on one large stone; the ribs are cut back to it
+    s.M.add(s.S["C"], "IfcMember", "Apse crown boss", [plan(circ(0, 0, .66, 24), RISE_HI-RH[3]-.10, RISE_HI-.02), plan(circ(0, 0, .42, 24), RISE_HI-RH[3]-.30, RISE_HI-RH[3]-.10)], "key", ph, 7, (XE, 0, Z_HIGH), kind="USERDEFINED", typ="Boss")
     # ------------------------------------------------------------ transepts
     ph = 3
     for k, nm in ((1, "North"), (-1, "South")):
@@ -103,7 +106,7 @@ def build(services=True):
     for x, y, a in ((-H, -H, 45), (H, -H, 135), (H, H, 225), (-H, H, 315)): spr(s.S["L"], (x, y), a, ((W/2, -45, RX[4], RX[5], -1), (RISE_LAN, 0, RX[0], RX[1], 0), (W/2, 45, RX[4], RX[5], 1)), RISE_LAN, Z_LAN, Z0X, 7, 3, "Lantern vault springer")
     s.spire()
     s.west(spr, FH, FL)
-    s.ground()
+    s.ground(); scribe(M)
     if services: from . import systems; systems.install(s)
     return s
 def _amb(s, k, z0): a1, x1, y1, a2, x2, y2 = k; return halfweb(a1, (x1, y1), a2, (x2, y2), RISE_LO, z0)
@@ -271,4 +274,4 @@ def bay():
         s.trans((x, -H), (0, 1), W/2, RISE_HI, Z_HIGH, 1, 1, RH[2], RH[3], Z0H, "Transverse arch")
     s.vault((xa, -H), 0, B, W, RISE_HI, Z_HIGH, 1, "High vault", RH, Z0H, 1, "00ww", courses=16)
     for x, y, g in ((xa, -H, DH), (xb, -H, 180-DH), (xb, H, 180+DH), (xa, H, -DH)): former(st["C"], (x, y, Z_HIGH), (math.cos(math.radians(g)), math.sin(math.radians(g))), RISE_HI, RISE_HI, RH[1], RH[0], math.asin(Z0H/RISE_HI), "High centering", True)
-    now.clear(); now["*"] = 14; M.add(st["G"], "IfcSlab", "Floor", parts(sbox(xa, -OUT, xb, OUT).difference(fp), lambda g: plan(g, -.3, 0)), "floor", 1, 1, kind="FLOOR"); return s
+    now.clear(); now["*"] = 14; M.add(st["G"], "IfcSlab", "Floor", parts(sbox(xa, -OUT, xb, OUT).difference(fp), lambda g: plan(g, -.3, 0)), "floor", 1, 1, kind="FLOOR"); scribe(M); return s

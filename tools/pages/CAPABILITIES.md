@@ -7,7 +7,7 @@
 | Item | What exists | What is checked |
 | --- | --- | --- |
 | Cathedral model | @@parts@@ parts | IFC4 schema, unique IDs |
-| Arches and vaults | @@stones@@ stones from @@shapes@@ shapes | Every arch in a vault meets one height; line of push fits the stone for one bay |
+| Arches and vaults | @@stones@@ stones from @@shapes@@ standard shapes, @@fitted@@ of them trimmed to fit | Every arch in a vault meets one height; line of push fits the stone for one bay |
 | Systems | @@pipe@@ km in @@nets@@ networks, @@joints@@ connections | Each network is joined up. No collisions with stone or each other |
 | Support building and grounds | Rooms, doors, services, levels, paving, mains | Same collision check, all files together |
 | Structure | Arches, buttresses, towers, wind, earthquake, half-built stages | Hand sums with a margin at every stage |

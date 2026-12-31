@@ -24,7 +24,7 @@ That is 6.2 years on site with up to 182 masons and helpers. It assumes money ne
 
 ## Cranes and yard
 
-Two tower cranes reach every bay. The heaviest arch stone or keystone weighs 1.0 tonne, and each crane lifts at least 3 tonnes at full reach. Crane 1 comes down before the top of the spire, because its jib could not turn past it. Sheets C-103 to C-105 show the site, the order and the bars.
+Two tower cranes reach every bay. The heaviest arch stone or keystone weighs 2.1 tonne, and each crane lifts at least 3 tonnes at full reach. Crane 1 comes down before the top of the spire, because its jib could not turn past it. Sheets C-103 to C-105 show the site, the order and the bars.
 
 ## The grounds
 

@@ -78,12 +78,12 @@ class Cathedral:
         """Tas-de-charge: the solid stones at the foot of the vault, laid flat before any rib needs centering. spec lists (a, angle, width, depth, side)."""
         g, webs = [], []
         for a, ang, w, d, sd in spec:
-            R = rc(a, h); D = np.array((math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0.)); ph = math.asin(z0/R); prof = np.array(ribprof(w, d)) if sd == 0 else np.array(ribprof(w, d))+(sd*w/2, 0)
+            R = rc(a, h); D = np.array((math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0.)); ph = math.asin(z0/R); prof = np.array(ribprof(w, d)) if sd == 0 else np.array(ribprof(w, d))+(sd*w/2, 0); prof[prof[:, 1] > d-1e-9, 1] = d+WEB+.012 if w else d          # the stone reaches through the web, so the two become one solid
             if w: q = stone(R-d, [tuple(p) for p in prof], ph+JOINT/(R-d), 5); V = np.array(q[1]); X, Y = -D, np.cross(D, UP); V = V[:, :1]*X+V[:, 1:2]*Y+V[:, 2:]*UP+D*R; g.append(tomf(mesh(V, q[2] if np.linalg.det(np.c_[X, Y, UP]) > 0 else [f_[::-1] for f_ in q[2]])))
         for (a1, g1, *_), (a2, g2, *_) in zip(spec, spec[1:]): c = lambda t: (math.cos(math.radians(t)), math.sin(math.radians(t))); webs.append(tomf(halfweb(a1, c(g1), a2, c(g2), h, 0.0, n=6, zs=np.linspace(.0, z0, 6)))) if not (len(spec) > 3 and False) else None
         U = functools.reduce(lambda p, q: p+q, g+webs); dz = z0/nc; out = []
         top = U.bounding_box()[5]
-        for i in range(nc): lo, hi_ = i*dz+JOINT/2*(i > 0), (i+1)*dz-JOINT/2 if i < nc-1 else top+.1; c = U ^ mf.Manifold.cube((9, 9, hi_-lo)).translate((-4.5, -4.5, lo)); out.append(frommf(c))
+        for i in range(nc): lo, hi_ = i*dz+JOINT/2*(i > 0), (i+1)*dz-JOINT/2 if i < nc-1 else top+.1; c = U ^ mf.Manifold.cube((9, 9, hi_-lo)).translate((-4.5, -4.5, lo)); out.append(solids(c, 1e-4))
         return out
     def spring(s, st, asm, P, ang, spec, h, z, z0, nc, ph, step):
         for i, q in enumerate(s.springer(spec, h, z0, nc)): s.M.add(st, "IfcMember", f"Springer course {i+1}", q, "springer", ph, step, (P[0], P[1], z), (math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0), asm=asm, kind="USERDEFINED", typ="Tas-de-charge")

@@ -8,7 +8,7 @@ A concept stone cathedral in the manner of the twelfth and thirteenth centuries,
 
 **Not for construction.** It is set on an invented parcel near Georgetown, Texas. No engineer, architect or fire official has reviewed it, and the Diocese of Austin has no part in it.
 
-- 18,784 parts in the IFC model, including 9,938 arch and rib stones cut from 38 shapes
+- 18,664 parts in the IFC model, including 9,930 arch and rib stones cut from 38 standard shapes
 - Heat, air, water, fire, power, rain and lightning systems, checked for collisions with the stone
 - 62 drawing sheets
 - A support building, and 13.8 acres of grounds with roads, parking, mains and a storm pond

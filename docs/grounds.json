@@ -28,10 +28,10 @@
  "poles": 31,
  "trees": 64,
  "pieces": {
-  "storm": 4,
-  "drain": 1,
   "power": 1,
   "water": 1,
+  "drain": 1,
+  "storm": 4,
   "alarm": 1
  },
  "hydrants": 10,

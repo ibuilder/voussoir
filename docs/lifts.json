@@ -4,14 +4,14 @@
   "Keystone": 1.02,
   "Tracery": 17.43,
   "Moulding": 0.59,
-  "Boss": 0.62,
-  "Tas-de-charge": 0.79,
+  "Boss": 2.1,
+  "Tas-de-charge": 0.87,
   "Capital": 0.54,
   "Pinnacle": 35.03,
   "Lintel": 1.4,
   "Winder": 0.16
  },
- "truss": 2.86,
+ "truss": 2.84,
  "cranes": [
   {
    "name": "Crane 1, choir and tower",

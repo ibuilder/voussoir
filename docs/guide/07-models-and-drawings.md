@@ -2,7 +2,7 @@
 
 | File | Holds |
 | --- | --- |
-| [voussoir-cathedral.ifc](../ifc/voussoir-cathedral.ifc) | 18,784 parts: stone, oak, lead, glass and all building systems |
+| [voussoir-cathedral.ifc](../ifc/voussoir-cathedral.ifc) | 18,664 parts: stone, oak, lead, glass and all building systems |
 | [voussoir-bay.ifc](../ifc/voussoir-bay.ifc) | One bay in fourteen steps, with centering |
 | [voussoir-grounds.ifc](../ifc/voussoir-grounds.ifc) | Ground levels, lanes, parking, mains, pond, trees |
 | [voussoir-temporary-works.ifc](../ifc/voussoir-temporary-works.ifc) | Cranes, scaffold, yard |

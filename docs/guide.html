@@ -15,7 +15,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 </style></head><body>
 <nav><a href="index.html">Overview</a><a href="plan.html">Business plan</a><a href="guide.html" aria-current="page">Guide</a><a href="models.html">IFC models</a><a href="drawings.html">Drawings</a><a href="https://github.com/ibuilder/voussoir">GitHub</a></nav>
 <style>.doc{max-width:860px;margin:0 auto;padding:32px 16px 80px}.doc h2{margin:56px 0 14px}.doc h3{margin:30px 0 10px}.doc li{margin-bottom:7px}.doc ul,.doc ol{padding-left:22px;max-width:66ch}.wide{overflow-x:auto;margin:4px 0 20px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--line)}pre{overflow-x:auto;background:var(--stone);padding:14px;font-size:14px}code{overflow-wrap:anywhere}</style><main class="doc"><h1>Guide</h1><ul><li><a href="#start-here">Start here</a></li><li><a href="#arches-and-vaults">Arches and vaults</a></li><li><a href="#why-it-stands">Why it stands</a></li><li><a href="#building-systems">Building systems</a></li><li><a href="#building-it">Building it</a></li><li><a href="#paying-for-it">Paying for it</a></li><li><a href="#models-and-drawings">Models and drawings</a></li><li><a href="#code-and-rebuilding">Code and rebuilding</a></li></ul><section id="start-here"><h2>Start here</h2>
-<p>Voussoir is a concept for a stone cathedral in the manner of the twelfth and thirteenth centuries, the world of <em>The Pillars of the Earth</em>. A voussoir is one wedge stone in an arch. The model has 9,938 arch and rib stones, each its own part.</p>
+<p>Voussoir is a concept for a stone cathedral in the manner of the twelfth and thirteenth centuries, the world of <em>The Pillars of the Earth</em>. A voussoir is one wedge stone in an arch. The model has 9,930 arch and rib stones, each its own part.</p>
 <p>It is a design study. It is set on an invented parcel near Georgetown, Texas. The Diocese of Austin has no part in it, and no engineer or fire official has reviewed it.</p>
 <div class="wide"><table>
 <thead>
@@ -43,7 +43,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 </tr>
 <tr>
 <td>Cut stone</td>
-<td>20,179 m³, about 47,000 tonnes</td>
+<td>20,169 m³, about 47,000 tonnes</td>
 </tr>
 <tr>
 <td>Estimated cost, 2026</td>
@@ -68,12 +68,16 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <p>The diagonal is a true half circle. Its radius, 6.7 m, becomes the rise for the other two.</p>
 <h3>The stones</h3>
 <ul>
-<li>The 9,938 arch and rib stones come from only 38 shapes. The file stores each shape once and places it many times, which is what a mason's wooden template did.</li>
+<li>The 9,930 arch and rib stones come from only 38 shapes. The file stores each shape once and places it many times, which is what a mason's wooden template did. Of those stones, 283 are then trimmed where they meet a neighbor.</li>
 <li>The first 40% of each vault is solid springer courses laid flat, so ribs need less timber under them.</li>
 <li>Vault webs are level courses that rest on the ribs.</li>
 <li>Joints are 8 mm of lime mortar and point at the center of the arc.</li>
 </ul>
-<p>Sheets A-501 to A-504 show the setting out. The file <code>voussoir-bay.ifc</code> has one bay with its timber centering, in fourteen steps.</p></section><section id="why-it-stands"><h2>Why it stands</h2>
+<p>Sheets A-501 to A-504 show the setting out. The file <code>voussoir-bay.ifc</code> has one bay with its timber centering, in fourteen steps.</p>
+<h3>How the stones meet</h3>
+<p>Two stones cannot fill the same space. Where shapes met, one kept its form and the other was cut back to it, the way a mason scribes a stone to its neighbor. Arch stones come first, then ribs, springers, piers, buttresses and walls. That trimmed 1,556 parts.</p>
+<p>Ribs that rise from the same point now share one stone in each springer course. At the head of the apse, six ribs meet on a single carved boss.</p>
+<p>The last check tested 18,211 solids. None overlap by more than a liter, and every one has a closed surface.</p></section><section id="why-it-stands"><h2>Why it stands</h2>
 <p>Stone buildings mostly fail by shape, not by crushing. If a line of push fits inside the stone, the arch can stand. This is Jacques Heyman's method, and <code>voussoir/statics.py</code> uses it.</p>
 <div class="wide"><table>
 <thead>
@@ -216,7 +220,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <li>The full fire alarm test is the last test, because it proves every other system.</li>
 </ol>
 <h3>Cranes and yard</h3>
-<p>Two tower cranes reach every bay. The heaviest arch stone or keystone weighs 1.0 tonne, and each crane lifts at least 3 tonnes at full reach. Crane 1 comes down before the top of the spire, because its jib could not turn past it. Sheets C-103 to C-105 show the site, the order and the bars.</p>
+<p>Two tower cranes reach every bay. The heaviest arch stone or keystone weighs 2.1 tonne, and each crane lifts at least 3 tonnes at full reach. Crane 1 comes down before the top of the spire, because its jib could not turn past it. Sheets C-103 to C-105 show the site, the order and the bars.</p>
 <h3>The grounds</h3>
 <p>The church and hall need 362 parking spaces under the city code. A fire lane 8 m wide circles the church. Rain from roofs and paving runs to a pond with a sand filter, because the Edwards Aquifer lies below. Sheets C-201 to C-501 show grading, water, sewer, storm water, power and fire truck reach.</p></section><section id="paying-for-it"><h2>Paying for it</h2>
 <p>A cathedral has no sale at the end, so the usual return on investment means nothing. The <a href="voussoir-pro-forma.xlsx">pro forma</a> asks who gives, how much, and for how long.</p>
@@ -261,7 +265,7 @@ nav{display:flex;gap:0 22px;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 12
 <tbody>
 <tr>
 <td><a href="ifc/voussoir-cathedral.ifc">voussoir-cathedral.ifc</a></td>
-<td>18,784 parts: stone, oak, lead, glass and all building systems</td>
+<td>18,664 parts: stone, oak, lead, glass and all building systems</td>
 </tr>
 <tr>
 <td><a href="ifc/voussoir-bay.ifc">voussoir-bay.ifc</a></td>

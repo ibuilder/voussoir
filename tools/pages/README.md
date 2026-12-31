@@ -8,7 +8,7 @@ A concept stone cathedral in the manner of the twelfth and thirteenth centuries,
 
 **Not for construction.** It is set on an invented parcel near Georgetown, Texas. No engineer, architect or fire official has reviewed it, and the Diocese of Austin has no part in it.
 
-- @@parts@@ parts in the IFC model, including @@stones@@ arch and rib stones cut from @@shapes@@ shapes
+- @@parts@@ parts in the IFC model, including @@stones@@ arch and rib stones cut from @@shapes@@ standard shapes
 - Heat, air, water, fire, power, rain and lightning systems, checked for collisions with the stone
 - @@sheets@@ drawing sheets
 - A support building, and @@acres@@ acres of grounds with roads, parking, mains and a storm pond

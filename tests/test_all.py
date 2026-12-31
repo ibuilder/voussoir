@@ -41,3 +41,7 @@ def test_parts_add_up(ifc):
 def test_pads_sit_under_the_crossing_piers(ifc):
     import ifcopenshell.util.placement as P
     at = lambda n: sorted({tuple(round(float(v), 2) for v in P.get_local_placement(e.ObjectPlacement)[:2, 3]) for e in ifc.by_type("IfcElement") if e.Name == n}); assert len(at("Crossing pier pad")) == 4 and at("Crossing pier pad") == at("Crossing pier shaft")
+def test_no_two_stones_share_space():
+    c = json.load(open("docs/checks.json")); assert c["open"] == 0 and c["stone_overlap"] < .1
+def test_a_trimmed_solid_still_closes():
+    from voussoir.geo import solids; import manifold3d as mf; a = mf.Manifold.cube((1, 1, 1)); b = a.translate((.4, .3, .2)).rotate((0, 0, 11)); q = solids(a-b); assert abs(sum(map(solidvol, q))-(a-b).volume()) < 1e-3

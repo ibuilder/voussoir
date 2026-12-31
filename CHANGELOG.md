@@ -2,6 +2,7 @@
 
 ## December 30, 2026
 
+- Every stone is fitted to its neighbors: no overlaps over a liter, and every solid closed. Ribs from one point share a springer stone, and the apse ribs meet on one boss.
 - First public version, then a second round the same day:
 - Placed near Georgetown, Texas, with local loads, cooling and code.
 - Business plan and web page.
