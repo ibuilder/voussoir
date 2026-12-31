@@ -25,4 +25,4 @@ Two stones cannot fill the same space. Where shapes met, one kept its form and t
 
 Ribs that rise from the same point now share one stone in each springer course. At the head of the apse, six ribs meet on a single carved boss.
 
-The last check tested 18,211 solids. None overlap by more than a liter, and every one has a closed surface.
+The last check tested 18,930 solids. None overlap by more than a liter, and every one has a closed surface.

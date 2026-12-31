@@ -2,14 +2,14 @@
 import json, pathlib
 from shapely.geometry import LineString
 from .build import *
-SYS = dict(heat=("Heating water", "HEATING"), geo=("Ground loop", "HEATING"), air=("Supply air", "VENTILATION"), exhaust=("Lantern exhaust", "EXHAUST"), mist=("Water mist and hose", "FIREPROTECTION"), power=("Power and light", "ELECTRICAL"), alarm=("Fire alarm and voice", "SIGNAL"), water=("Cold water", "DOMESTICCOLDWATER"), sprk=("Sprinklers", "FIREPROTECTION"), drain=("Drainage", "DRAINAGE"), storm=("Rainwater", "STORMWATER"), bolt=("Lightning protection", "EARTHING"))
-COLOR.update(heat="d9482b", geo="b5651d", air="4aa8c9", exhaust="7fc4d8", mist="c8102e", sprk="e8505b", power="e0a800", alarm="7b3fb5", water="2a6fd6", drain="6b5a3a", storm="2f8f83", bolt="3fae49", trench="b3ada0", support="ded5c4", equip="8fa3ad", sleeve="ff66cc", lamp="ffd95a", loop="e8765c")
-MATERIAL.update(heat="Steel, insulated", geo="Polyethylene", air="Galvanized steel, insulated", exhaust="Galvanized steel", mist="Stainless steel", sprk="Steel", power="Copper in steel conduit", alarm="Copper in steel conduit, fire rated", water="Copper", drain="Cast iron", storm="Cast iron and lead", bolt="Copper", trench="Reinforced concrete", support="Outline only", loop="Cross-linked polyethylene")
+SYS = dict(heat=("Heating water", "HEATING"), geo=("Ground loop", "HEATING"), air=("Supply air", "VENTILATION"), exhaust=("Lantern exhaust", "EXHAUST"), mist=("Water mist and hose", "FIREPROTECTION"), power=("Power and light", "ELECTRICAL"), alarm=("Fire alarm and voice", "SIGNAL"), water=("Cold water", "DOMESTICCOLDWATER"), sprk=("Sprinklers", "FIREPROTECTION"), vent=("Support building fresh air", "VENTILATION"), ext=("Support building extract", "EXHAUST"), drain=("Drainage", "DRAINAGE"), storm=("Rainwater", "STORMWATER"), bolt=("Lightning protection", "EARTHING"))
+COLOR.update(vent="4aa8c9", ext="7fc4d8", heat="d9482b", geo="b5651d", air="4aa8c9", exhaust="7fc4d8", mist="c8102e", sprk="e8505b", power="e0a800", alarm="7b3fb5", water="2a6fd6", drain="6b5a3a", storm="2f8f83", bolt="3fae49", trench="b3ada0", support="ded5c4", equip="8fa3ad", sleeve="ff66cc", lamp="ffd95a", loop="e8765c")
+MATERIAL.update(vent="Galvanized steel, insulated", ext="Galvanized steel", heat="Steel, insulated", geo="Polyethylene", air="Galvanized steel, insulated", exhaust="Galvanized steel", mist="Stainless steel", sprk="Steel", power="Copper in steel conduit", alarm="Copper in steel conduit, fire rated", water="Copper", drain="Cast iron", storm="Cast iron and lead", bolt="Copper", trench="Reinforced concrete", support="Outline only", loop="Cross-linked polyethylene")
 COLOR["space"] = "ffffff"
 Z = dict(air=-1.0, power=-1.45, alarm=-1.58, mist=-1.73, water=-1.87, heatF=-2.03, heatR=-2.26, drain=-2.48); OFF = dict(air=.30, power=-.55, alarm=-.55, mist=-.65, water=-.45, heatF=-.62, heatR=-.62, drain=-.62)
 SZ = dict(air=(.9, .7), power=(.32, .07), alarm=(.2, .07), mist=.05, water=.03, heatF=.08, heatR=.08, drain=.06)
 YT0, XL, XP = 10.4, 10.4, -34.4                  # centre lines: aisle trenches, cross trenches, trench to the plant
-SEG = dict(air=("IfcDuctSegment", "RIGIDSEGMENT", "IfcDuctFitting"), exhaust=("IfcDuctSegment", "RIGIDSEGMENT", "IfcDuctFitting"), power=("IfcCableCarrierSegment", "CONDUITSEGMENT", "IfcCableCarrierFitting"), alarm=("IfcCableCarrierSegment", "CONDUITSEGMENT", "IfcCableCarrierFitting"), bolt=("IfcCableSegment", "CONDUCTORSEGMENT", "IfcCableFitting"))
+SEG = dict(vent=("IfcDuctSegment", "RIGIDSEGMENT", "IfcDuctFitting"), ext=("IfcDuctSegment", "RIGIDSEGMENT", "IfcDuctFitting"), air=("IfcDuctSegment", "RIGIDSEGMENT", "IfcDuctFitting"), exhaust=("IfcDuctSegment", "RIGIDSEGMENT", "IfcDuctFitting"), power=("IfcCableCarrierSegment", "CONDUITSEGMENT", "IfcCableCarrierFitting"), alarm=("IfcCableCarrierSegment", "CONDUITSEGMENT", "IfcCableCarrierFitting"), bolt=("IfcCableSegment", "CONDUCTORSEGMENT", "IfcCableFitting"))
 def region(x, y, z):
     if z > 36: return 7
     if (y >= 24 and -92 < x < -13) or (z < -.9 and abs(y) < 11.6): return 2                # the plant and its mains must work when the choir opens
@@ -39,18 +39,22 @@ class Net:
             sy, *p = k
             if k in s.Q: fit[k] = s.Q[k]; continue
             if len(L) < 2: fit[k] = (None, 0.); continue
+            if sy in ("vent", "ext"):                          # a duct box that is just as big as the ducts that meet in it
+                t = np.full(3, .06)
+                for i in L: d = np.abs(np.array(s.E[i][2], float)-s.E[i][1]); a_ = int(d.argmax()); w, h = s.E[i][3]; q = [(0, h/2, w/2)[j] for j in range(3)] if 0 else [w/2, w/2, h/2] if a_ < 2 else [w/2, h/2, 0]; q[a_] = 0; t = np.maximum(t, np.array(q)+.01*(np.array(q) > 0))
+                e = s.M.add(s.c.S["G"] if p[2] < -.01 else s.c.st(p[2]), "IfcDuctFitting", SYS[sy][0]+" joint", bx(*-t, *t), sy, s.reg(*p), 8, p, kind="JUNCTION" if len(L) > 2 else None); s.els.setdefault(sy, []).append(e); fit[k] = (e, t); continue
             sz = max((s.E[i][3] for i in L), key=half); t = half(sz)*(3.4 if sy == "bolt" else 1.25)+.004; ph = s.reg(*p); box = isinstance(sz, tuple); tz = sz[1]/2*1.1 if box else t
             vert = any(abs(s.E[i][1][2]-s.E[i][2][2]) > .03 for i in L); tz = max(tz, t) if vert and box and sy in ("power", "alarm") else tz
             e = s.M.add(s.c.S["G"] if p[2] < -.01 else s.c.st(p[2]), SEG.get(sy, (0, 0, "IfcPipeFitting"))[2], SYS[sy][0]+" joint", bx(-t, -t, -tz, t, t, tz), sy, ph, 8, p, kind="JUNCTION" if len(L) > 2 and sy not in ("power", "alarm") else None); s.els.setdefault(sy, []).append(e); fit[k] = (e, t)
         for sy, a, b, sz, ph in s.E:
-            A, B_ = np.array(a, float), np.array(b, float); d = B_-A; n = np.linalg.norm(d); d /= n; (ea, ta), (eb, tb) = fit[s.k(sy, a)], fit[s.k(sy, b)]; ta, tb = ta+.001*(ta > 0), tb+.001*(tb > 0)
+            A, B_ = np.array(a, float), np.array(b, float); d = B_-A; n = np.linalg.norm(d); d /= n; (ea, ta), (eb, tb) = fit[s.k(sy, a)], fit[s.k(sy, b)]; ta, tb = (float(np.abs(d)@t) if isinstance(t, np.ndarray) else t for t in (ta, tb)); ta, tb = ta+.001*(ta > 0), tb+.001*(tb > 0)
             if n-ta-tb < .01: 
                 if ea and eb: s.links.append((s.port(ea, a), s.port(eb, b)))
                 continue
             P, L_ = A+d*ta, n-ta-tb; X = np.cross(UP, d); X = np.array((1., 0, 0)) if np.linalg.norm(X) < 1e-6 else X; sh = ext(sbox(-sz[0]/2, -sz[1]/2, sz[0]/2, sz[1]/2), (0, 0, 0), (0, 0, 1), L_, (1, 0, 0)) if isinstance(sz, tuple) else cyl(0, 0, 0, L_, sz, 8); cls, kd, _ = SEG.get(sy, ("IfcPipeSegment", "RIGIDSEGMENT", 0)); mid = (A+B_)/2
             if isinstance(sz, tuple) and abs(d[2]) < .9: Zx = nrm(X)
             else: Zx = nrm(X)
-            e = s.M.add(s.c.S["G"] if min(a[2], b[2]) < -.01 else s.c.st(min(a[2], b[2])), cls, SYS[sy][0]+(" duct" if sy in ("air", "exhaust") else " conductor" if sy == "bolt" else " conduit" if sy in ("power", "alarm") else " pipe"), sh, sy, ph or s.reg(*mid), 8, P, Zx, d, kind=kd); s.els.setdefault(sy, []).append(e); s.len[sy] = s.len.get(sy, 0)+n; q_ = f"{sy}|{ph or s.reg(*mid)}"; s.lenp[q_] = s.lenp.get(q_, 0)+n
+            e = s.M.add(s.c.S["G"] if min(a[2], b[2]) < -.01 else s.c.st(min(a[2], b[2])), cls, SYS[sy][0]+(" duct" if sy in ("air", "exhaust", "vent", "ext") else " conductor" if sy == "bolt" else " conduit" if sy in ("power", "alarm") else " pipe"), sh, sy, ph or s.reg(*mid), 8, P, Zx, d, kind=kd); s.els.setdefault(sy, []).append(e); s.len[sy] = s.len.get(sy, 0)+n; q_ = f"{sy}|{ph or s.reg(*mid)}"; s.lenp[q_] = s.lenp.get(q_, 0)+n
             for en, p, q in ((ea, a, P), (eb, b, P+d*L_)):
                 if en: s.links.append((s.port(en, p), s.port(e, q)))
         for e, l, p in s.links_: s.links.append((s.port(e, p), s.port(l, p)))

@@ -75,7 +75,15 @@ def stages():
 def bearing():
     """Weight on the ground under each kind of support. Limestone near Georgetown should carry it, but borings decide."""
     L = loads(None); t = towers(); w = A+2*T; return [dict(name="Crossing pier pad, 6.4 m square", N=L["crossing"]+6.4*6.4*2.2*24, area=6.4**2), dict(name="Nave pier pad", N=L["nave"]+3.5*3.5*24*1.0, area=math.pi*(.62+.17+.18+.95)**2), dict(name="West tower strips", N=t["west"]["dead"]*1.05, area=(w+1.9)**2-(A-1.9)**2), dict(name="Main buttress strip", N=buttress()["cases"]["Still air"]["N"]*1.1, area=(1.3+1.9)*(3.9+T+1.9)*.9)]
+def plant():
+    """Steel under the ground floor corridor walls. Those walls carry both floors, and the plant room below them has no walls of its own."""
+    from .support import STEEL, BEAM
+    d, w, tw, tf = BEAM; Zp = w*tf*(d-tf)+tw*(d-2*tf)**2/4; I = (w*d**3-(w-tw)*(d-2*tf)**3)/12; dead_f, live, wall = 4.0+1.5, 4.8, 3.0*3.9; o = []
+    for (y, L), trib, up in zip(STEEL.items(), ((30.85-24.4)/2+1.2, (40.6-33.35)/2+1.2), (3.0*3.6, 3.0*3.6)):
+        sp = max(b-a for a, b in zip(L, L[1:])); g = 2*dead_f*trib+wall+up+1.3; q = 2*live*trib; u = 1.2*g+1.6*q; M_ = u*sp**2/8; cap = .9*345000*Zp; col = max((b-a) for a, b in zip(L, L[2:]))/2
+        o.append(dict(name="South line" if y < 32 else "North line", span=sp, dead=g, live=q, moment=M_, cap=cap, use=M_/cap, shear=u*sp/2/(.9*.6*345000*d*tw), sag=5*q*sp**4/(384*2e8*I)*1000, limit=sp/360*1000, col=u*col, colcap=1500., pad=((g+q)*col+1.5*1.5*.5*24)/1.5**2))
+    n = sum(len(L)-2 for L in STEEL.values()); m = sum(L[-1]-L[0] for L in STEEL.values()); return dict(lines=o, columns=n, length=m, tonnes=m*.123+n*3.06*.060)
 def report():
-    lo = Arch(B/2, RISE_LO); a = arch(B/2, RISE_LO, lo.R-.8, lo.R-.1, T, G*T*.85, Z_CLE-Z_ARC); L = loads(None); cr = Arch(W/2, RISE_HI); x = arch(W/2, RISE_HI, cr.R-1.05, cr.R, T, G*T, Z_TOW-Z_HIGH); return dict(arcade=a, crossing=x, buttress=buttress(), piers=piers(L), loads=L, towers=towers(), quake=quake(), stages=stages(), bearing=[{**b, "kpa": b["N"]/b["area"]} for b in bearing()])
+    lo = Arch(B/2, RISE_LO); a = arch(B/2, RISE_LO, lo.R-.8, lo.R-.1, T, G*T*.85, Z_CLE-Z_ARC); L = loads(None); cr = Arch(W/2, RISE_HI); x = arch(W/2, RISE_HI, cr.R-1.05, cr.R, T, G*T, Z_TOW-Z_HIGH); return dict(arcade=a, crossing=x, buttress=buttress(), piers=piers(L), loads=L, towers=towers(), quake=quake(), stages=stages(), plant=plant(), bearing=[{**b, "kpa": b["N"]/b["area"]} for b in bearing()])
 if __name__ == "__main__":
     import json; r = report(); json.dump(r, open("docs/statics.json", "w"), indent=1, default=lambda o: bool(o) if isinstance(o, np.bool_) else float(o)); print(json.dumps(json.load(open("docs/statics.json")), indent=1))

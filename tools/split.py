@@ -4,7 +4,7 @@ M = ifcopenshell.open("docs/ifc/voussoir-cathedral.ifc"); O = pathlib.Path("docs
 for r in M.by_type("IfcRelDefinesByProperties"):
     d = r.RelatingPropertyDefinition
     if d.Name == "Massing_Voussoir": v = {q.Name: q.NominalValue.wrappedValue for q in d.HasProperties}; [P.__setitem__(e.id(), (v["Group"], v["Phase"])) for e in r.RelatedObjects]
-SUP = {"support", "partition", "sroof", "steel", "sdoor", "swin", "stairs", "furn"}; SV = {"trench", "heat", "loop", "geo", "air", "exhaust", "mist", "sprk", "power", "alarm", "water", "drain", "storm", "bolt", "equip", "lamp", "sleeve"}; SKIP = {"ground", "paving", "tree", "trunk", "space"}
+SUP = {"support", "partition", "sroof", "steel", "sdoor", "swin", "stairs", "furn"}; SV = {"vent", "ext", "trench", "heat", "loop", "geo", "air", "exhaust", "mist", "sprk", "power", "alarm", "water", "drain", "storm", "bolt", "equip", "lamp", "sleeve"}; SKIP = {"ground", "paving", "tree", "trunk", "space"}
 def part(g, p): return None if g in SKIP else "building-systems" if g in SV else "support-building" if g in SUP else {1: "foundations", 2: "choir-and-apse", 3: "crossing-and-transepts", 4: "nave", 5: "nave", 6: "west-front", 7: "lantern-and-spire", 8: "glass-and-furnishing"}[p]
 G = {}
 for e in M.by_type("IfcElement"):

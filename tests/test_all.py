@@ -45,3 +45,7 @@ def test_no_two_stones_share_space():
     c = json.load(open("docs/checks.json")); assert c["open"] == 0 and c["stone_overlap"] < .1
 def test_a_trimmed_solid_still_closes():
     from voussoir.geo import solids; import manifold3d as mf; a = mf.Manifold.cube((1, 1, 1)); b = a.translate((.4, .3, .2)).rotate((0, 0, 11)); q = solids(a-b); assert abs(sum(map(solidvol, q))-(a-b).volume()) < 1e-3
+def test_plant_room_steel_holds():
+    from voussoir import statics as s; p = s.plant(); assert all(q["use"] < 1 and q["shear"] < 1 and q["sag"] < q["limit"] and q["col"] < q["colcap"] for q in p["lines"])
+def test_support_rooms_are_served(ifc):
+    from voussoir import support as u; import collections; C = json.load(open("docs/build.json"))["net"]["count"]; f = u.fresh(); assert f["supply"] < 1.5 and f["toilets"] < f["supply"] and C["Light switch"] == len(u.DOOR)+1 and C["Double outlet"] >= 2*len(u.DOOR)

@@ -28,7 +28,7 @@
 - Any contact with the Diocese of Austin
 - A fire official's agreement on leaving sprinklers out of the vaulted spaces
 - Beam smoke detectors, exit lights, sound, pendant lights and controls
-- Fresh air ducts, outlets and the two hall beams in the support building
+- Data cabling, door locks and the kitchen hood in the support building
 - Reinforcement lists and full details
 - Wall stones one by one. Walls, piers and buttresses are single solids
 - Bids from masons

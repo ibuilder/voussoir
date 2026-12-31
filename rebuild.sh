@@ -10,4 +10,4 @@ python3 - <<'P'
 import fitz, json, pathlib
 for n, _ in json.load(open("docs/drawings/index.json")): fitz.open(f"docs/drawings/{n}.pdf")[0].get_pixmap(matrix=fitz.Matrix(1.55, 1.55)).pil_save(f"docs/sheets/{n}.jpg", quality=80)
 P
-python3 tools/site.py
+./run.sh tools/site.py

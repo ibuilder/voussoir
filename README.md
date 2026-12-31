@@ -8,12 +8,12 @@ A concept stone cathedral in the manner of the twelfth and thirteenth centuries,
 
 **Not for construction.** It is set on an invented parcel near Georgetown, Texas. No engineer, architect or fire official has reviewed it, and the Diocese of Austin has no part in it.
 
-- 18,664 parts in the IFC model, including 9,930 arch and rib stones cut from 38 standard shapes
+- 19,398 parts in the IFC model, including 9,930 arch and rib stones cut from 38 standard shapes
 - Heat, air, water, fire, power, rain and lightning systems, checked for collisions with the stone
-- 62 drawing sheets
+- 64 drawing sheets
 - A support building, and 13.8 acres of grounds with roads, parking, mains and a storm pond
 - A schedule that works back from the dedication, with the full fire alarm test last
-- A pro forma built on tithes, gifts and an endowment: $267 million, finished in 2054 with no loan
+- A pro forma built on tithes, gifts and an endowment: $268 million, finished in 2054 with no loan
 
 [What is built, what is a draft and what is missing](CAPABILITIES.md) · [Rebuild it](docs/guide/08-code-and-rebuilding.md) · [Contribute](CONTRIBUTING.md)
 

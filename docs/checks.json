@@ -2,7 +2,7 @@
  "files": [
   [
    "voussoir-cathedral.ifc",
-   19138,
+   19872,
    0,
    0
   ],
@@ -25,11 +25,11 @@
    0
   ]
  ],
- "pairs": 7815,
- "openings": 420,
+ "pairs": 8990,
+ "openings": 435,
  "collisions": 0,
- "solids": 18211,
+ "solids": 18930,
  "open": 0,
  "stone_overlap": 0.0,
- "joints": 4319
+ "joints": 5009
 }

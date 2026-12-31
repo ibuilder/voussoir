@@ -7,6 +7,8 @@ COLOR.update(partition="efeae0", sroof="8b9aa0", steel="7a8790", sdoor="7a4a28",
 G_ = [("Sacristy", -51.6, -45.1, "S"), ("Vesting room", -44.95, -38.1, "S"), ("Entrance lobby", -37.95, -32.05, "S"), ("Family room", -31.9, -26.1, "S"), ("Store", -25.95, -21.6, "S"), ("Stair A", -21.45, -17.4, "S"), ("Stair B", -51.6, -47.6, "N"), ("Choir rehearsal room", -47.45, -39.2, "N"), ("Work sacristy", -39.05, -34.3, "N"), ("Toilets", -34.15, -17.4, "N")]
 U_ = [("Parish hall", -47.45, -37.35, "A"), ("Chair store", -51.6, -47.6, "S"), ("Rector's office", -37.2, -32.1, "S"), ("Parish office", -31.95, -26.1, "S"), ("Copy room", -25.95, -21.6, "S"), ("Stair A", -21.45, -17.4, "S"), ("Stair B", -51.6, -47.6, "N"), ("Meeting room", -34.2, -26.6, "N"), ("Kitchen", -26.45, -17.4, "N")]
 SY = dict(S=(IY[0], 30.85), N=(33.35, IY[1]), A=IY); LIFT = sbox(-25.9, 28.5, -23.5, 30.85); LI = LIFT.buffer(-.2, join_style=2); SA, SB = sbox(-21.45, IY[0], -17.4, 30.85), sbox(-51.6, 33.35, -47.6, IY[1]); CUP = sbox(-37.25, 33.35, -34.35, 34.5)
+BEAM = (.544, .212, .0131, .0212); STEEL = {30.92: (-49.7, -44., -38., -32.6, -27., -21.62), 33.28: (-49.7, -44., -38., -32.6, -27., -22., -17.3)}          # W530x123
+DOOR = {"Sacristy": -49.1, "Vesting room": -40.7, "Entrance lobby": -36.1, "Family room": -28.3, "Store": -21.75, "Choir rehearsal room": -42.2, "Work sacristy": -38.7, "Toilets": -25.1, "Rector's office": -35.3, "Parish office": -28.3, "Copy room": -21.75, "Meeting room": -29.6, "Kitchen": -21.2}          # where each light switch goes
 rooms = lambda f: [(n, sbox(a, SY[s][0], b, SY[s][1])) for n, a, b, s in (G_ if f == 0 else U_)]
 def shell(c):
     M = c.M; G, F_, A_ = c.S["G"], c.S["F"], c.S["F"]; P = sbox(X0_, Y0_, X1_, Y1_); b = sbox(X0_+2, Y0_, X1_, Y1_); XP = -34.4; ad = lambda st, cls, nm, q, tag="support", kd=None, step=3, **k: M.add(st, cls, nm, q, tag, 2, step, kind=kd, **k); c.sup = dict(doors=[], windows=[], rooms=[])
@@ -31,6 +33,11 @@ def shell(c):
                 m = (a+b_)/2; g = W_.difference(du) if m < z+2.1 else W_; g = g.difference(unary_union([w for w, p, r_ in Wd if p < m < r_] or [Point(0, 0)])) if tg == "support" else g; q += [plan(k.simplify(.001), a, b_) for k in getattr(g, "geoms", [g]) if k.area > .004]
             ad(F_, "IfcWall", f"Support building {'ground' if f == 0 else 'first'} floor {nm}", q, tg, "SOLIDWALL")
         for n, g in R: ad(F_, "IfcSpace", n, plan(g, z, h), "space", "INTERNAL", 8, Area=round(g.area, 1))
+    # plant room steel: two lines of beams under the corridor walls, which carry both floors above
+    d, w_, tw, tf = BEAM; prof = [(-w_/2, 0), (w_/2, 0), (w_/2, tf), (tw/2, tf), (tw/2, d-tf), (w_/2, d-tf), (w_/2, d), (-w_/2, d), (-w_/2, d-tf), (-tw/2, d-tf), (-tw/2, tf), (-w_/2, tf)]
+    for y, L in STEEL.items():
+        for a, b_ in zip(L, L[1:]): ad(G, "IfcBeam", "Plant room beam", side([(y+u, -.3-d+v) for u, v in prof], a+.005, b_-.005), "steel", "BEAM", 4)
+        for x in L[1:-1]: ad(G, "IfcColumn", "Plant room column", [bx(x-.1, y-.1, -3.88, x+.1, y+.1, -.3-d), bx(x-.15, y-.15, -3.9, x+.15, y+.15, -3.88)], "steel", "COLUMN", 4); ad(G, "IfcFooting", "Plant room column pad", bx(x-.75, y-.75, -4.7, x+.75, y+.75, -4.2), "footing", "PAD_FOOTING", 1)
     # stairs
     def stair(nm, x0, z0, z1, ya, yb):
         n = round((z1-z0)/.175); m = n//2; ri = (z1-z0)/n; sg = 1 if yb > ya else -1; y_ = lambda i: ya+sg*(1.35+.28*i); w = 1.6; q = [bx(x0, *sorted((y_(i), y_(i+1)))[:1], z0+ri*i, x0+w, sorted((y_(i), y_(i+1)))[1], z0+ri*(i+1)) for i in range(m)]; yl = y_(m); q.append(bx(x0, min(yl, yl+sg*1.4), z0+ri*m-.2, x0+3.9, max(yl, yl+sg*1.4), z0+ri*m)); q += [bx(x0+2.3, sorted((y_(m-1-i), y_(m-i)))[0], z0+ri*(m+i), x0+3.9, sorted((y_(m-1-i), y_(m-i)))[1], z0+ri*(m+i+1)) for i in range(n-m)]; ad(F_ if z0 >= 0 else G, "IfcStairFlight", nm, q, "stairs", "WINDER" if 0 else "STRAIGHT", 4)
@@ -51,6 +58,33 @@ def shell(c):
     for i in range(3):
         for j in range(4): fu("Hall table", (-46.4+i*3.1, 26.0+j*3.6, .7, -44.6+i*3.1, 26.8+j*3.6, .76), f=1)
 LN = dict(power=(31.3, 3.62), alarm=(31.55, 3.50), sprk=(31.85, 3.40), heatF=(32.25, 3.28), heatR=(32.55, 3.13)); RX = dict(power=-34.95, alarm=-35.6, sprk=-36.05, heatF=-36.6, heatR=-36.95); SIZE = dict(power=(.1, .06), alarm=(.06, .05), sprk=.03, heatF=.025, heatR=.025)
+COR = dict(power=((-49.2, -44.9, -39.6, -32.2, -27.5, -23., -18.4), (-36.2, -30.0, -25.0, -19.0)), sprk=((-49.4, -46.5, -42.8, -39.6, -37.4, -33.4, -29.1, -25., -20.6), (-35.2, -31.4, -27.4, -23.4, -19.4)), alarm=((-44.2, -34.2, -26.6, -19.), (-33.6, -24.2)))
+COLOR.update(outlet="f2f2f2")
+FRESH = {"Parish hall": (230, 2.5, .3), "Choir rehearsal room": (40, 5., .3), "Meeting room": (28, 2.5, .3), "Kitchen": (6, 3.8, .6), "Sacristy": (4, 2.5, .3), "Vesting room": (12, 2.5, .3), "Entrance lobby": (12, 2.5, .3), "Family room": (10, 2.5, .3), "Work sacristy": (3, 2.5, .3), "Rector's office": (3, 2.5, .3), "Parish office": (4, 2.5, .3), "Copy room": (1, 2.5, .3)}          # people, liters a second each, liters a second per m2, after ASHRAE 62.1
+def fresh():
+    """Outdoor air for each room and extract from the wet rooms, m3 a second."""
+    A = {n: g.area for f in (0, 1) for n, g in rooms(f)}; L = {n: (p*a+A[n]*b)/1000 for n, (p, a, b) in FRESH.items()}; return dict(rooms=L, supply=sum(L.values()), toilets=11*35/1000)
+def ventilate(n, r):
+    """One heat recovery unit in the roof space. Ducts reach the upper rooms from above and the ground floor through the service cupboard."""
+    U = lambda *q: bx(*q); up = 8.35; hi = 8.95; lo = 2.85; M_, B1, B2 = (.6, .3), (.4, .3), (.3, .25)
+    n.eq("vent", (-33.0, 31.7, up), "IfcUnitaryEquipment", "Heat recovery unit, 1.5 m³ a second", U(-33.6, 31.7, 8.1, -31.4, 33.3, 9.3), "equip", "AIRHANDLER", 0., more=(("vent", (-32.0, 32.1, 9.3)), ("ext", (-33.0, 33.3, up)), ("ext", (-32.0, 32.9, 9.3)), ("power", (-32.7, 31.9, 8.1))))
+    r("power", [(-32.7, LN["power"][0], LN["power"][1]+3.95), (-32.7, 31.9, LN["power"][1]+3.95), (-32.7, 31.9, 8.1)], .012)
+    for sy, y0, y1, nm in (("vent", 32.1, 29.0, "Fresh air roof hood"), ("ext", 32.9, 36.0, "Exhaust roof hood")): r(sy, [(-32.0, y0, 9.3), (-32.0, y0, 9.75), (-32.0, y1, 9.75), (-32.0, y1, 11.2)], (.5, .5)); n.eq(sy, (-32.0, y1, 11.2), "IfcAirTerminal", nm, U(-32.4, y1-.4, 11.2, -31.6, y1+.4, 11.6), sy, "LOUVRE", 0.)
+    gr = lambda sy, p, q, nm: n.eq(sy, p, "IfcAirTerminal", nm, q, sy, "DIFFUSER" if sy == "vent" else "GRILLE", 0.)
+    # roof space, supply on the south side
+    ys = 29.9; S_ = {-44.5: (27.0, 31.9), -40.5: (27.0, 31.9), -36.33: (27.0,), -28.6: (27.0,), -24.5: (27.0,)}; r("vent", [(-33.0, 31.7, up), (-33.0, ys, up)], M_); r("vent", [(x, ys, up) for x in sorted({*S_, -33.0, -36.33})], M_)
+    for x, Y in S_.items():
+        for y in Y: r("vent", [(x, ys, up), (x, y, up), (x, y, 7.8)], B2); gr("vent", (x, y, 7.8), U(x-.3, y-.3, 7.72, x+.3, y+.3, 7.8), "Ceiling diffuser")
+    for x, y in ((-28.6, 36.6), (-24.5, 36.9)): r("vent", [(x, ys, up), (x, ys, hi), (x, y, hi), (x, y, 7.8)], B2); gr("vent", (x, y, 7.8), U(x-.3, y-.3, 7.72, x+.3, y+.3, 7.8), "Ceiling diffuser")
+    # roof space, extract on the north side
+    yn = 35.1; N_ = {-44.5: 38.4, -40.5: 38.4, -32.5: 38.4, -20.5: 37.6}; r("ext", [(-33.0, 33.3, up), (-33.0, yn, up)], M_); r("ext", [(x, yn, up) for x in sorted({*N_, -33.0, -35.29})], M_)
+    for x, y in N_.items(): r("ext", [(x, yn, up), (x, y, up), (x, y, 7.8)], B2); gr("ext", (x, y, 7.8), U(x-.3, y-.3, 7.72, x+.3, y+.3, 7.8), "Extract grille")
+    # down the cupboard to the ground floor corridor
+    yd = 34.26; R_ = (.5, .22); r("vent", [(-36.33, ys, up), (-36.33, ys, hi), (-36.33, yd, hi)], B1); r("vent", [(-36.33, yd, hi), (-36.33, yd, lo)], R_); r("ext", [(-35.29, yn, up), (-35.29, yd, up)], B1); r("ext", [(-35.29, yd, up), (-35.29, yd, lo)], R_)
+    a, b = 31.75, 32.6; r("vent", [(-36.33, yd, lo), (-36.33, a, lo)], B1); GS_ = {-47.0: "S", -43.0: "S", -33.6: "S", -30.6: "S", -45.5: "N", -41.0: "N", -38.3: "N"}; r("vent", [(x, a, lo) for x in sorted({*GS_, -36.33})], B1)
+    for x, sd in GS_.items(): y = 30.85 if sd == "S" else 33.35; sg = -1 if sd == "S" else 1; r("vent", [(x, a, lo), (x, y, lo)], B2); gr("vent", (x, y, lo), U(x-.25, min(y, y+sg*.05), lo-.15, x+.25, max(y, y+sg*.05), lo+.15), "Wall grille")
+    r("ext", [(-35.29, yd, lo), (-35.29, b, lo)], B1); r("ext", [(-35.29, b, lo), (-30.0, b, lo), (-21.6, b, lo)], B1)
+    for x in (-30.0, -21.6): r("ext", [(x, b, lo), (x, 36.6, lo)], B2); gr("ext", (x, 36.6, lo), U(x-.2, 36.6, lo-.15, x+.2, 36.65, lo+.15), "Extract grille")
 def services(n, r):
     """Mains rise in one cupboard, run along the corridor ceiling on five levels and branch into every room."""
     from .systems import OFF, Z, XP
@@ -61,19 +95,38 @@ def services(n, r):
         for f, dz in ((0, 0.), (1, 3.95)):
             z = zl+dz; xs = {RX[q]}; br = []
             for nm, g in rooms(f):
-                if nm.startswith("Stair") or nm in ("Store", "Copy room", "Chair store") and q[:4] == "heat": continue
-                a, b0, b, b1 = g.bounds; nb = 1 if q in ("alarm", "heatF", "heatR") else max(1, math.ceil((b-a)/4.4)); off = dict(power=0, alarm=.55, sprk=-.8, heatF=1.0, heatR=1.35)[q]
+                if nm.startswith("Stair") and (f == 0 or q[:4] == "heat") or nm in ("Store", "Copy room", "Chair store") and q[:4] == "heat": continue
+                a, b0, b, b1 = g.bounds; nb = 1 if q in ("alarm", "heatF", "heatR") or nm == "Work sacristy" else max(1, math.ceil((b-a)/4.4)); off = dict(power=0, alarm=.55, sprk=-.8, heatF=1.0, heatR=1.35)[q]
                 for i in range(nb):
                     x = a+(b-a)*(i+.5)/nb+off; x = min(max(x, a+.45), b-.45) if q[:4] != "heat" else x
-                    if nm in ("Work sacristy",): x += -1.3*(q in ("power", "sprk", "alarm"))
+                    if nm in ("Work sacristy",): x = {"power": -37.97, "sprk": -38.77, "alarm": -37.42, "heatF": -38.17, "heatR": -37.82}[q]
                     if nm in ("Store", "Copy room"): x = {"power": -22.6, "sprk": -23.25, "alarm": -22.2}[q]
                     sides = [("S", b0), ("N", b1)] if (b1-b0) > 9 else [("S" if b0 < 30 else "N", b0 if b0 < 30 else b1)]
-                    for sd, ye in sides: br.append((nm, x, sd, ye, g))
-            hs = sorted({x for _, x, *_ in br}|xs); hs = [x for x in hs]; r(ky(q), [(RX[q], yr, z), (RX[q], yl, z)], SIZE[q]); r(ky(q), [(x, yl, z) for x in hs], SIZE[q])
-            for nm, x, sd, ye, g in br:
+                    for sd, ye in sides: br.append((nm, x, sd, ye, g, i, nb))
+            spur = COR.get(q, ((), ()))[f]; hs = sorted({x for _, x, *_ in br}|xs|set(spur)|({-32.7} if q == "power" and f else set())); hs = [x for x in hs]; r(ky(q), [(RX[q], yr, z), (RX[q], yl, z)], SIZE[q]); r(ky(q), [(x, yl, z) for x in hs], SIZE[q])
+            for x in spur:                                     # the corridor itself
+                p = (x, yl if q == "power" else 33.0, 2.95+dz); r(q, [(x, yl, z), *([] if q == "power" else [(x, 33.0, z)]), p], .012 if q != "sprk" else .016)
+                if q == "power": n.eq(q, p, "IfcLightFixture", "Room light", U(x-.5, p[1]-.1, p[2]-.08, x+.5, p[1]+.1, p[2]), "lamp", "POINTSOURCE", 0.)
+                if q == "sprk": n.eq(q, p, "IfcFireSuppressionTerminal", "Sprinkler", cyl(0, 0, -.06, 0, .03, 6), "sprk", "SPRINKLER", 0., o=p)
+                if q == "alarm": n.eq(q, p, "IfcSensor", "Room smoke detector", cyl(0, 0, -.06, 0, .06, 8), "alarm", "SMOKESENSOR", 0., o=p)
+            for nm, x, sd, ye, g, i, nb in br:
                 sg = -1 if sd == "S" else 1; y1 = SY["S"][1] if sd == "S" else SY["N"][0]; dep = abs(ye-y1); fr = (.28, .78 if nm != "Vesting room" else .55) if q in ("power", "sprk") else (.5,); P = [(x, y1+sg*dep*k, z) for k in fr]
                 if q[:4] == "heat": P = [(x, y1+sg*dep*.45, z)]
-                r(ky(q), [(x, yl, z), *P], SIZE[q] if q[:4] == "heat" else .012 if q != "sprk" else .016)
+                near = min(range(nb), key=lambda t: abs(g.bounds[0]+(g.bounds[2]-g.bounds[0])*(t+.5)/nb-DOOR.get(nm, 0)))
+                sw = [(x, y1+sg*.03, z)] if q == "power" and nm in DOOR and i == near else []
+                if sw: X_ = DOOR[nm]; t_ = (X_, sw[0][1], 1.1+dz); r(q, [sw[0], (X_, sw[0][1], z), t_], .01); n.eq(q, t_, "IfcSwitchingDevice", "Light switch", U(X_-.04, *sorted((y1, y1+sg*.05))[:1], t_[2]-.06, X_+.04, sorted((y1, y1+sg*.05))[1], t_[2]), "outlet", "TOGGLESWITCH", 0.)
+                if q == "sprk" and nm == "Work sacristy":
+                    for p in P: e_ = (-35.2, p[1]+.35, 2.95+dz); r(q, [(x, p[1]+.35, z), (-35.2, p[1]+.35, z), e_], .013); n.eq(q, e_, "IfcFireSuppressionTerminal", "Sprinkler", cyl(0, 0, -.06, 0, .03, 6), "sprk", "SPRINKLER", 0., o=e_)
+                if q == "power" and not nm.startswith("Stair"):
+                    hz = 1.1 if nm in ("Kitchen", "Toilets", "Work sacristy") else .45
+                    for edge, sx in ((g.bounds[0], 1), (g.bounds[2], -1)):
+                        if (i == 0 if sx > 0 else i == nb-1):
+                            for p in P:
+                                X_ = edge+sx*.02; pts = [p, *([(-35.4, p[1], z)] if nm == "Work sacristy" and sx < 0 else []), (X_, p[1], z)]
+                                if len(pts) > 2: e_ = (-35.4, p[1], 2.95+dz); r(q, [pts[1], e_], .01); n.eq(q, e_, "IfcLightFixture", "Room light", U(-35.9, p[1]-.1, e_[2]-.08, -34.9, p[1]+.1, e_[2]), "lamp", "POINTSOURCE", 0.)
+                                if nm == "Parish hall" and sx < 0 and sd == "S" and p == P[0]: pts.append((X_, p[1], 1.1+dz)); n.eq(q, pts[-1], "IfcSwitchingDevice", "Light switch", U(*sorted((edge, edge+sx*.05))[:1], p[1]-.04, 1.04+dz, sorted((edge, edge+sx*.05))[1], p[1]+.04, 1.1+dz), "outlet", "TOGGLESWITCH", 0.)
+                                pts.append((X_, p[1], hz+dz)); r(q, pts, .01); n.eq(q, pts[-1], "IfcOutlet", "Double outlet", U(*sorted((edge, edge+sx*.05))[:1], p[1]-.06, hz+dz-.08, sorted((edge, edge+sx*.05))[1], p[1]+.06, hz+dz), "outlet", "POWEROUTLET", 0.)
+                r(ky(q), [(x, yl, z), *sw, *([t for p in P for t in (p, (x, p[1]+.35, z))] if q == "sprk" and nm == "Work sacristy" else P)], SIZE[q] if q[:4] == "heat" else .012 if q != "sprk" else .016)
                 for p in P:
                     zc = 2.95+dz
                     if q == "power": r(q, [p, (p[0], p[1], zc)], .01); n.eq(q, (p[0], p[1], zc), "IfcLightFixture", "Room light", U(p[0]-.5, p[1]-.1, zc-.08, p[0]+.5, p[1]+.1, zc), "lamp", "POINTSOURCE", 0.)
@@ -81,3 +134,4 @@ def services(n, r):
                     if q == "alarm": r(q, [p, (p[0], p[1], zc)], .01); n.eq(q, (p[0], p[1], zc), "IfcSensor", "Room smoke detector", cyl(0, 0, -.06, 0, .06, 8), "alarm", "SMOKESENSOR", 0., o=(p[0], p[1], zc))
                 if q == "heatF": y = P[0][1]; s_ = sg; n.eq("heat", (x, y, z), "IfcUnitaryEquipment", "Fan coil", U(x-.3, min(y, y+s_*.6), z-.3, x+.65, max(y, y+s_*.6), z+.05), "equip", "USERDEFINED", typ="Fan coil", more=(("heat", (x+.35, y, z-.15)),))
     x = -18.5; r("water", [(x, 39.6, Z["water"]), (x, 39.6, F1+.75)], .012); r("drain", [(x, 38.9, Z["drain"]), (x, 38.9, F1+.6)], .025); n.eq("water", (x, 39.6, F1+.75), "IfcSanitaryTerminal", "Kitchen sink", U(x-.5, 38.7, F1+.6, x+.5, 39.55, F1+.9), "equip", "SINK", more=(("drain", (x, 38.9, F1+.6)),))
+    ventilate(n, r)

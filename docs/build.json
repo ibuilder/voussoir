@@ -1,17 +1,19 @@
 {
- "parts": 18664,
+ "parts": 19398,
  "net": {
   "length": {
    "air": 392.19999999999885,
-   "power": 1113.4604439452364,
-   "alarm": 886.5449999999993,
+   "power": 1482.9176939452398,
+   "alarm": 914.6949999999993,
    "mist": 1673.9980277625266,
    "water": 170.4999999999999,
-   "heat": 892.7149999999991,
+   "heat": 892.7149999999993,
    "drain": 238.54000000000002,
    "exhaust": 12.0,
    "geo": 398.8,
-   "sprk": 332.7439166666662,
+   "sprk": 370.7732499999995,
+   "vent": 104.72,
+   "ext": 75.08999999999997,
    "storm": 801.5827134198261,
    "bolt": 1281.3787804256028
   },
@@ -19,10 +21,10 @@
    "air|2": 269.8999999999999,
    "air|3": 59.399999999999984,
    "air|5": 38.09999999999999,
-   "power|2": 769.1464829145563,
+   "power|2": 1138.6037329145545,
    "power|3": 75.95999999999997,
    "power|5": 94.34999999999997,
-   "alarm|2": 543.9349999999996,
+   "alarm|2": 572.0849999999995,
    "alarm|3": 105.62,
    "alarm|5": 90.94999999999999,
    "mist|2": 615.451086352736,
@@ -30,7 +32,7 @@
    "mist|5": 263.8305597520408,
    "water|2": 156.4499999999999,
    "water|5": 14.049999999999999,
-   "heat|2": 795.7549999999993,
+   "heat|2": 795.7549999999995,
    "heat|3": 68.52000000000002,
    "heat|5": 28.439999999999998,
    "drain|2": 224.32,
@@ -46,7 +48,9 @@
    "power|6": 13.25,
    "alarm|6": 5.66,
    "geo|2": 398.8,
-   "sprk|2": 332.7439166666662,
+   "sprk|2": 370.7732499999995,
+   "vent|2": 104.72,
+   "ext|2": 75.08999999999997,
    "storm|4": 214.79999999999998,
    "storm|5": 170.1,
    "storm|2": 369.7227134198261,
@@ -118,11 +122,19 @@
    "Standby generator, 150 kW|2": 1,
    "Main fire alarm panel|2": 1,
    "Sprinkler valve set|2": 1,
-   "Room light|2": 68,
-   "Room smoke detector|2": 16,
-   "Sprinkler|2": 68,
+   "Room light|2": 83,
+   "Light switch|2": 14,
+   "Double outlet|2": 64,
+   "Room smoke detector|2": 24,
+   "Sprinkler|2": 86,
    "Fan coil|2": 13,
    "Kitchen sink|2": 1,
+   "Heat recovery unit, 1.5 m\u00b3 a second|2": 1,
+   "Fresh air roof hood|2": 1,
+   "Exhaust roof hood|2": 1,
+   "Ceiling diffuser|2": 9,
+   "Extract grille|2": 6,
+   "Wall grille|2": 7,
    "Rainwater head|4": 8,
    "Rainwater head|5": 6,
    "Rainwater head|2": 12,
@@ -169,11 +181,19 @@
    "Standby generator, 150 kW": 1,
    "Main fire alarm panel": 1,
    "Sprinkler valve set": 1,
-   "Room light": 68,
-   "Room smoke detector": 16,
-   "Sprinkler": 68,
+   "Room light": 83,
+   "Light switch": 14,
+   "Double outlet": 64,
+   "Room smoke detector": 24,
+   "Sprinkler": 86,
    "Fan coil": 13,
    "Kitchen sink": 1,
+   "Heat recovery unit, 1.5 m\u00b3 a second": 1,
+   "Fresh air roof hood": 1,
+   "Exhaust roof hood": 1,
+   "Ceiling diffuser": 9,
+   "Extract grille": 6,
+   "Wall grille": 7,
    "Rainwater head": 26,
    "Rainwater store, 96 m\u00b3": 3,
    "Air terminal": 26,
@@ -182,28 +202,30 @@
   "loop": 7529.283348955522,
   "pieces": {
    "heat": 1,
-   "air": 1,
-   "water": 1,
-   "exhaust": 1,
-   "drain": 1,
-   "geo": 1,
-   "storm": 3,
-   "mist": 1,
-   "power": 1,
    "alarm": 1,
-   "sprk": 1,
-   "bolt": 1
+   "mist": 1,
+   "bolt": 1,
+   "storm": 3,
+   "drain": 1,
+   "water": 1,
+   "geo": 1,
+   "ext": 1,
+   "air": 1,
+   "vent": 1,
+   "power": 1,
+   "exhaust": 1,
+   "sprk": 1
   },
-  "sleeves": 420,
-  "joints": 4319
+  "sleeves": 435,
+  "joints": 5009
  },
  "classes": {
-  "IfcBeam": 152,
-  "IfcBuildingElementProxy": 420,
-  "IfcColumn": 160,
+  "IfcBeam": 163,
+  "IfcBuildingElementProxy": 435,
+  "IfcColumn": 169,
   "IfcCovering": 4,
   "IfcDoor": 33,
-  "IfcFooting": 5,
+  "IfcFooting": 14,
   "IfcMember": 12554,
   "IfcRoof": 71,
   "IfcSlab": 263,
@@ -211,29 +233,31 @@
   "IfcWall": 345,
   "IfcWindow": 153,
   "IfcAlarm": 27,
-  "IfcSensor": 51,
+  "IfcSensor": 59,
   "IfcUnitaryControlElement": 2,
   "IfcDistributionChamberElement": 32,
   "IfcElectricGenerator": 1,
   "IfcTransformer": 1,
-  "IfcUnitaryEquipment": 17,
+  "IfcUnitaryEquipment": 18,
   "IfcElectricDistributionBoard": 4,
   "IfcProtectiveDevice": 40,
+  "IfcSwitchingDevice": 14,
   "IfcValve": 2,
-  "IfcCableCarrierFitting": 343,
+  "IfcCableCarrierFitting": 465,
   "IfcCableFitting": 259,
-  "IfcDuctFitting": 80,
-  "IfcPipeFitting": 632,
+  "IfcDuctFitting": 127,
+  "IfcPipeFitting": 666,
   "IfcFan": 4,
   "IfcPump": 1,
-  "IfcCableCarrierSegment": 555,
+  "IfcCableCarrierSegment": 775,
   "IfcCableSegment": 309,
-  "IfcDuctSegment": 121,
-  "IfcPipeSegment": 1275,
+  "IfcDuctSegment": 192,
+  "IfcPipeSegment": 1327,
   "IfcTank": 5,
-  "IfcAirTerminal": 35,
-  "IfcFireSuppressionTerminal": 294,
-  "IfcLightFixture": 118,
+  "IfcAirTerminal": 59,
+  "IfcFireSuppressionTerminal": 312,
+  "IfcLightFixture": 133,
+  "IfcOutlet": 64,
   "IfcSanitaryTerminal": 15,
   "IfcWasteTerminal": 28,
   "IfcElementAssembly": 507,
@@ -414,7 +438,8 @@
    "6": 29.01
   },
   "footing": {
-   "1": 2226.28
+   "1": 2226.28,
+   "2": 10.12
   },
   "concrete": {
    "1": 1816.69
@@ -471,7 +496,7 @@
   "equip": {
    "7": 3.51,
    "6": 0.58,
-   "2": 205.57
+   "2": 209.79
   },
   "mist": {
    "2": 2.9,
@@ -484,14 +509,14 @@
   "lamp": {
    "4": 0.6,
    "5": 0.6,
-   "2": 1.99,
+   "2": 2.23,
    "3": 0.38,
    "6": 0.06
   },
   "alarm": {
    "4": 0.55,
    "5": 0.55,
-   "2": 4.32,
+   "2": 4.35,
    "3": 0.53,
    "6": 0.21
   },
@@ -510,7 +535,7 @@
    "2": 150.3
   },
   "steel": {
-   "2": 16.42
+   "2": 18.47
   },
   "sdoor": {
    "2": 4.36
@@ -530,8 +555,17 @@
   "geo": {
    "2": 151.78
   },
+  "outlet": {
+   "2": 0.03
+  },
   "sprk": {
-   "2": 0.44
+   "2": 0.48
+  },
+  "vent": {
+   "2": 12.72
+  },
+  "ext": {
+   "2": 10.48
   },
   "storm": {
    "4": 4.56,
@@ -550,7 +584,7 @@
    "8": 0.01
   },
   "power": {
-   "2": 6.52,
+   "2": 6.65,
    "4": 0.23,
    "3": 0.53,
    "7": 0.08,
@@ -558,7 +592,7 @@
    "6": 0.02
   },
   "sleeve": {
-   "8": 34.19
+   "8": 34.87
   }
  },
  "templates": {
@@ -659,8 +693,8 @@
    428
   ],
   "footing": [
-   2,
-   5
+   11,
+   14
   ],
   "concrete": [
    1,
@@ -703,7 +737,7 @@
    3
   ],
   "heat": [
-   61,
+   62,
    493
   ],
   "loop": [
@@ -719,20 +753,20 @@
    5
   ],
   "equip": [
-   42,
-   46
+   43,
+   47
   ],
   "mist": [
    54,
    861
   ],
   "lamp": [
-   72,
-   118
+   87,
+   133
   ],
   "alarm": [
-   74,
-   393
+   82,
+   439
   ],
   "water": [
    18,
@@ -751,8 +785,8 @@
    14
   ],
   "steel": [
-   7,
-   55
+   27,
+   75
   ],
   "sdoor": [
    26,
@@ -778,9 +812,21 @@
    10,
    150
   ],
+  "outlet": [
+   78,
+   78
+  ],
   "sprk": [
-   46,
-   347
+   65,
+   451
+  ],
+  "vent": [
+   54,
+   94
+  ],
+  "ext": [
+   33,
+   48
   ],
   "storm": [
    20,
@@ -791,12 +837,12 @@
    608
   ],
   "power": [
-   89,
-   585
+   135,
+   889
   ],
   "sleeve": [
-   420,
-   420
+   435,
+   435
   ]
  },
  "trimmed": {

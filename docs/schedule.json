@@ -169,12 +169,12 @@
    "P2H",
    "Pipes, ducts, wiring; pressure tests before floors close",
    "Choir and apse",
-   14,
+   15,
    186,
-   200,
-   188,
+   201,
+   187,
    "2032-02-22",
-   "2032-05-30"
+   "2032-06-06"
   ],
   [
    "P3W",
@@ -235,12 +235,12 @@
    "P3H",
    "Pipes, ducts, wiring; pressure tests before floors close",
    "Crossing and transepts",
-   14,
+   15,
    227,
-   241,
-   183,
+   242,
+   182,
    "2032-12-05",
-   "2033-03-13"
+   "2033-03-20"
   ],
   [
    "P4W",
@@ -312,12 +312,12 @@
    "P4H",
    "Pipes, ducts, wiring; pressure tests before floors close",
    "Nave, east half",
-   14,
+   15,
    237,
-   251,
-   173,
+   252,
+   172,
    "2033-02-13",
-   "2033-05-22"
+   "2033-05-29"
   ],
   [
    "P5W",
@@ -389,12 +389,12 @@
    "P5H",
    "Pipes, ducts, wiring; pressure tests before floors close",
    "Nave, west half",
-   14,
+   15,
    254,
-   268,
-   101,
+   269,
+   100,
    "2033-06-12",
-   "2033-09-18"
+   "2033-09-25"
   ],
   [
    "C1",

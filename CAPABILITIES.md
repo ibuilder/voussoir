@@ -6,12 +6,12 @@
 
 | Item | What exists | What is checked |
 | --- | --- | --- |
-| Cathedral model | 18,664 parts | IFC4 schema, unique IDs |
+| Cathedral model | 19,398 parts | IFC4 schema, unique IDs |
 | Arches and vaults | 9,930 stones from 38 standard shapes, 283 of them trimmed to fit | Every arch in a vault meets one height; line of push fits the stone for one bay |
-| Systems | 8.2 km in 12 networks, 4,319 connections | Each network is joined up. No collisions with stone or each other |
+| Systems | 8.8 km in 14 networks, 5,009 connections | Each network is joined up. No collisions with stone or each other |
 | Support building and grounds | Rooms, doors, services, levels, paving, mains | Same collision check, all files together |
 | Structure | Arches, buttresses, towers, wind, earthquake, half-built stages | Hand sums with a margin at every stage |
-| Drawings | 62 sheets | Every sheet opens and has content |
+| Drawings | 64 sheets | Every sheet opens and has content |
 | Pro forma and schedule | Live formulas | No formula errors; the website matches |
 | Website | 3D model, IFC viewer, drawings, guide | Every page on a desktop and a phone |
 
@@ -28,7 +28,7 @@
 - Any contact with the Diocese of Austin
 - A fire official's agreement on leaving sprinklers out of the vaulted spaces
 - Beam smoke detectors, exit lights, sound, pendant lights and controls
-- Fresh air ducts, outlets and the two hall beams in the support building
+- Data cabling, door locks and the kitchen hood in the support building
 - Reinforcement lists and full details
 - Wall stones one by one. Walls, piers and buttresses are single solids
 - Bids from masons

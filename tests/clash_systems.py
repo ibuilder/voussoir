@@ -2,8 +2,8 @@
 usage: clash_systems.py file.ifc [--write]"""
 import sys, json, collections, pathlib, ifcopenshell, ifcopenshell.geom as G, numpy as np, manifold3d as mf
 from shapely import STRtree, box
-SV = {"sprk", "manhole", "heat", "loop", "geo", "air", "exhaust", "mist", "power", "alarm", "water", "drain", "storm", "bolt", "equip", "lamp"}; SKIP = {"ground", "paving", "tree", "trunk", "sleeve", "space", "grass", "asphalt", "stall", "accessible", "pondw"}
-OK = {"floor": "floor", "web": "vault", "lead": "roof", "trench": "trench wall", "concrete": "foundation wall", "support": "support building", "partition": "support building", "footing": "footing", "boss": "boss"}; OKN = {"clerestory wall": "wall head", "Tower corner": "tower corner", "transept west bay 1": "wall head", "transept east bay 1": "wall head", "Belfry deck": "tower deck", "Wall over": "wall head", "Lantern tower wall": "tower corner", "Aisle roof": "roof", "Parapet": "parapet", "gable": "gable"}
+SV = {"vent", "ext", "sprk", "manhole", "heat", "loop", "geo", "air", "exhaust", "mist", "power", "alarm", "water", "drain", "storm", "bolt", "equip", "lamp"}; SKIP = {"ground", "paving", "tree", "trunk", "sleeve", "space", "grass", "asphalt", "stall", "accessible", "pondw"}
+OK = {"floor": "floor", "web": "vault", "lead": "roof", "trench": "trench wall", "concrete": "foundation wall", "support": "support building", "partition": "support building", "sroof": "roof", "footing": "footing", "boss": "boss"}; OKN = {"clerestory wall": "wall head", "Tower corner": "tower corner", "transept west bay 1": "wall head", "transept east bay 1": "wall head", "Belfry deck": "tower deck", "Wall over": "wall head", "Lantern tower wall": "tower corner", "Aisle roof": "roof", "Parapet": "parapet", "gable": "gable"}
 def main(paths, write=False):
     L, linked = [], collections.defaultdict(set)
     for f, path in enumerate([paths] if isinstance(paths, str) else paths):

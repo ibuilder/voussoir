@@ -4,12 +4,12 @@ December 30, 2026. This is a concept. The parcel is invented, the Diocese of Aus
 
 ## Summary
 
-Voussoir is a stone Gothic cathedral with 1,024 seats, a parish hall and 13.8 acres of grounds near Georgetown, Texas. It would cost about $267 million in 2026 dollars.
+Voussoir is a stone Gothic cathedral with 1,024 seats, a parish hall and 13.8 acres of grounds near Georgetown, Texas. It would cost about $268 million in 2026 dollars.
 
 It will never return money to anyone. The question is whether enough people would give, for long enough, to finish it and then keep it open. This plan finds two answers:
 
 - **Slow works.** With 45,000 families giving $10 a month, $3 million a year in large gifts, and no loan, the choir opens in 2034 and the whole church is finished in 2054.
-- **Fast does not, at today's giving.** Building at full speed needs a loan of about $247 million, and the same giving covers 44 cents of each dollar of payments.
+- **Fast does not, at today's giving.** Building at full speed needs a loan of about $248 million, and the same giving covers 43 cents of each dollar of payments.
 
 The first real step is small: borings, a cave survey, and one full-size test bay.
 
@@ -64,7 +64,7 @@ An endowment near $65 million would close the gap. Raising it matters as much as
 | 6. West front and towers | $32 million |
 | 7. Lantern tower and spire | $14 million |
 | 8. Glass, floors, organ and parking | $57 million |
-| **Total** | **$267 million** |
+| **Total** | **$268 million** |
 
 These include fees and a 15% contingency. Cut stone is the largest cost. If every trade price came in 30% higher, the slow plan would finish in 2062 instead of 2054.
 
